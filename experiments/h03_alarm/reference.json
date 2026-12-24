@@ -1,0 +1,20 @@
+{
+  "brier": {
+    "raw": {
+      "combination": 0.12387993,
+      "constant": 0.18432723,
+      "motion": 0.16645925,
+      "sound": 0.16100823
+    },
+    "smoothed": {
+      "additive": 0.11972583,
+      "combination": 0.12109499,
+      "constant": 0.18647071,
+      "motion": 0.16848883,
+      "sound": 0.15924194
+    }
+  },
+  "coal_trials": 93,
+  "conditions": 7,
+  "japanese_trials": 84
+}

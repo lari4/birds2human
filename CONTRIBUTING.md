@@ -1,0 +1,12 @@
+# Contribute one useful test
+
+You can start by checking a number, looking for data that could disprove a claim, or writing an independent analysis.
+
+1. Check [open issues](https://github.com/lari4/birds2human/issues), [pending PRs](https://github.com/lari4/birds2human/pulls) and the [log](LOG.md). State what your contribution adds.
+2. Fork the repo and make a short branch. For example, `git switch -c h03/background-control`.
+3. For an experiment, copy [PLAN.md](experiments/PLAN.md) to a new directory under `experiments/`. Document any prior exposure to outcomes. For a prospective test, commit the plan separately before scoring.
+4. Include a runnable script, a small reference output, and a test. Keep raw data outside Git. Document the source version, license, unit of analysis and access steps. Report a null result as carefully as a positive one.
+5. Update [LOG.md](LOG.md) and [SOURCES.md](SOURCES.md). Run the checks in [AGENTS.md](AGENTS.md). If a question's status changed, edit [progress.json](assets/progress.json) and run `python3 scripts/cover.py`.
+6. Open a focused pull request in English. Explain material AI assistance, failed analyses and any limitations. Prefer a correction with a link to the superseded claim over erasing history.
+
+For data suggestions, include a stable source link and what it would let us observe. Do not upload unpublished recordings or contact researchers on the project's behalf.

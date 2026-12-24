@@ -1,0 +1,107 @@
+{
+  "analyzed": 437,
+  "cells": [
+    {
+      "class": "Nonrewarded",
+      "distinct_prior": 4,
+      "interrupted": 7,
+      "n": 23,
+      "type": "SO"
+    },
+    {
+      "class": "Rewarded",
+      "distinct_prior": 4,
+      "interrupted": 3,
+      "n": 29,
+      "type": "SO"
+    },
+    {
+      "class": "Nonrewarded",
+      "distinct_prior": 5,
+      "interrupted": 36,
+      "n": 96,
+      "type": "SO"
+    },
+    {
+      "class": "Rewarded",
+      "distinct_prior": 5,
+      "interrupted": 17,
+      "n": 88,
+      "type": "SO"
+    },
+    {
+      "class": "Nonrewarded",
+      "distinct_prior": 4,
+      "interrupted": 11,
+      "n": 19,
+      "type": "DC"
+    },
+    {
+      "class": "Rewarded",
+      "distinct_prior": 4,
+      "interrupted": 9,
+      "n": 18,
+      "type": "DC"
+    },
+    {
+      "class": "Nonrewarded",
+      "distinct_prior": 5,
+      "interrupted": 44,
+      "n": 82,
+      "type": "DC"
+    },
+    {
+      "class": "Rewarded",
+      "distinct_prior": 5,
+      "interrupted": 34,
+      "n": 82,
+      "type": "DC"
+    }
+  ],
+  "effects": {
+    "DC": 0.04300385109114252,
+    "SO": -0.019081368406705768
+  },
+  "equal_weight_effect": 0.011961241342218376,
+  "female_exclusions": {
+    "range": [
+      -0.04247511747511745,
+      0.051193073016333177
+    ],
+    "valid": 90
+  },
+  "filename_disagreements": 93,
+  "first_type": {
+    "DC": 10,
+    "SO": 10
+  },
+  "git_blob": "6b829595ff4b6e76d471e03327e6fe3abb832fd9",
+  "initial_trials": 84495,
+  "listener_bootstrap": {
+    "draws": 10000,
+    "interval_95": [
+      -0.26511648117632985,
+      0.2797692984689889
+    ],
+    "seed": 20261225,
+    "valid": 10000
+  },
+  "listeners": 20,
+  "month_later": {
+    "listeners": 2,
+    "trials": 3254
+  },
+  "novel_sixth": 456,
+  "panels": 560,
+  "prior_diversity": {
+    "3": 19,
+    "4": 89,
+    "5": 348
+  },
+  "short_panels": 0,
+  "trials": 129153,
+  "trials_by_type": {
+    "DC": 68541,
+    "SO": 60612
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "a": "A",
+  "b": "B",
+  "b_band_hz": [
+    "2000",
+    "3000"
+  ],
+  "eligible_ends": {
+    "in_band": 1,
+    "none": 4,
+    "out_of_band": 1
+  },
+  "files": 1,
+  "paired_site_days": {
+    "in_band": 1,
+    "none": 1,
+    "out_of_band": 1
+  },
+  "park": "SYNTHETIC",
+  "potential_pairs": {
+    "in_band": 1,
+    "none": 1,
+    "out_of_band": 1
+  },
+  "site_days_with_both_bands": 1
+}

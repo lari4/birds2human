@@ -1,0 +1,8 @@
+movement,call,japanese_hits,japanese_n,coal_hits,coal_n
+trunk,snake,11,12,10,13
+trunk,general,1,12,2,18
+trunk,recruitment,2,12,2,13
+ground,snake,10,12,7,13
+ground,general,0,12,1,12
+shrub,snake,1,12,0,12
+shrub,general,0,12,0,12

@@ -1,0 +1,130 @@
+{
+  "analyses": [
+    {
+      "adjusted": false,
+      "allocations": 240,
+      "as_many_hits": 8,
+      "hits": 7,
+      "mean_gap_ms": 36.22335,
+      "median_gap_ms": 18.358484,
+      "omitted": [],
+      "panels": 9
+    },
+    {
+      "adjusted": false,
+      "allocations": 20,
+      "as_many_hits": 8,
+      "hits": 5,
+      "mean_gap_ms": 34.089253,
+      "median_gap_ms": 17.385109,
+      "omitted": [
+        "M324",
+        "M325"
+      ],
+      "panels": 7
+    },
+    {
+      "adjusted": false,
+      "allocations": 24,
+      "as_many_hits": 2,
+      "hits": 6,
+      "mean_gap_ms": 43.968745,
+      "median_gap_ms": 18.358484,
+      "omitted": [
+        "M324",
+        "M325_2"
+      ],
+      "panels": 7
+    },
+    {
+      "adjusted": false,
+      "allocations": 36,
+      "as_many_hits": 6,
+      "hits": 5,
+      "mean_gap_ms": 35.075231,
+      "median_gap_ms": 18.358484,
+      "omitted": [
+        "M324_2",
+        "M325"
+      ],
+      "panels": 7
+    },
+    {
+      "adjusted": false,
+      "allocations": 72,
+      "as_many_hits": 2,
+      "hits": 6,
+      "mean_gap_ms": 44.954723,
+      "median_gap_ms": 24.286956,
+      "omitted": [
+        "M324_2",
+        "M325_2"
+      ],
+      "panels": 7
+    },
+    {
+      "adjusted": true,
+      "allocations": 240,
+      "as_many_hits": 3,
+      "hits": 8,
+      "mean_gap_ms": 45.582897,
+      "median_gap_ms": 39.736142,
+      "omitted": [],
+      "panels": 9
+    },
+    {
+      "adjusted": true,
+      "allocations": 20,
+      "as_many_hits": 3,
+      "hits": 5,
+      "mean_gap_ms": 37.804032,
+      "median_gap_ms": 22.341585,
+      "omitted": [
+        "M324",
+        "M325"
+      ],
+      "panels": 7
+    },
+    {
+      "adjusted": true,
+      "allocations": 24,
+      "as_many_hits": 2,
+      "hits": 5,
+      "mean_gap_ms": 51.666362,
+      "median_gap_ms": 44.842688,
+      "omitted": [
+        "M324",
+        "M325_2"
+      ],
+      "panels": 7
+    },
+    {
+      "adjusted": true,
+      "allocations": 36,
+      "as_many_hits": 3,
+      "hits": 6,
+      "mean_gap_ms": 47.96599,
+      "median_gap_ms": 41.066992,
+      "omitted": [
+        "M324_2",
+        "M325"
+      ],
+      "panels": 7
+    },
+    {
+      "adjusted": true,
+      "allocations": 72,
+      "as_many_hits": 2,
+      "hits": 6,
+      "mean_gap_ms": 58.732462,
+      "median_gap_ms": 52.937633,
+      "omitted": [
+        "M324_2",
+        "M325_2"
+      ],
+      "panels": 7
+    }
+  ],
+  "female_rows": 26,
+  "git_blob": "03878d38ebf108960084cdcbcdca0ef6c3d3a0f7"
+}
