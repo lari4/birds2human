@@ -149,3 +149,6 @@ audit".
 
 Append the dated report, deviations and code revision here or link the
 README. Keep the plan above intact.
+
+2026-12-25 · Verdict: go. The report and the deviations are in
+[README.md](README.md). The code is in the commit that adds this line.

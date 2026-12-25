@@ -1,0 +1,217 @@
+{
+ "files": [
+  {
+   "bytes": 2058,
+   "md5": "0836e50688ef120cbfda07b3bfd1c839",
+   "name": "merge_binary.txt",
+   "sha256": "102565780d1d48ed9c7e2060f7c0c9bc118e05312c312b0009002cb953896979"
+  },
+  {
+   "bytes": 2058,
+   "md5": "9166f5fe7f7f2b07ec9f86bd2ba8abe0",
+   "name": "merge_proportion.txt",
+   "sha256": "bafc9d74b5e636e86b1eb4c3e8c56eb52ca6d5e53eae4850a9df7aeeb10235c2"
+  },
+  {
+   "bytes": 1382,
+   "md5": "8f68296f905ec2edf11d1751f92d4869",
+   "name": "merge_binary.R",
+   "sha256": "ca570e68a9c4e4bc7a91598fbfa0b7700f3d0bbaf504d9e29a11509af68fdebe"
+  },
+  {
+   "bytes": 1566,
+   "md5": "faa26e9876bf1dee7839ed7108b80885",
+   "name": "merge_proportion.R",
+   "sha256": "24447591963ad717dec76273b584c389a331148593a13ba240764b4b12c7799a"
+  }
+ ],
+ "record": "figshare:18007046",
+ "scripts": {
+  "merge_binary.R": {
+   "family": ["binomial logit"],
+   "fixed_terms": ["call_source", "flock_size", "trt"],
+   "models": 8,
+   "random_terms": ["caller_ID", "shrike"],
+   "random_terms_in_every_model": ["caller_ID", "shrike"],
+   "reads": ["merge_binary.txt"],
+   "response_variables": ["X2m", "wing"],
+   "responses": ["X2m", "wing"]
+  },
+  "merge_proportion.R": {
+   "family": ["binomial logit"],
+   "fixed_terms": ["call_source", "flock_size", "trt"],
+   "models": 8,
+   "random_terms": ["caller_ID", "shrike"],
+   "random_terms_in_every_model": ["caller_ID", "shrike"],
+   "reads": ["merge_proportion.txt"],
+   "response_variables": ["X2m", "flock_size", "wing"],
+   "responses": ["cbind(X2m,flock_size-X2m)", "cbind(wing,flock_size-wing)"]
+  }
+ },
+ "source": "S06",
+ "tables": {
+  "merge_binary.txt": {
+   "blocks_match_supplementary_table_3": true,
+   "call_source": {"rows": {"mix": 32, "solo": 32}, "sets": {"mix": 8, "solo": 8}, "sets_with_several_values": []},
+   "cells_missing": [],
+   "cells_repeated": [],
+   "cells_with_other_treatment": [],
+   "checks": {
+    "key_column": true,
+    "one_row_per_cell": true,
+    "rows_and_sets": true,
+    "shared_callers": true,
+    "source_birds": true,
+    "treatments": true
+   },
+   "columns": [
+    {"distinct": 13, "empty": 0, "kind": "design", "name": "date"},
+    {"distinct": 16, "empty": 0, "kind": "design", "name": "caller_ID"},
+    {"distinct": 4, "empty": 0, "kind": "design", "name": "trt"},
+    {"empty": 0, "kind": "outcome", "name": "2m"},
+    {"empty": 0, "kind": "outcome", "name": "wing"},
+    {"empty": 0, "kind": "observed covariate", "name": "flock_size"},
+    {"distinct": 2, "empty": 0, "kind": "design", "name": "shrike"},
+    {"distinct": 2, "empty": 0, "kind": "design", "name": "call_source"}
+   ],
+   "date": {
+    "dates_with_several_sets": 7,
+    "distinct": 13,
+    "first": "2020-10-27",
+    "last": "2020-12-04",
+    "rows_per_date": {
+     "2020-10-27": 3,
+     "2020-10-28": 8,
+     "2020-10-30": 4,
+     "2020-10-31": 7,
+     "2020-11-01": 6,
+     "2020-11-03": 3,
+     "2020-11-04": 8,
+     "2020-11-05": 9,
+     "2020-11-06": 1,
+     "2020-11-07": 3,
+     "2020-12-01": 4,
+     "2020-12-02": 3,
+     "2020-12-04": 5
+    },
+    "sets_by_number_of_dates": {"1": 8, "2": 7, "3": 1}
+   },
+   "linked_sets_per_article": [],
+   "rows": 64,
+   "rows_per_set": {"4": 16},
+   "rows_per_treatment": {"1A-R": 16, "1R-A": 16, "2A-R": 16, "2R-A": 16},
+   "rows_without_set": 0,
+   "set_by_treatment": {
+    "counts": [
+     {"call_source": ["solo"], "dates": 2, "rows": [1, 1, 1, 1], "set": "1", "shrike": ["A"]},
+     {"call_source": ["mix"], "dates": 1, "rows": [1, 1, 1, 1], "set": "2", "shrike": ["B"]},
+     {"call_source": ["solo"], "dates": 2, "rows": [1, 1, 1, 1], "set": "3", "shrike": ["B"]},
+     {"call_source": ["mix"], "dates": 2, "rows": [1, 1, 1, 1], "set": "4", "shrike": ["A"]},
+     {"call_source": ["solo"], "dates": 1, "rows": [1, 1, 1, 1], "set": "5", "shrike": ["A"]},
+     {"call_source": ["mix"], "dates": 2, "rows": [1, 1, 1, 1], "set": "6", "shrike": ["B"]},
+     {"call_source": ["solo"], "dates": 1, "rows": [1, 1, 1, 1], "set": "7", "shrike": ["B"]},
+     {"call_source": ["mix"], "dates": 3, "rows": [1, 1, 1, 1], "set": "8", "shrike": ["A"]},
+     {"call_source": ["solo"], "dates": 1, "rows": [1, 1, 1, 1], "set": "9", "shrike": ["A"]},
+     {"call_source": ["mix"], "dates": 2, "rows": [1, 1, 1, 1], "set": "10", "shrike": ["B"]},
+     {"call_source": ["solo"], "dates": 1, "rows": [1, 1, 1, 1], "set": "11", "shrike": ["B"]},
+     {"call_source": ["mix"], "dates": 1, "rows": [1, 1, 1, 1], "set": "12", "shrike": ["A"]},
+     {"call_source": ["solo"], "dates": 1, "rows": [1, 1, 1, 1], "set": "13", "shrike": ["A"]},
+     {"call_source": ["mix"], "dates": 1, "rows": [1, 1, 1, 1], "set": "14", "shrike": ["B"]},
+     {"call_source": ["solo"], "dates": 2, "rows": [1, 1, 1, 1], "set": "15", "shrike": ["B"]},
+     {"call_source": ["mix"], "dates": 2, "rows": [1, 1, 1, 1], "set": "16", "shrike": ["A"]}
+    ],
+    "treatments": ["1A-R", "2A-R", "1R-A", "2R-A"]
+   },
+   "sets": 16,
+   "shrike": {"rows": {"A": 32, "B": 32}, "sets": {"A": 8, "B": 8}, "sets_with_several_values": []}
+  },
+  "merge_proportion.txt": {
+   "blocks_match_supplementary_table_3": true,
+   "call_source": {"rows": {"mix": 32, "solo": 32}, "sets": {"mix": 8, "solo": 8}, "sets_with_several_values": []},
+   "cells_missing": [],
+   "cells_repeated": [],
+   "cells_with_other_treatment": [],
+   "checks": {
+    "key_column": true,
+    "one_row_per_cell": true,
+    "rows_and_sets": true,
+    "shared_callers": true,
+    "source_birds": true,
+    "treatments": true
+   },
+   "columns": [
+    {"distinct": 13, "empty": 0, "kind": "design", "name": "date"},
+    {"distinct": 16, "empty": 0, "kind": "design", "name": "caller_ID"},
+    {"distinct": 4, "empty": 0, "kind": "design", "name": "trt"},
+    {"empty": 0, "kind": "outcome", "name": "2m"},
+    {"empty": 0, "kind": "outcome", "name": "wing"},
+    {"empty": 0, "kind": "observed covariate", "name": "flock_size"},
+    {"distinct": 2, "empty": 0, "kind": "design", "name": "shrike"},
+    {"distinct": 2, "empty": 0, "kind": "design", "name": "call_source"}
+   ],
+   "date": {
+    "dates_with_several_sets": 7,
+    "distinct": 13,
+    "first": "2020-10-27",
+    "last": "2020-12-04",
+    "rows_per_date": {
+     "2020-10-27": 3,
+     "2020-10-28": 8,
+     "2020-10-30": 4,
+     "2020-10-31": 7,
+     "2020-11-01": 6,
+     "2020-11-03": 3,
+     "2020-11-04": 8,
+     "2020-11-05": 9,
+     "2020-11-06": 1,
+     "2020-11-07": 3,
+     "2020-12-01": 4,
+     "2020-12-02": 3,
+     "2020-12-04": 5
+    },
+    "sets_by_number_of_dates": {"1": 8, "2": 7, "3": 1}
+   },
+   "linked_sets_per_article": [],
+   "rows": 64,
+   "rows_per_set": {"4": 16},
+   "rows_per_treatment": {"1A-R": 16, "1R-A": 16, "2A-R": 16, "2R-A": 16},
+   "rows_without_set": 0,
+   "set_by_treatment": {
+    "counts": [
+     {"call_source": ["solo"], "dates": 2, "rows": [1, 1, 1, 1], "set": "1", "shrike": ["A"]},
+     {"call_source": ["mix"], "dates": 1, "rows": [1, 1, 1, 1], "set": "2", "shrike": ["B"]},
+     {"call_source": ["solo"], "dates": 2, "rows": [1, 1, 1, 1], "set": "3", "shrike": ["B"]},
+     {"call_source": ["mix"], "dates": 2, "rows": [1, 1, 1, 1], "set": "4", "shrike": ["A"]},
+     {"call_source": ["solo"], "dates": 1, "rows": [1, 1, 1, 1], "set": "5", "shrike": ["A"]},
+     {"call_source": ["mix"], "dates": 2, "rows": [1, 1, 1, 1], "set": "6", "shrike": ["B"]},
+     {"call_source": ["solo"], "dates": 1, "rows": [1, 1, 1, 1], "set": "7", "shrike": ["B"]},
+     {"call_source": ["mix"], "dates": 3, "rows": [1, 1, 1, 1], "set": "8", "shrike": ["A"]},
+     {"call_source": ["solo"], "dates": 1, "rows": [1, 1, 1, 1], "set": "9", "shrike": ["A"]},
+     {"call_source": ["mix"], "dates": 2, "rows": [1, 1, 1, 1], "set": "10", "shrike": ["B"]},
+     {"call_source": ["solo"], "dates": 1, "rows": [1, 1, 1, 1], "set": "11", "shrike": ["B"]},
+     {"call_source": ["mix"], "dates": 1, "rows": [1, 1, 1, 1], "set": "12", "shrike": ["A"]},
+     {"call_source": ["solo"], "dates": 1, "rows": [1, 1, 1, 1], "set": "13", "shrike": ["A"]},
+     {"call_source": ["mix"], "dates": 1, "rows": [1, 1, 1, 1], "set": "14", "shrike": ["B"]},
+     {"call_source": ["solo"], "dates": 2, "rows": [1, 1, 1, 1], "set": "15", "shrike": ["B"]},
+     {"call_source": ["mix"], "dates": 2, "rows": [1, 1, 1, 1], "set": "16", "shrike": ["A"]}
+    ],
+    "treatments": ["1A-R", "2A-R", "1R-A", "2R-A"]
+   },
+   "sets": 16,
+   "shrike": {"rows": {"A": 32, "B": 32}, "sets": {"A": 8, "B": 8}, "sets_with_several_values": []}
+  }
+ },
+ "treatment_labels": {
+  "1A-R": {"order": "alert-recruitment", "speakers": 1},
+  "1R-A": {"order": "recruitment-alert", "speakers": 1},
+  "2A-R": {"order": "alert-recruitment", "speakers": 2},
+  "2R-A": {"order": "recruitment-alert", "speakers": 2}
+ },
+ "verdict": {
+  "failed": [],
+  "go": true,
+  "never": "a random split of the 64 rows, sets guessed from row order, sets inferred from outcomes or flock size",
+  "tables_agree": {"row_by_row_on_design_columns": true, "set_by_treatment": true}
+ },
+ "version": 1
+}
