@@ -1,4 +1,4 @@
-"""Verify the bundled studies offline, or opt in to two pinned public downloads."""
+"""Verify the bundled studies offline. Downloads and local S08 files are opt-in."""
 
 import argparse
 import hashlib
@@ -44,9 +44,9 @@ def inputs(folder, download):
     return paths
 
 
-def verify(name, script="run.py", args=()):
+def verify(name, script="run.py", args=(), flags=()):
     folder = ROOT / "experiments" / name
-    actual = json.loads(subprocess.check_output([sys.executable, folder / script, *args]))
+    actual = json.loads(subprocess.check_output([sys.executable, *flags, folder / script, *args]))
     expected = json.loads((folder / "reference.json").read_text(encoding="utf-8"))
     if actual != expected:
         raise ValueError(f"{name} differs from reference.json. Inspect the direct run.")
@@ -58,12 +58,18 @@ def main():
     parser.add_argument("--data-dir", type=Path, help="Also run both zebra finch studies")
     parser.add_argument("--download", action="store_true",
                         help="Fetch missing inputs into --data-dir or ignored data/")
+    parser.add_argument("--s08-dir", type=Path,
+                        help="Also recount H05 coverage from local S08 MABI files. Never downloads")
     args = parser.parse_args()
     try:
         verify("h03_alarm")
         sample = ROOT / "experiments/h05_chorus/example.csv"
         verify("h05_chorus", "audit.py", [sample, "--a", "A", "--b", "B", "--band", "2000", "3000"])
-        print("H05 uses a synthetic fixture only.")
+        if args.s08_dir:
+            # Isolated mode keeps Python from importing anything beside the data.
+            verify("h05_mabi_coverage", "coverage.py", [args.s08_dir], flags=["-I"])
+        else:
+            print("Optional H05 MABI coverage requires --s08-dir PATH. See SOURCES.md.")
         if args.data_dir or args.download:
             book, trials = inputs(args.data_dir or ROOT / "data", args.download)
             verify("h01_familiarity", args=[book])

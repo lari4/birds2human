@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1094" height="344" viewBox="0 0 1094 344" role="img">
-<title>Birds2Human research status. H01 Familiarity exploratory, H02 Memory exploratory, H03 Alarm calls exploratory, H04 Call order proposed, H05 Dawn chorus synthetic, H06 Timing proposed, H07 Head turns proposed</title>
+<title>Birds2Human research status. H01 Familiarity exploratory, H02 Memory exploratory, H03 Alarm calls exploratory, H04 Call order proposed, H05 Dawn chorus exploratory, H06 Timing proposed, H07 Head turns proposed</title>
 <rect width="1094" height="344" fill="#103b36" rx="18"/>
 <g fill="#f3f5e6" font-family="Arial, Helvetica, sans-serif">
 <text x="35" y="46" font-family="monospace" font-size="16" letter-spacing="3" fill="#97e3c2">OPEN BIOACOUSTICS  /  FIELD NOTES</text>
@@ -51,10 +51,10 @@
  <text y="78" fill="#b2cbcd" font-size="16">proposed</text>
 </g>
 <g transform="translate(626 233)">
- <path d="M0 0h137" stroke="#ffc482" stroke-width="4"/>
- <text y="25" fill="#ffc482" font-family="monospace" font-size="15">H05</text>
+ <path d="M0 0h137" stroke="#97e3c2" stroke-width="4"/>
+ <text y="25" fill="#97e3c2" font-family="monospace" font-size="15">H05</text>
  <text y="53" font-size="19" font-weight="bold">Dawn chorus</text>
- <text y="78" fill="#ffc482" font-size="16">synthetic</text>
+ <text y="78" fill="#97e3c2" font-size="16">exploratory</text>
 </g>
 <g transform="translate(774 233)">
  <path d="M0 0h137" stroke="#b2cbcd" stroke-width="4"/>

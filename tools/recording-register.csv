@@ -67,3 +67,27 @@ date,run,source,source_version,unit_type,unit_id,within,role,flag,alias_group,un
 2026-12-25,B03,S04,PMC5816198 Fig. 3,aggregate,fig3-approach-counts,,development,,,7,Seven published cells with 84 trials. The model was fitted here. Individual birds cannot be identified.
 2026-12-25,B03,S05,doi:10.1016/j.cub.2020.04.062 Fig. 2,aggregate,fig2-approach-counts,,held-out,non-independent,,7,Seven published cells with 93 trials. Scored here. The outcomes were published and read before the analysis.
 2026-12-25,A01,synthetic,experiments/h05_chorus/example.csv,recording,file1,,synthetic,,,1,Invented boxes for one site-day. No animal data.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1001,park:MABI,development,,,1,19 ten-minute recordings on 19 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1002,park:MABI,development,,,1,19 ten-minute recordings on 19 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1003,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1004,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1005,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1006,park:MABI,development,,,1,15 ten-minute recordings on 15 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1007,park:MABI,development,,,1,20 ten-minute recordings on 20 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1008,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1009,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1010,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1101,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1102,park:MABI,development,,,1,20 ten-minute recordings on 20 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1103,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1104,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1105,park:MABI,development,,,1,16 ten-minute recordings on 16 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1106,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1107,park:MABI,development,,,1,19 ten-minute recordings on 19 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1108,park:MABI,development,,,1,20 ten-minute recordings on 20 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1110,park:MABI,development,,,1,19 ten-minute recordings on 19 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1201,park:MABI,development,,,1,20 ten-minute recordings on 20 days. Opportunities counted and species pair and band chosen here. No B response scored. One further recording was excluded for a malformed box.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1202,park:MABI,development,,,1,16 ten-minute recordings on 16 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1203,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1204,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1205,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.

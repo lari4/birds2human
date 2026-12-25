@@ -1,0 +1,413 @@
+{
+ "attrition": {
+  "background_noted": 1195,
+  "clipped": 0,
+  "duplicate": 0,
+  "empty_recordings": 0,
+  "excluding_rows_empty_label": 0,
+  "excluding_rows_end_not_after_start": 0,
+  "excluding_rows_high_not_above_low": 1,
+  "excluding_rows_missing_or_non_numeric_bounds": 0,
+  "excluding_rows_negative_or_non_finite_bounds": 0,
+  "excluding_rows_start_at_or_after_600s": 0,
+  "excluding_rows_wrong_field_count": 0,
+  "kept_boxes": 94967,
+  "kept_recordings": 476,
+  "label_trimmed": 3,
+  "listed": 477,
+  "malformed_recordings": 1,
+  "missing_tables": 0,
+  "no_third_round": 0,
+  "other_view": 0,
+  "rows": 95205,
+  "rows_in_malformed_recordings": 238,
+  "tables": 477
+ },
+ "b_bands": {
+  "AMCR": {"band_hz": ["0", "2540"], "isolated_boxes": 384},
+  "BCCH": {"band_hz": ["2193", "5333"], "isolated_boxes": 350},
+  "BLBW": {"band_hz": ["4964", "10133"], "isolated_boxes": 308},
+  "BLJA": {"band_hz": ["505", "5195"], "isolated_boxes": 279},
+  "BTBW": {"band_hz": ["2498", "7622"], "isolated_boxes": 612},
+  "BTNW": {"band_hz": ["2878", "7486"], "isolated_boxes": 938},
+  "EAWP": {"band_hz": ["2133", "5888"], "isolated_boxes": 1397},
+  "OVEN": {"band_hz": ["1822", "8288"], "isolated_boxes": 2660},
+  "REVI": {"band_hz": ["1501", "5772"], "isolated_boxes": 141},
+  "SCTA": {"band_hz": ["1235", "4964"], "isolated_boxes": 434}
+ },
+ "candidates": [
+  {"boxes": 18051, "recordings": 449, "species": "OVEN"},
+  {"boxes": 3542, "recordings": 381, "species": "REVI"},
+  {"boxes": 3544, "recordings": 258, "species": "AMCR"},
+  {"boxes": 8005, "recordings": 256, "species": "EAWP"},
+  {"boxes": 6133, "recordings": 256, "species": "BTNW"},
+  {"boxes": 5061, "recordings": 232, "species": "BTBW"},
+  {"boxes": 1777, "recordings": 165, "species": "BLJA"},
+  {"boxes": 2640, "recordings": 162, "species": "BLBW"},
+  {"boxes": 2539, "recordings": 159, "species": "BCCH"},
+  {"boxes": 2969, "recordings": 158, "species": "SCTA"}
+ ],
+ "controls": {
+  "band_above_nyquist": {"eligible_ends": 0, "potential_pairs": 0},
+  "third_species_shifted_300s": {
+   "coupled": true,
+   "eligible_change": {"in_band": -0.047, "out_of_band": -0.373},
+   "eligible_ends": {"in_band": 5849, "none": 3415, "out_of_band": 126},
+   "potential_pairs": {"in_band": 1151, "none": 725, "out_of_band": 17}
+  }
+ },
+ "grid": [
+  ["OVEN", "REVI", 0, 4, 110, 9, 1592, 119],
+  ["OVEN", "AMCR", 0, 3, 76, 4, 580, 146],
+  ["OVEN", "EAWP", 1, 6, 1018, 13, 6133, 182],
+  ["OVEN", "BTNW", 1, 7, 985, 15, 5373, 205],
+  ["OVEN", "BTBW", 1, 7, 926, 14, 5521, 168],
+  ["OVEN", "BLJA", 0, 4, 1092, 7, 6166, 171],
+  ["OVEN", "BLBW", 1, 8, 21, 221, 393, 1364],
+  ["OVEN", "BCCH", 1, 7, 1125, 20, 6299, 227],
+  ["OVEN", "SCTA", 2, 8, 1163, 19, 6135, 201],
+  ["REVI", "OVEN", 0, 0, 8, 0, 151, 9],
+  ["REVI", "AMCR", 0, 0, 0, 1, 47, 49],
+  ["REVI", "EAWP", 0, 1, 21, 1, 317, 27],
+  ["REVI", "BTNW", 0, 0, 16, 0, 253, 21],
+  ["REVI", "BTBW", 0, 0, 19, 0, 275, 18],
+  ["REVI", "BLJA", 0, 1, 25, 3, 322, 25],
+  ["REVI", "BLBW", 0, 0, 0, 0, 2, 1],
+  ["REVI", "BCCH", 0, 0, 32, 0, 340, 33],
+  ["REVI", "SCTA", 0, 1, 29, 2, 319, 29],
+  ["AMCR", "OVEN", 0, 0, 3, 0, 30, 0],
+  ["AMCR", "REVI", 0, 0, 0, 0, 9, 0],
+  ["AMCR", "EAWP", 0, 0, 3, 0, 40, 0],
+  ["AMCR", "BTNW", 0, 0, 2, 0, 33, 0],
+  ["AMCR", "BTBW", 0, 0, 3, 0, 32, 0],
+  ["AMCR", "BLJA", 0, 0, 29, 0, 231, 2],
+  ["AMCR", "BLBW", 0, 0, 0, 0, 2, 5],
+  ["AMCR", "BCCH", 0, 0, 4, 0, 51, 1],
+  ["AMCR", "SCTA", 0, 0, 12, 0, 122, 2],
+  ["EAWP", "OVEN", 0, 0, 88, 0, 1991, 26],
+  ["EAWP", "REVI", 0, 1, 14, 1, 844, 39],
+  ["EAWP", "AMCR", 0, 0, 1, 0, 66, 20],
+  ["EAWP", "BTNW", 0, 0, 96, 0, 2723, 66],
+  ["EAWP", "BTBW", 0, 0, 126, 0, 2874, 58],
+  ["EAWP", "BLJA", 0, 0, 140, 2, 3235, 54],
+  ["EAWP", "BLBW", 0, 0, 0, 1, 3, 18],
+  ["EAWP", "BCCH", 0, 1, 140, 2, 3586, 85],
+  ["EAWP", "SCTA", 0, 1, 154, 2, 3459, 66],
+  ["BTNW", "OVEN", 0, 0, 62, 0, 1904, 26],
+  ["BTNW", "REVI", 0, 0, 8, 2, 459, 33],
+  ["BTNW", "AMCR", 0, 0, 0, 0, 4, 1],
+  ["BTNW", "EAWP", 0, 0, 70, 0, 2504, 51],
+  ["BTNW", "BTBW", 0, 0, 78, 0, 2426, 54],
+  ["BTNW", "BLJA", 0, 0, 27, 0, 724, 22],
+  ["BTNW", "BLBW", 0, 1, 1, 14, 79, 435],
+  ["BTNW", "BCCH", 0, 0, 77, 0, 2404, 59],
+  ["BTNW", "SCTA", 0, 0, 38, 0, 1085, 31],
+  ["BTBW", "OVEN", 0, 0, 26, 0, 1799, 17],
+  ["BTBW", "REVI", 0, 0, 5, 0, 518, 24],
+  ["BTBW", "AMCR", 0, 0, 0, 0, 25, 1],
+  ["BTBW", "EAWP", 0, 0, 31, 0, 2292, 33],
+  ["BTBW", "BTNW", 0, 0, 33, 0, 2078, 40],
+  ["BTBW", "BLJA", 0, 0, 34, 0, 1604, 13],
+  ["BTBW", "BLBW", 0, 0, 0, 7, 106, 372],
+  ["BTBW", "BCCH", 0, 0, 42, 0, 2430, 41],
+  ["BTBW", "SCTA", 0, 0, 39, 0, 1961, 22],
+  ["BLJA", "OVEN", 0, 0, 37, 0, 232, 4],
+  ["BLJA", "REVI", 0, 0, 23, 0, 190, 6],
+  ["BLJA", "AMCR", 0, 2, 18, 5, 160, 63],
+  ["BLJA", "EAWP", 0, 0, 82, 0, 437, 13],
+  ["BLJA", "BTNW", 0, 0, 49, 0, 270, 6],
+  ["BLJA", "BTBW", 0, 0, 57, 0, 295, 7],
+  ["BLJA", "BLBW", 0, 1, 4, 4, 30, 31],
+  ["BLJA", "BCCH", 0, 0, 78, 0, 477, 14],
+  ["BLJA", "SCTA", 0, 0, 89, 0, 487, 10],
+  ["BLBW", "OVEN", 0, 0, 4, 0, 344, 8],
+  ["BLBW", "REVI", 0, 0, 0, 0, 14, 0],
+  ["BLBW", "AMCR", 0, 0, 0, 0, 1, 0],
+  ["BLBW", "EAWP", 0, 0, 1, 0, 114, 1],
+  ["BLBW", "BTNW", 0, 0, 6, 0, 499, 14],
+  ["BLBW", "BTBW", 0, 0, 6, 0, 469, 12],
+  ["BLBW", "BLJA", 0, 0, 0, 0, 14, 0],
+  ["BLBW", "BCCH", 0, 0, 0, 0, 84, 0],
+  ["BLBW", "SCTA", 0, 0, 0, 0, 26, 0],
+  ["BCCH", "OVEN", 0, 0, 34, 1, 228, 2],
+  ["BCCH", "REVI", 0, 0, 20, 0, 224, 9],
+  ["BCCH", "AMCR", 0, 0, 0, 0, 11, 5],
+  ["BCCH", "EAWP", 0, 1, 68, 1, 614, 13],
+  ["BCCH", "BTNW", 0, 0, 47, 1, 383, 7],
+  ["BCCH", "BTBW", 0, 0, 43, 0, 380, 7],
+  ["BCCH", "BLJA", 0, 0, 65, 0, 484, 12],
+  ["BCCH", "BLBW", 0, 2, 4, 6, 25, 77],
+  ["BCCH", "SCTA", 0, 1, 66, 1, 608, 16],
+  ["SCTA", "OVEN", 0, 0, 17, 0, 261, 3],
+  ["SCTA", "REVI", 0, 0, 16, 0, 490, 19],
+  ["SCTA", "AMCR", 0, 0, 19, 0, 233, 104],
+  ["SCTA", "EAWP", 0, 1, 75, 1, 1069, 28],
+  ["SCTA", "BTNW", 0, 0, 19, 0, 225, 7],
+  ["SCTA", "BTBW", 0, 0, 24, 0, 318, 6],
+  ["SCTA", "BLJA", 0, 0, 96, 0, 1068, 21],
+  ["SCTA", "BLBW", 0, 0, 0, 0, 0, 0],
+  ["SCTA", "BCCH", 0, 1, 91, 1, 1128, 34]
+ ],
+ "grid_columns": [
+  "a",
+  "b",
+  "supporting_sites",
+  "sites_with_both_bands",
+  "pairs_in_band",
+  "pairs_out_of_band",
+  "eligible_in_band",
+  "eligible_out_of_band"
+ ],
+ "leave_one_site_out": {"pairs_in_band": [975, 1162], "pairs_out_of_band": [13, 19], "supporting_sites": [1, 2]},
+ "observed": {
+  "bird_labels": 77,
+  "days": 24,
+  "kept_boxes_over_30s": 2923,
+  "kept_boxes_over_30s_top_label": ["REVI", 2665],
+  "kept_boxes_without_bird_label": 886,
+  "label_counts_unlike_species_list": {"BCCH": [2539, 2535]},
+  "labels": 82,
+  "labels_missing_from_species_list": [],
+  "latest_box_end_s": "600.000000000",
+  "same_label_boxes_overlapping": 2176,
+  "same_label_gaps_under_2s": 12280,
+  "site_days": 476,
+  "sites": 24
+ },
+ "primary": {
+  "a": "OVEN",
+  "b": "SCTA",
+  "b_band_hz": ["1235", "4964"],
+  "both_bands": {
+   "eligible": {"days": 19, "site_days": 85, "sites": 23},
+   "paired": {"days": 8, "site_days": 11, "sites": 8}
+  },
+  "eligible_ends": {"in_band": 6135, "none": 3716, "out_of_band": 201},
+  "eligible_units": {
+   "in_band": {"days": 24, "site_days": 433, "sites": 24},
+   "none": {"days": 23, "site_days": 341, "sites": 24},
+   "out_of_band": {"days": 19, "site_days": 85, "sites": 23}
+  },
+  "files": 476,
+  "input_units": {"days": 24, "site_days": 476, "sites": 24},
+  "paired_units": {
+   "in_band": {"days": 23, "site_days": 243, "sites": 24},
+   "none": {"days": 22, "site_days": 171, "sites": 23},
+   "out_of_band": {"days": 8, "site_days": 11, "sites": 8}
+  },
+  "park": "MABI",
+  "per_site": [
+   {
+    "days": 19,
+    "eligible_ends": {"in_band": 266, "none": 181, "out_of_band": 6},
+    "files": 19,
+    "potential_pairs": {"in_band": 38, "none": 34, "out_of_band": 1},
+    "site": "MABI1001"
+   },
+   {
+    "days": 19,
+    "eligible_ends": {"in_band": 92, "none": 35, "out_of_band": 1},
+    "files": 19,
+    "potential_pairs": {"in_band": 1, "none": 0, "out_of_band": 0},
+    "site": "MABI1002"
+   },
+   {
+    "days": 21,
+    "eligible_ends": {"in_band": 180, "none": 114, "out_of_band": 0},
+    "files": 21,
+    "potential_pairs": {"in_band": 3, "none": 7, "out_of_band": 0},
+    "site": "MABI1003"
+   },
+   {
+    "days": 21,
+    "eligible_ends": {"in_band": 338, "none": 61, "out_of_band": 1},
+    "files": 21,
+    "potential_pairs": {"in_band": 40, "none": 5, "out_of_band": 0},
+    "site": "MABI1004"
+   },
+   {
+    "days": 21,
+    "eligible_ends": {"in_band": 309, "none": 59, "out_of_band": 4},
+    "files": 21,
+    "potential_pairs": {"in_band": 32, "none": 6, "out_of_band": 1},
+    "site": "MABI1005"
+   },
+   {
+    "days": 15,
+    "eligible_ends": {"in_band": 168, "none": 152, "out_of_band": 13},
+    "files": 15,
+    "potential_pairs": {"in_band": 16, "none": 15, "out_of_band": 0},
+    "site": "MABI1006"
+   },
+   {
+    "days": 20,
+    "eligible_ends": {"in_band": 509, "none": 217, "out_of_band": 5},
+    "files": 20,
+    "potential_pairs": {"in_band": 113, "none": 42, "out_of_band": 0},
+    "site": "MABI1007"
+   },
+   {
+    "days": 21,
+    "eligible_ends": {"in_band": 249, "none": 299, "out_of_band": 17},
+    "files": 21,
+    "potential_pairs": {"in_band": 38, "none": 84, "out_of_band": 2},
+    "site": "MABI1008"
+   },
+   {
+    "days": 21,
+    "eligible_ends": {"in_band": 185, "none": 200, "out_of_band": 14},
+    "files": 21,
+    "potential_pairs": {"in_band": 42, "none": 34, "out_of_band": 0},
+    "site": "MABI1009"
+   },
+   {
+    "days": 21,
+    "eligible_ends": {"in_band": 198, "none": 561, "out_of_band": 15},
+    "files": 21,
+    "potential_pairs": {"in_band": 52, "none": 170, "out_of_band": 1},
+    "site": "MABI1010"
+   },
+   {
+    "days": 21,
+    "eligible_ends": {"in_band": 273, "none": 100, "out_of_band": 32},
+    "files": 21,
+    "potential_pairs": {"in_band": 65, "none": 35, "out_of_band": 6},
+    "site": "MABI1101"
+   },
+   {
+    "days": 20,
+    "eligible_ends": {"in_band": 308, "none": 89, "out_of_band": 3},
+    "files": 20,
+    "potential_pairs": {"in_band": 34, "none": 9, "out_of_band": 1},
+    "site": "MABI1102"
+   },
+   {
+    "days": 21,
+    "eligible_ends": {"in_band": 197, "none": 64, "out_of_band": 2},
+    "files": 21,
+    "potential_pairs": {"in_band": 29, "none": 6, "out_of_band": 0},
+    "site": "MABI1103"
+   },
+   {
+    "days": 21,
+    "eligible_ends": {"in_band": 549, "none": 21, "out_of_band": 3},
+    "files": 21,
+    "potential_pairs": {"in_band": 188, "none": 1, "out_of_band": 0},
+    "site": "MABI1104"
+   },
+   {
+    "days": 16,
+    "eligible_ends": {"in_band": 223, "none": 177, "out_of_band": 6},
+    "files": 16,
+    "potential_pairs": {"in_band": 53, "none": 57, "out_of_band": 0},
+    "site": "MABI1105"
+   },
+   {
+    "days": 21,
+    "eligible_ends": {"in_band": 290, "none": 341, "out_of_band": 6},
+    "files": 21,
+    "potential_pairs": {"in_band": 77, "none": 113, "out_of_band": 0},
+    "site": "MABI1106"
+   },
+   {
+    "days": 19,
+    "eligible_ends": {"in_band": 184, "none": 313, "out_of_band": 9},
+    "files": 19,
+    "potential_pairs": {"in_band": 28, "none": 68, "out_of_band": 2},
+    "site": "MABI1107"
+   },
+   {
+    "days": 20,
+    "eligible_ends": {"in_band": 377, "none": 150, "out_of_band": 35},
+    "files": 20,
+    "potential_pairs": {"in_band": 95, "none": 40, "out_of_band": 5},
+    "site": "MABI1108"
+   },
+   {
+    "days": 19,
+    "eligible_ends": {"in_band": 162, "none": 259, "out_of_band": 7},
+    "files": 19,
+    "potential_pairs": {"in_band": 18, "none": 33, "out_of_band": 0},
+    "site": "MABI1110"
+   },
+   {
+    "days": 20,
+    "eligible_ends": {"in_band": 208, "none": 178, "out_of_band": 8},
+    "files": 20,
+    "potential_pairs": {"in_band": 23, "none": 24, "out_of_band": 0},
+    "site": "MABI1201"
+   },
+   {
+    "days": 16,
+    "eligible_ends": {"in_band": 66, "none": 70, "out_of_band": 1},
+    "files": 16,
+    "potential_pairs": {"in_band": 2, "none": 24, "out_of_band": 0},
+    "site": "MABI1202"
+   },
+   {
+    "days": 21,
+    "eligible_ends": {"in_band": 76, "none": 20, "out_of_band": 7},
+    "files": 21,
+    "potential_pairs": {"in_band": 8, "none": 1, "out_of_band": 0},
+    "site": "MABI1203"
+   },
+   {
+    "days": 21,
+    "eligible_ends": {"in_band": 281, "none": 15, "out_of_band": 3},
+    "files": 21,
+    "potential_pairs": {"in_band": 71, "none": 2, "out_of_band": 0},
+    "site": "MABI1204"
+   },
+   {
+    "days": 21,
+    "eligible_ends": {"in_band": 447, "none": 40, "out_of_band": 3},
+    "files": 21,
+    "potential_pairs": {"in_band": 97, "none": 9, "out_of_band": 0},
+    "site": "MABI1205"
+   }
+  ],
+  "potential_pairs": {"in_band": 1163, "none": 819, "out_of_band": 19}
+ },
+ "primary_funnel": {
+  "a_bouts": 13803,
+  "cover_half_of_b_band": 13783,
+  "dropped_partial_overlap": 336,
+  "dropped_several_other_boxes": 2670,
+  "in_band": 6135,
+  "inside_recording_margins": 13644,
+  "no_b_in_last_2s": 13058,
+  "none": 3716,
+  "out_of_band": 201
+ },
+ "primary_summary": {
+  "eligible_ends": {"in_band": 6135, "none": 3716, "out_of_band": 201},
+  "largest_site_share": {"in_band": 0.162, "out_of_band": 0.316},
+  "potential_pairs": {"in_band": 1163, "none": 819, "out_of_band": 19},
+  "sites_with_both_bands": 8,
+  "supporting_sites": 2
+ },
+ "source": "S08 Zenodo 20038954 DatasetMABI",
+ "verdict": "thin",
+ "without_largest_site": {
+  "both_bands": {
+   "eligible": {"days": 19, "site_days": 83, "sites": 22},
+   "paired": {"days": 8, "site_days": 11, "sites": 8}
+  },
+  "eligible_ends": {"in_band": 5586, "none": 3695, "out_of_band": 198},
+  "eligible_units": {
+   "in_band": {"days": 24, "site_days": 412, "sites": 23},
+   "none": {"days": 23, "site_days": 328, "sites": 23},
+   "out_of_band": {"days": 19, "site_days": 83, "sites": 22}
+  },
+  "largest_site_share": {"in_band": 0.116, "out_of_band": 0.316},
+  "paired_units": {
+   "in_band": {"days": 23, "site_days": 224, "sites": 23},
+   "none": {"days": 22, "site_days": 170, "sites": 22},
+   "out_of_band": {"days": 8, "site_days": 11, "sites": 8}
+  },
+  "potential_pairs": {"in_band": 975, "none": 818, "out_of_band": 19},
+  "site": "MABI1104",
+  "sites_with_both_bands": 8,
+  "supporting_sites": 2
+ }
+}
