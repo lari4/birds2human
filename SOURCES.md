@@ -63,6 +63,8 @@ These are leads for specific checks. No full dataset listed below is bundled or 
 
 2026-12-25 · A02 used S08 version 2 (Zenodo 20038954, Panwar, Cummings, Martinson, Lutz, ter Hofstede, Weed, Ayres & Symes): the 477 DatasetMABI annotation tables and the MABI rows of `recording_metadata.csv` and `species_metadata.csv`, for opportunity counts at 24 sites. No B response was scored. No ACAD, HBEF or KAWW annotation was opened, and no audio or coordinates were downloaded.
 
+2026-12-25 · [docs/RESEARCH_AGENDA.md](docs/RESEARCH_AGENDA.md) used S03 (Yu et al., `TrialData.csv` at the pinned revision) for a recount of the design, not for a run. Columns read: `Subject`, `Stimulus Call Type`, `Test Context`, `Stimulus Vocalizer` and `Stimulus Class`, over the 84,495 trials of the initial ladders. No response or outcome column was read. Result: 20 listeners, 16 song voices and 12 distance-call voices, each voice rewarded for ten listeners and nonrewarded for ten. Six callers have both call types. For all 20 listeners four of them switch class between call types and two keep it. The recount was repeated for this entry with the same counts. It has no row in the recording register because it is not a logged run. B02 had already inspected every listener and voice.
+
 Add date, study IDs, versions, original researchers and exact use here with each new analysis. List the units each run read in the [recording register](tools/recording-register.md).
 
 ## Project lineage
