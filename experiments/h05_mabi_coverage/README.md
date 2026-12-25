@@ -129,8 +129,9 @@ All 90 ordered pairs were audited. The grid is in `reference.json`.
 | Potential pairs | 1,163 | 19 | 819 |
 | Sites, days, site-days with pairs | 24, 23, 243 | 8, 8, 11 | 23, 22, 171 |
 
-- Both band conditions occur at 23 sites and 85 site-days by endings, and
-  at 8 sites and 11 site-days by pairs.
+- Both band conditions occur at 23 sites, on 19 days and at 85 site-days by
+  endings, and at 8 sites, on 8 days and at 11 site-days by pairs. A day
+  counts when both occur on that date, at one site or at two.
 - Supporting sites, with at least five pairs in each band condition: 2,
   MABI1101 and MABI1108. By endings alone 14 sites have five in each.
 - One site holds 6 of the 19 out-of-band pairs. Per-site counts are in
@@ -146,9 +147,9 @@ The same audit, pair and band on the recordings of the other 23 sites:
 | Potential pairs | 975 | 19 | 818 |
 | Sites, days, site-days with pairs | 23, 23, 224 | 8, 8, 11 | 22, 22, 170 |
 
-Both band conditions then occur at 22 sites and 83 site-days by endings, and
-at 8 sites and 11 site-days by pairs. MABI1104 holds none of the 19
-out-of-band pairs.
+Both band conditions then occur at 22 sites, on 19 days and at 83 site-days
+by endings, and at 8 sites, on 8 days and at 11 site-days by pairs. MABI1104
+holds none of the 19 out-of-band pairs.
 
 Where the endings go: 13,803 merged OVEN bouts, 13,783 cover half of the
 band, 13,644 leave room inside the recording, 13,058 have no SCTA box in the
@@ -244,6 +245,10 @@ pair, the band and the verdict are the same.
   `observed`. The description above replaces it.
 - **Step 4.** `without_largest_site` gained `eligible_units`, `paired_units`
   and `both_bands`.
+- **Days with both bands.** The A01 audit began to count days in
+  `both_bands` after this report. The two `both_bands` blocks here gained
+  `days` for endings and for pairs when the script was rerun on it, and the
+  sentences on both band conditions now give them.
 - **Exclusion cause.** The first output held only `malformed_recordings`, so
   the stated cause could not be checked from it. `attrition` gained one
   `excluding_rows_*` count for each of the seven causes, and explicit zeros

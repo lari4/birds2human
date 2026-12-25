@@ -227,7 +227,7 @@ class BoutTests(unittest.TestCase):
         # Same counts as the A01 reference for these rows.
         self.assertEqual(report["eligible_ends"], {"in_band": 1, "out_of_band": 1, "none": 4})
         self.assertEqual(report["potential_pairs"], {"in_band": 1, "out_of_band": 1, "none": 1})
-        self.assertEqual(report["both_bands"]["paired"], {"sites": 1, "site_days": 1})
+        self.assertEqual(report["both_bands"]["paired"], {"sites": 1, "days": 1, "site_days": 1})
         steps = coverage.funnel(files, "AAAA", "BBBB", Decimal(2000), Decimal(3000))
         self.assertEqual(steps["a_bouts"], 6)
         self.assertEqual({g: steps.get(g, 0) for g in chorus.GROUPS}, report["eligible_ends"])
@@ -372,8 +372,10 @@ class CoverageTests(unittest.TestCase):
             "none": {"sites": 1, "days": 13, "site_days": 13}})
         self.assertEqual(reduced["eligible_units"]["none"],
                          {"sites": 1, "days": 14, "site_days": 14})
-        self.assertEqual(reduced["both_bands"], {"eligible": {"sites": 1, "site_days": 1},
-                                                 "paired": {"sites": 1, "site_days": 1}})
+        self.assertEqual(primary["both_bands"]["paired"], {"sites": 2, "days": 7, "site_days": 8})
+        self.assertEqual(reduced["both_bands"], {
+            "eligible": {"sites": 1, "days": 1, "site_days": 1},
+            "paired": {"sites": 1, "days": 1, "site_days": 1}})
         self.assertEqual(report["leave_one_site_out"], {
             "supporting_sites": [0, 1], "pairs_in_band": [1, 8], "pairs_out_of_band": [1, 8]})
         controls = report["controls"]

@@ -178,7 +178,10 @@
   "a": "OVEN",
   "b": "SCTA",
   "b_band_hz": ["1235", "4964"],
-  "both_bands": {"eligible": {"site_days": 85, "sites": 23}, "paired": {"site_days": 11, "sites": 8}},
+  "both_bands": {
+   "eligible": {"days": 19, "site_days": 85, "sites": 23},
+   "paired": {"days": 8, "site_days": 11, "sites": 8}
+  },
   "eligible_ends": {"in_band": 6135, "none": 3716, "out_of_band": 201},
   "eligible_units": {
    "in_band": {"days": 24, "site_days": 433, "sites": 24},
@@ -386,7 +389,10 @@
  "source": "S08 Zenodo 20038954 DatasetMABI",
  "verdict": "thin",
  "without_largest_site": {
-  "both_bands": {"eligible": {"site_days": 83, "sites": 22}, "paired": {"site_days": 11, "sites": 8}},
+  "both_bands": {
+   "eligible": {"days": 19, "site_days": 83, "sites": 22},
+   "paired": {"days": 8, "site_days": 11, "sites": 8}
+  },
   "eligible_ends": {"in_band": 5586, "none": 3695, "out_of_band": 198},
   "eligible_units": {
    "in_band": {"days": 24, "site_days": 412, "sites": 23},
