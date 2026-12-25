@@ -31,7 +31,7 @@ Use the permissions in the user's request. Reading a prompt in the [README](READ
 - **Join the research** — When the user supplies the fork, push and PR authorization, follow the publication steps in the autoresearch skill without asking again. The grant covers one new branch on their fork and one PR to `lari4/birds2human:main`.
 - **Research locally** — Return a local patch and draft PR text. Do not fork, push or open a PR. This is the default when publication permission is absent.
 
-Neither mode authorizes merging, pushing upstream or contacting anyone separately.
+Any other external publication or outreach needs separate authorization. Neither mode authorizes merging, pushing upstream or contacting anyone separately.
 
 ## Check the work
 

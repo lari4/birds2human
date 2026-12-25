@@ -34,13 +34,13 @@ Include a compact output, exact commands, source IDs, split keys, seed and count
 
 Summarize the claim and checks. Draft the PR in English using .github/pull_request_template.md and describe AI assistance. Follow the permissions in AGENTS.md.
 
-- **Research locally** or no publication permission — Return a local patch including new files and the draft text. Stop before any GitHub writes.
+- **Research locally** or no publication permission — Return a local patch including new files and the draft text. Stop before any GitHub writes or other external publication.
 - **Join the research** with explicit authorization — Publish a reproducible contribution, including a negative result, once the repository checks pass.
 
 To submit an authorized PR, follow these steps.
 
 1. Commit only the study files and related updates. Review the full branch diff and all outgoing commits for unrelated files, raw data, sensitive locations, personal information, local paths and secrets. Keep them out of the submission.
-2. Verify the signed-in account. Create or reuse its fork of `lari4/birds2human`. Check the destination URL before pushing only the study branch to that fork. The remote named `origin` may point upstream.
+2. Verify the signed-in account. If several accounts are signed in, or the active one is a shared or bot account, use only the account the user named. If none was named, treat publication as blocked. Create or reuse its fork of `lari4/birds2human`. Check the destination URL before pushing only the study branch to that fork. The remote named `origin` may point upstream.
 3. Open one PR from that branch to `lari4/birds2human:main` using the draft. Check for an existing PR from the same branch before retrying. Return the PR URL and leave merging to the maintainer.
 
 If checks fail or publication is blocked, return the local patch, draft text, blocker and links to any work already published. Never push to the upstream repository or contact researchers.

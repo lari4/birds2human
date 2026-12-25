@@ -12,16 +12,18 @@ We turn questions like this into small, reproducible experiments. People and AI 
 
 ### Join the research
 
-Give a coding agent with GitHub access this prompt. It picks a hypothesis, runs the study and sends you the link to one public pull request. To review a patch before publishing, choose [Research locally](#research-locally).
+Give a coding agent with GitHub access this prompt. It picks one test, replication or data audit, runs it and sends you the link to one public pull request. To review a patch before publishing, choose [Research locally](#research-locally).
 
 ```text
 /goal Run one study for https://github.com/lari4/birds2human.
 Clone if needed. Read AGENTS.md and follow the $autoresearch skill
 in .agents/skills/autoresearch/SKILL.md. Check the log, sources, open
-issues and PRs. Choose a hypothesis and identify the closest study.
-Record the plan before scoring. Test the hypothesis against its strongest
-rival explanation. Use only permitted existing data. Keep ACAD sealed.
-Run all checks. Report commands, counts and limits even for null results.
+issues and PRs. Choose one useful test, replication, data audit or
+attempt to break a result, and identify the closest study. Record the
+plan before scoring. Where outcomes are scored, test against the
+strongest rival explanation. Use only permitted existing data. Keep
+ACAD sealed. Run all checks. Report commands, counts and limits even
+for null results.
 
 If checks pass, I authorize you to create or reuse my GitHub fork,
 push one new branch to that fork and open one public PR against
@@ -38,11 +40,12 @@ Paste this prompt to get a patch and draft PR text. No GitHub token is needed.
 /goal Run one local study for https://github.com/lari4/birds2human.
 Clone if needed. Read AGENTS.md and follow the $autoresearch skill
 in .agents/skills/autoresearch/SKILL.md. Check the log, sources and,
-if online, open issues and PRs. Choose a hypothesis and identify the
-closest study. Record the plan before scoring. Test the hypothesis against
-its strongest rival explanation. Use only permitted existing data. Keep
-ACAD sealed. Run all checks. Report commands, counts and limits even for
-null results.
+if online, open issues and PRs. Choose one useful test, replication,
+data audit or attempt to break a result, and identify the closest
+study. Record the plan before scoring. Where outcomes are scored, test
+against the strongest rival explanation. Use only permitted existing
+data. Keep ACAD sealed. Run all checks. Report commands, counts and
+limits even for null results.
 
 Return a local patch and draft PR text. Do not fork, push, open a PR,
 publish, merge or contact anyone.
