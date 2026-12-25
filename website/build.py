@@ -34,6 +34,12 @@ STAGES = {
     "inconclusive": ("Inconclusive test", "The test could not distinguish the explanations."),
     "replicated": ("Replicated prediction", "An independent test supported the frozen prediction with controls."),
 }
+# A stage sentence can claim more than one question's log supports. The override
+# lapses when the ledger moves that question to another stage.
+STATUS = {
+    ("H05", "exploratory"): "We’ve counted matched moments in published annotations and found too few to test "
+                            "this there. No response has been scored, and the question stays open for other recordings.",
+}
 DIAGRAM = """
 <figure aria-label="A stops, C continues, and the start of B is unknown">
   <div><b>A</b><i></i><span>stops</span></div>
@@ -77,6 +83,7 @@ def pages(out, lengths):
     for i, row in enumerate(studies):
         code = row["id"]
         stage, status = STAGES[row["stage"]]
+        status = STATUS.get((code, row["stage"]), status)
         after = studies[(i + 1) % len(studies)]
         heading = escape(row["heading"])
         lead, _, end = heading.rpartition(" ")

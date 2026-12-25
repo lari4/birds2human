@@ -58,3 +58,31 @@ class WebsiteTest(unittest.TestCase):
                 self.assertIn(f"theories/current/{code}.md", page)
                 self.assertIn(build.STAGES[entry["stage"]][0], page)
                 self.assertIn('href="index.html#questions"', page)
+
+    def test_status_does_not_claim_an_analysis_the_log_lacks(self):
+        # A02 counted coverage for H05 and scored no response. See LOG.md.
+        generic = build.STAGES["exploratory"][1]
+        override = build.STATUS[("H05", "exploratory")]
+        ledger = build.questions()
+        self.assertEqual({row["id"]: row["stage"] for row in ledger}["H05"], "exploratory")
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder)
+            build.pages(out, [4.96, 7.96])
+            h05 = (out / "h05.html").read_text(encoding="utf-8")
+            self.assertIn(override, h05)
+            self.assertNotIn(generic, h05)
+            # Other exploratory questions scored outcomes and keep the stage sentence.
+            for row in ledger:
+                if row["stage"] == "exploratory" and row["id"] != "H05":
+                    page = (out / row["file"]).read_text(encoding="utf-8")
+                    self.assertIn(generic, page)
+                    self.assertNotIn(override, page)
+        # The override belongs to one stage. A later stage gets its own sentence.
+        for row in ledger:
+            if row["id"] == "H05":
+                row["stage"] = "proposed"
+        with tempfile.TemporaryDirectory() as folder, patch.object(build, "questions", return_value=ledger):
+            build.pages(Path(folder), [4.96, 7.96])
+            h05 = (Path(folder) / "h05.html").read_text(encoding="utf-8")
+            self.assertIn(build.STAGES["proposed"][1], h05)
+            self.assertNotIn(override, h05)

@@ -8,6 +8,8 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory outputs/pages
 ```
 
 Open `http://127.0.0.1:8000/` or open `outputs/pages/index.html` directly.
+Check seeking in the file opened directly. `http.server` ignores byte-range requests,
+so Chrome returns every seek in audio served by it to the start. GitHub Pages serves byte ranges.
 The first command downloads two [credited examples](../SOURCES.md#website-audio) into ignored
 `data/site/` and checks their SHA-256 digests. A missing or changed file stops the build.
 Use `python3 -m website.build` to rebuild from the verified cache offline.

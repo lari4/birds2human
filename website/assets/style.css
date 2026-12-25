@@ -125,7 +125,10 @@ h1 span { color: var(--mint) }
   border-right: 1px solid #265c54;
 }
 .plot img, .plot input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0 }
-.plot input { cursor: crosshair; opacity: 0 }
+.plot input { cursor: crosshair; opacity: 0; -webkit-appearance: none; appearance: none }
+/* A native thumb insets a click by half its width. At 1px a click lands under the needle. */
+.plot input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 1px; height: 100% }
+.plot input::-moz-range-thumb { width: 1px; height: 100%; border: 0 }
 .plot img { pointer-events: none; user-select: none }
 .lit { clip-path: inset(0 calc(100% - var(--t)) 0 0); filter: brightness(1.8) saturate(1.2) }
 .needle { position: absolute; left: var(--t); width: 2px; top: 0; bottom: 0; background: var(--ink); opacity: 0 }

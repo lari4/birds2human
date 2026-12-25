@@ -81,19 +81,23 @@ function setupPlayer() {
       tick();
     }
 
-    // Pause the pair when scrubbing a different track, so the two never overlap.
-    seek.addEventListener('pointerdown', () => {
+    // Pause the pair when seeking a different track, so the two never overlap.
+    function interrupt() {
       if (audio.paused && together) {
         queue(false);
         for (const other of songs) other.pause();
       }
-    });
+    }
+
+    // A pointer press stops the pair at once. A keyboard seek only fires input.
+    seek.addEventListener('pointerdown', interrupt);
     button.addEventListener('click', () => {
       queue(false);
       if (audio.paused) play(audio);
       else audio.pause();
     });
     seek.addEventListener('input', () => {
+      interrupt();
       audio.currentTime = Number(seek.value);
       draw();
     });
