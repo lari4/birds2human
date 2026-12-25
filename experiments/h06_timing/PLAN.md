@@ -149,6 +149,39 @@ plan stays as committed. Later changes go under "After scoring".
   estimator on invented rows with a known offset, a known drift and a
   shuffled indicator.
 
+## Amendment before the data · 2026-12-25
+
+Written after the estimator was run on invented rows and before
+`dataset.csv` was downloaded or opened. The plan above is unchanged, as
+committed in `b3d11e7`. Where the two differ, this section applies.
+
+1. **Best offset.** Two rows near a boundary can split the offsets that
+   reach the maximum into runs a few hundredths of a second apart. The plan
+   called that ambiguous, which would fail a clock that is plainly known.
+   The best offset of a set of rows is now the shortest arc of the circle
+   that holds every offset reaching the maximum. A set is ambiguous when
+   that arc is wider than 0.5 s. "Run" in the verdict reads as this arc.
+2. **Drift and a mixture of clocks.** When males have different offsets,
+   the pooled best offset of a half is the peak of a mixture and moves by
+   chance. The comparison of pooled halves therefore applies to the first
+   two verdicts only. The third verdict requires the comparison per male.
+   A pooled half that is ambiguous counts as drift. A male with an
+   ambiguous half is not judged, and the number judged is reported. The
+   10% is taken of all males.
+3. **Whole cycles.** `Begin` places the clock within a ten-second cycle
+   and cannot see a shift by whole cycles. For the block check the stated
+   offset is written between -5 and +5 s. If the playback starts tens of
+   seconds into the clock, the order column fails that check and the
+   stated-offset verdict with it.
+4. **Validity of `Begin` and `Overlap`.** A row is excluded for a value
+   other than 0 or 1 only in treatments `I`, `C` and `R`. In `K` the values
+   are tallied as found. `pre` rows are dropped before any validity check.
+   An order that is not a whole number excludes the row.
+5. **Halves.** If the order runs 1 to 4, the halves are the first and the
+   last twenty minutes of the clock.
+6. **Labels.** The report names males by species and a running number. The
+   recording label is not printed.
+
 ## After scoring
 
 Append a dated report with raw counts, attrition, effect sizes and intervals, control results, deviations, code revision and next test. Keep the original plan intact.
