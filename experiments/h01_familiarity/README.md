@@ -21,3 +21,44 @@ Reassign familiar labels within identical candidate sets while keeping their fre
 The secondary rule centers each male's latencies, then subtracts the mean centered latency to each voice among other listeners with the same candidate set. It gives 8/9 hits, still 5–6/7 after removing repeat panels. It uses other listeners' responses and has no independent validation. The [full sensitivity table](reference.json) names the omitted panels.
 
 Aggregates cannot recover responses that never occurred. The [next test](../../theories/current/h01.md) separates a mate from a merely familiar bird in an independent study. This pilot alone cannot do that.
+
+## Leave one male out
+
+Added 2026-12-25 for [#12](https://github.com/lari4/birds2human/issues/12). This is a sensitivity check on the nine panels already reported above, so it stays exploratory. It is no new test. The 7/9 result and the figures above stand as written.
+
+The same command now also writes `panel_gaps` and `leave_one_male_out` to [reference.json](reference.json). A panel belongs to the male named before the first underscore of its label, so M324_2 is a second panel of M324.
+
+Each panel's own result with all nine kept. A hit means the familiar female drew the shortest latency. The gap is the mean of the other female latencies minus the familiar latency.
+
+| Panel | Male | Voices | Hit | Gap, ms | Voice-adjusted hit | Voice-adjusted gap, ms |
+| --- | --- | --- | --- | --- | --- | --- |
+| M322 | M322 | 4 | yes | 157.0 | yes | 150.3 |
+| M324 | M324 | 4 | yes | 24.3 | yes | 52.9 |
+| M324_2 | M324 | 2 | yes | 17.4 | yes | 4.9 |
+| M325 | M325 | 4 | yes | 63.1 | yes | 76.5 |
+| M325_2 | M325 | 2 | no | −6.1 | yes | 9.2 |
+| M373 | M373 | 2 | yes | 5.1 | no | −10.4 |
+| M380 | M380 | 2 | yes | 18.4 | yes | 39.7 |
+| M878 | M878 | 4 | no | −10.2 | yes | 32.5 |
+| M982 | M982 | 2 | yes | 57.0 | yes | 54.4 |
+
+M322 has the largest gap under both rules. His 157.0 ms is 48% of the sum of the nine plain gaps.
+
+Drop every panel of one male, then score the rest. Both panels of M324 go together, and both of M325.
+
+| Male dropped | Panels dropped | Panels left | Hits | Mean gap, ms | Median gap, ms | Voice-adjusted hits | Voice-adjusted mean gap, ms | Voice-adjusted median gap, ms |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| None | None | 9 | 7 | 36.2 | 18.4 | 8 | 45.6 | 39.7 |
+| M322 | M322 | 8 | 6 | 21.1 | 17.9 | 7 | 28.0 | 34.9 |
+| M324 | M324, M324_2 | 7 | 5 | 40.6 | 18.4 | 5 | 53.0 | 41.1 |
+| M325 | M325, M325_2 | 7 | 6 | 38.4 | 18.4 | 6 | 46.6 | 44.8 |
+| M373 | M373 | 8 | 6 | 40.1 | 21.3 | 8 | 53.5 | 49.0 |
+| M380 | M380 | 8 | 6 | 38.5 | 20.8 | 6 | 44.1 | 40.0 |
+| M878 | M878 | 8 | 7 | 42.0 | 21.3 | 7 | 50.1 | 47.1 |
+| M982 | M982 | 8 | 6 | 33.6 | 17.9 | 7 | 44.8 | 30.2 |
+
+Across the seven omissions the plain rule gives between 5/7 and 7/8 hits. Its mean gap ranges from 21.1 to 42.0 ms and its median gap from 17.9 to 21.3 ms. The low end of the mean is the run without M322. The other six omissions keep it between 33.6 and 42.0 ms. So about 15 ms of the 36.2 ms mean rests on one male. Without him the hits go from 7/9 to 6/8 and the median from 18.4 to 17.9 ms.
+
+The voice-adjusted rule gives between 5/7 and 8/8 hits. Its mean gap ranges from 28.0 to 53.5 ms and its median gap from 30.2 to 49.0 ms. Dropping a male also removes him from the estimate of each voice's effect, so the adjusted latencies of the remaining listeners change. With all nine panels the rule scores 8/9, and both panels of M324 are hits. Removing them alone would leave 6/7, but the rerun gives 5/7. M380 is a hit too, and the rerun without him gives 6/8 where 7/8 would remain. So in both runs at least one remaining panel changed its answer. The plain rule has no such dependence.
+
+The seven omissions share most of their panels, so these ranges are not intervals. Outcomes were seen before this analysis. Seven males cannot show that either rule generalizes, whatever the table shows.
