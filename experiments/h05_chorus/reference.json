@@ -7,10 +7,12 @@
   ],
   "both_bands": {
     "eligible": {
+      "days": 1,
       "site_days": 1,
       "sites": 1
     },
     "paired": {
+      "days": 1,
       "site_days": 1,
       "sites": 1
     }
