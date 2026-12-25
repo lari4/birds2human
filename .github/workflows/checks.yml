@@ -26,6 +26,7 @@ jobs:
       - run: python3 -m unittest discover -s tests -v
       - run: python3 scripts/reproduce.py
       - run: python3 scripts/cover.py --check
+      - run: python3 scripts/register.py --check
 
   upstream:
     if: github.event_name == 'workflow_dispatch'
