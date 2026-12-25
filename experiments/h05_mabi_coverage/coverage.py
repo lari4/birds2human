@@ -197,6 +197,11 @@ def run(files, birds):
     reduced = summary([s for s in sites if s is not heaviest])
     left_out = [summary([s for s in sites if s is not out]) for out in sites]
     low, high = (Decimal(v) for v in band[b]["band_hz"])
+    # Plan step 4: the same audit, pair and band on the files of every other site.
+    others = {k: v for k, v in files.items() if v[0] != heaviest["site"]}
+    rerun = chorus.audit(StringIO(convert.normalized(others, a)), a, b, low, high)
+    if summary(rerun["per_site"]) != reduced:
+        raise ValueError("the audit without the largest site disagrees with the per-site counts")
     silent = chorus.audit(StringIO(text[a]), a, b, low + NYQUIST, high + NYQUIST)
     moved = chorus.audit(StringIO(convert.normalized(files, a, shifted(a, b))), a, b, low, high)
     steps = funnel(files, a, b, low, high)
@@ -214,7 +219,9 @@ def run(files, birds):
         "primary": primary,
         "primary_summary": full,
         "primary_funnel": steps,
-        "without_largest_site": {"site": heaviest["site"], **reduced},
+        "without_largest_site": {
+            "site": heaviest["site"], **reduced,
+            **{key: rerun[key] for key in ("eligible_units", "paired_units", "both_bands")}},
         "leave_one_site_out": {
             "supporting_sites": [min(s["supporting_sites"] for s in left_out),
                                  max(s["supporting_sites"] for s in left_out)],

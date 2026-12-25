@@ -12,7 +12,7 @@ Work from the checkout root. Read AGENTS.md first. Select a concrete question an
 
 Read the experiment log, source ledger and relevant question. Look for an equivalent analysis in the literature and open contributions. Write one sentence explaining what your result could change. If a replication, correction or data audit would be more informative than a new model, prefer it.
 
-The default first field task is H05 coverage on MABI. Never inspect ACAD in this loop. With no large files available, use the H03 counts to test a rival prediction or try to break a bundled fixture. If nothing distinguishes the proposal, stop with the missing evidence.
+The default first task is the row marked "Start here" in LOG.md. The H05 coverage audit on MABI (A02) is done and must not be repeated as a new study. Never inspect ACAD in this loop. With no large files available, use the H03 counts to test a rival prediction or try to break a bundled fixture. If nothing distinguishes the proposal, stop with the missing evidence.
 
 ## 2. State the bet
 

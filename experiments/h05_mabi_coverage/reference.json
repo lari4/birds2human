@@ -1,13 +1,24 @@
 {
  "attrition": {
   "background_noted": 1195,
+  "clipped": 0,
   "duplicate": 0,
+  "empty_recordings": 0,
+  "excluding_rows_empty_label": 0,
+  "excluding_rows_end_not_after_start": 0,
+  "excluding_rows_high_not_above_low": 1,
+  "excluding_rows_missing_or_non_numeric_bounds": 0,
+  "excluding_rows_negative_or_non_finite_bounds": 0,
+  "excluding_rows_start_at_or_after_600s": 0,
+  "excluding_rows_wrong_field_count": 0,
   "kept_boxes": 94967,
   "kept_recordings": 476,
   "label_trimmed": 3,
   "listed": 477,
   "malformed_recordings": 1,
   "missing_tables": 0,
+  "no_third_round": 0,
+  "other_view": 0,
   "rows": 95205,
   "rows_in_malformed_recordings": 238,
   "tables": 477
@@ -375,8 +386,19 @@
  "source": "S08 Zenodo 20038954 DatasetMABI",
  "verdict": "thin",
  "without_largest_site": {
+  "both_bands": {"eligible": {"site_days": 83, "sites": 22}, "paired": {"site_days": 11, "sites": 8}},
   "eligible_ends": {"in_band": 5586, "none": 3695, "out_of_band": 198},
+  "eligible_units": {
+   "in_band": {"days": 24, "site_days": 412, "sites": 23},
+   "none": {"days": 23, "site_days": 328, "sites": 23},
+   "out_of_band": {"days": 19, "site_days": 83, "sites": 22}
+  },
   "largest_site_share": {"in_band": 0.116, "out_of_band": 0.316},
+  "paired_units": {
+   "in_band": {"days": 23, "site_days": 224, "sites": 23},
+   "none": {"days": 22, "site_days": 170, "sites": 22},
+   "out_of_band": {"days": 8, "site_days": 11, "sites": 8}
+  },
   "potential_pairs": {"in_band": 975, "none": 818, "out_of_band": 19},
   "site": "MABI1104",
   "sites_with_both_bands": 8,

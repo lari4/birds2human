@@ -128,3 +128,6 @@ stays as committed. Later changes go under "After scoring".
 
 Append the dated report, deviations and code revision here or link the
 README. Keep the plan above intact.
+
+2026-12-25 · The report, the deviations and the corrections after review are
+in [README.md](README.md). The first run used the code in `674c337`.

@@ -15,6 +15,11 @@ HEADER = ["Selection", "View", "Channel", "Begin Time (s)", "End Time (s)",
 # DatasetMABI/<item>.<minute>.01x.<site>_<YYYYMMDD>_<HHMMSS>.txt
 MEMBER = re.compile(r"DatasetMABI/((\d+)\.\d+\.\w+\.(MABI\d+)_(\d{8})_\d{6})\.txt")
 DURATION, JOIN = Decimal(600), Decimal(2)
+# Why a row excludes its whole recording. One row can carry several causes.
+CAUSES = ("wrong_field_count", "missing_or_non_numeric_bounds", "negative_or_non_finite_bounds",
+          "empty_label", "end_not_after_start", "high_not_above_low", "start_at_or_after_600s")
+# Reported as zero when nothing was affected.
+STEPS = ("other_view", "clipped", "duplicate", "background_noted", "label_trimmed")
 
 
 def read_recordings(stream):
@@ -45,10 +50,12 @@ def parse(text, stem):
     rows = list(csv.reader(io.StringIO(text, newline=""), delimiter="\t"))
     if not rows or rows[0] != HEADER:
         raise ValueError("unexpected selection table header")
-    counts, labels, boxes, usable = Counter(rows=len(rows) - 1), Counter(), set(), True
+    counts = Counter({"rows": len(rows) - 1, **dict.fromkeys(STEPS, 0),
+                      **{"excluding_rows_" + cause: 0 for cause in CAUSES}})
+    labels, boxes = Counter(), set()
     for row in rows[1:]:
         if len(row) != len(HEADER):
-            usable = False
+            counts["excluding_rows_wrong_field_count"] += 1
             continue
         _, view, _, start, end, low, high, source, label, background = row
         if source != stem + ".flac":
@@ -63,11 +70,18 @@ def parse(text, stem):
         try:
             start, end, low, high = (Decimal(v.strip()) for v in (start, end, low, high))
         except InvalidOperation:
-            usable = False
-            continue
-        finite = all(v.is_finite() and v >= 0 for v in (start, end, low, high))
-        if not (label and finite and start < end and low < high) or start >= DURATION:
-            usable = False
+            causes = {"missing_or_non_numeric_bounds"}
+        else:
+            if all(v.is_finite() and v >= 0 for v in (start, end, low, high)):
+                found = {"end_not_after_start": end <= start, "high_not_above_low": high <= low,
+                         "start_at_or_after_600s": start >= DURATION}
+            else:  # NaN cannot be ordered, so the bounds are not compared
+                found = {"negative_or_non_finite_bounds": True}
+            causes = {cause for cause, hit in found.items() if hit}
+        if not label:
+            causes.add("empty_label")
+        if causes:
+            counts.update("excluding_rows_" + cause for cause in causes)
             continue
         if end > DURATION:
             counts["clipped"] += 1
@@ -75,6 +89,7 @@ def parse(text, stem):
         box = label, start, end, low, high
         counts["duplicate"] += box in boxes
         boxes.add(box)
+    usable = not any(counts["excluding_rows_" + cause] for cause in CAUSES)
     ordered = sorted(boxes, key=lambda b: (b[1], b[2], b[0], b[3], b[4]))
     return (ordered if usable else None), counts, labels
 
@@ -92,7 +107,9 @@ def load(archive, listed):
             raise ValueError("archive holds a table that DatasetMABI does not list")
         files, labels = {}, Counter()
         attrition = Counter(listed=len(listed), tables=len(names),
-                            missing_tables=len(set(listed) - tables))
+                            missing_tables=len(set(listed) - tables), no_third_round=0,
+                            malformed_recordings=0, rows_in_malformed_recordings=0,
+                            empty_recordings=0)
         for name, match in zip(names, matches):
             stem, item, site, day = match.groups()
             row = listed[stem + ".txt"]

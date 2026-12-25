@@ -1,5 +1,6 @@
 """Synthetic Raven tables in the S08 layout. No real annotation is bundled."""
 
+import csv
 from decimal import Decimal
 from io import BytesIO, StringIO
 import unittest
@@ -71,6 +72,10 @@ class SealTests(unittest.TestCase):
         ]:
             with self.assertRaises(ValueError):
                 convert.load(archive, listed)
+        with self.assertRaises(ValueError):  # a MABI table listed only in the mixed dataset
+            convert.load(bundle({mabi: good}), convert.read_recordings(
+                StringIO(listing(mabi, dataset="DatasetSIMR"))))
+        self.assertEqual(list(convert.load(bundle({mabi: good}), listed)[0]), [mabi])
         with self.assertRaises(ValueError):
             convert.normalized({held: ("ACAD3002", "20220519", [])}, "AAAA")
         # Each guard holds alone: the name pattern, then the listing.
@@ -112,14 +117,86 @@ class SealTests(unittest.TestCase):
             ("BBBB", Decimal(599), Decimal(600), Decimal(1000), Decimal(2000))]))
         expected = dict(listed=6, tables=6, rows=11, duplicate=1, label_trimmed=1, clipped=1,
                         malformed_recordings=4, empty_recordings=1, other_view=1,
-                        kept_recordings=1, kept_boxes=2, missing_tables=0)
+                        kept_recordings=1, kept_boxes=2, missing_tables=0, no_third_round=0,
+                        rows_in_malformed_recordings=7,
+                        excluding_rows_high_not_above_low=1,
+                        excluding_rows_start_at_or_after_600s=1,
+                        excluding_rows_missing_or_non_numeric_bounds=1,
+                        excluding_rows_end_not_after_start=1, excluding_rows_wrong_field_count=0,
+                        excluding_rows_empty_label=0,
+                        excluding_rows_negative_or_non_finite_bounds=0)
         self.assertEqual({k: attrition[k] for k in expected}, expected)
-        self.assertEqual(load({names[0]: tables[names[0]]}, third="")[0], {})
+        files, attrition = load({names[0]: tables[names[0]]}, third="")
+        self.assertEqual((files, attrition["no_third_round"], attrition["malformed_recordings"]),
+                         ({}, 1, 0))
+        # A listed recording without a table is attrition, not an error.
+        listed = convert.read_recordings(StringIO(listing(*names[:2])))
+        files, attrition, _ = convert.load(bundle({names[0]: tables[names[0]]}), listed)
+        self.assertEqual((list(files), attrition["listed"], attrition["missing_tables"]),
+                         ([names[0]], 2, 1))
         with self.assertRaises(ValueError):
             load({names[0]: tables[names[0]].replace("Species", "Label")})
-        with self.assertRaises(ValueError):
-            convert.load(bundle({names[0]: tables[names[0]]}), convert.read_recordings(
-                StringIO(listing(names[0]).replace("MABI1001,MABI", "MABI1002,MABI"))))
+
+    def test_listing_must_match_the_file_name_field_by_field(self):
+        name = stem(5001)
+        archive = {name: table(name, EXAMPLE)}
+        good = listing(name)
+        self.assertEqual(list(convert.load(bundle(archive), convert.read_recordings(
+            StringIO(good)))[0]), [name])
+        for field, old, new in [("ItemID", "DatasetMABI,5001,", "DatasetMABI,5009,"),
+                                ("Date", ",2022,20220520,", ",2022,20220521,"),
+                                ("SiteID", ",MABI1001,MABI,", ",MABI1002,MABI,")]:
+            with self.subTest(field=field):
+                changed = good.replace(old, new)
+                # Exactly one listed field differs from the file name.
+                before, after = (next(csv.DictReader(StringIO(text))) for text in (good, changed))
+                self.assertEqual([k for k in before if before[k] != after[k]], [field])
+                with self.assertRaisesRegex(ValueError, "file name and recording metadata"):
+                    convert.load(bundle(archive), convert.read_recordings(StringIO(changed)))
+
+    def test_each_exclusion_cause_is_counted_apart(self):
+        good = "BBBB,1,2,1000,2000"
+        cases = {                                  # one bad row -> the causes it carries
+            "BBBB,3,4,2000,2000": ["high_not_above_low"],
+            "BBBB,3,4,2000,1000": ["high_not_above_low"],
+            "BBBB,4,4,1000,2000": ["end_not_after_start"],
+            "BBBB,600,601,1000,2000": ["start_at_or_after_600s"],
+            "BBBB,x,4,1000,2000": ["missing_or_non_numeric_bounds"],
+            "BBBB,3,,1000,2000": ["missing_or_non_numeric_bounds"],
+            "BBBB,3,4,-1,2000": ["negative_or_non_finite_bounds"],
+            "BBBB,3,NaN,1000,2000": ["negative_or_non_finite_bounds"],
+            "BBBB,3,4,1000,Infinity": ["negative_or_non_finite_bounds"],
+            " ,3,4,1000,2000": ["empty_label"],
+            "BBBB,5,4,2000,1000": ["end_not_after_start", "high_not_above_low"],
+            " ,700,650,1000,2000": ["empty_label", "end_not_after_start", "start_at_or_after_600s"],
+        }
+        seen = set()
+        for i, (bad, causes) in enumerate(cases.items()):
+            with self.subTest(row=bad):
+                name = stem(5001 + i)
+                files, attrition = load({name: table(name, [good, bad])})
+                self.assertEqual(files, {})
+                self.assertEqual({c: attrition["excluding_rows_" + c] for c in convert.CAUSES},
+                                 {c: int(c in causes) for c in convert.CAUSES})
+                self.assertEqual((attrition["malformed_recordings"], attrition["kept_recordings"],
+                                  attrition["rows_in_malformed_recordings"]), (1, 0, 2))
+                seen.update(causes)
+        name = stem(5001)
+        short = table(name, [good]) + "2\tSpectrogram 1\t1\t3\t4\r\n"
+        files, attrition = load({name: short})
+        self.assertEqual((files, attrition["malformed_recordings"]), ({}, 1))
+        self.assertEqual({c: attrition["excluding_rows_" + c] for c in convert.CAUSES},
+                         {c: int(c == "wrong_field_count") for c in convert.CAUSES})
+        self.assertEqual(seen | {"wrong_field_count"}, set(convert.CAUSES))  # none left untested
+        # Rows that exclude nothing leave every cause at zero, and the zero is reported.
+        files, attrition = load({name: table(name, [good, "BBBB,599,600.4,1000,2000"])})
+        self.assertEqual(len(files[name][2]), 2)
+        self.assertEqual({k: v for k, v in attrition.items() if k.startswith("excluding_rows_")},
+                         {"excluding_rows_" + c: 0 for c in convert.CAUSES})
+        for key in ("other_view", "duplicate", "empty_recordings", "malformed_recordings",
+                    "no_third_round", "missing_tables", "rows_in_malformed_recordings"):
+            self.assertEqual(attrition[key], 0)
+        self.assertEqual(attrition["clipped"], 1)
 
 
 class BoutTests(unittest.TestCase):
@@ -223,10 +300,91 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(decide([site(40, 40)] * 7), "thin")              # too few sites
         self.assertEqual(decide([site(40, 5)] * 19), "thin")              # 95 pairs out of band
         self.assertEqual(decide([site(40, 40)] * 8), "marginal")
+        self.assertEqual(decide([site(5, 5)] * 20), "marginal")           # 100 pairs are not thin
         self.assertEqual(decide([site(40, 40)] * 12), "marginal")         # falls to 11 sites
         self.assertEqual(decide([site(40, 40)] * 13), "adequate")
         self.assertEqual(decide([site(40, 40)] * 13 + [site(400, 400)]), "marginal")  # one site dominates
         self.assertEqual(decide([site(40, 4)] * 13 + [site(40, 40)] * 8), "marginal")
+        # Only the 400-pair minimum decides: 20 supporting sites, no site above 5%.
+        self.assertEqual(decide([site(10, 10)] * 20), "marginal")         # 200 pairs per condition
+        self.assertEqual(decide([site(40, 10)] * 20), "marginal")         # 800 and 200
+        self.assertEqual(decide([site(21, 21)] * 20), "marginal")         # 399 without one site
+        self.assertEqual(decide([site(20, 20)] * 21), "adequate")         # 400 without one site
+
+    def test_run_selects_the_primary_pair_by_the_frozen_order(self):
+        """Invented boxes at ten MABI-labelled sites, built so that each sort key decides once."""
+        inside, both, bare = EXAMPLE[:8], EXAMPLE[:13], EXAMPLE[12:]  # pairs: in, in and out, none
+
+        def recording(block, a, b, shift):
+            rows, shift = [], Decimal(shift)
+            for text in block:
+                label, start, end, low, high = text.split(",")
+                rows.append(({"AAAA": a, "BBBB": b}.get(label, label), Decimal(start), Decimal(end),
+                             Decimal(low) + shift, Decimal(high) + shift))
+            # Five boxes that nothing overlaps, late in the file, so that B gets a band.
+            rows += [(b, Decimal(100 + 3 * i), Decimal(101 + 3 * i), 2000 + shift, 3000 + shift)
+                     for i in range(5)]
+            return sorted(rows, key=lambda r: (r[1], r[2], r[0], r[3], r[4]))
+
+        # A, B, shift of every band in Hz, recordings per site. Bands of different rows never meet.
+        layout = [
+            ("AAAA", "BBBB", 0, {"MABI1001": [both] * 5 + [inside] * 4, "MABI1002": [both]}),
+            ("DDDD", "EEEE", 3000, {"MABI1003": [both] * 7, "MABI1004": [both] + [bare] * 13}),
+            ("GGGG", "HHHH", 6000, {"MABI1005": [both] * 12}),
+            ("JJJJ", "KKKK", 9000, {"MABI1006": [both] * 4, "MABI1007": [both] * 4,
+                                    "MABI1008": [both] * 4}),
+            ("MMMM", "EEEE", 3000, {"MABI1009": [both] * 7, "MABI1010": [both]}),
+        ]
+        files = {}
+        for a, b, shift, sites in layout:
+            for site, blocks in sites.items():
+                for i, block in enumerate(blocks):
+                    day = f"202205{10 + i}"
+                    name = stem(5001 + len(files), site, day)
+                    files[name] = site, day, recording(block, a, b, shift)
+        report = coverage.run(files, {code for a, b, *_ in layout for code in (a, b)} | {"CCCC"})
+        # Columns: supporting sites, sites with both bands, pairs in band, pairs out of band.
+        grid = {(row[0], row[1]): row[2:6] for row in report["grid"]}
+        self.assertEqual(grid["DDDD", "EEEE"], [1, 2, 8, 8])
+        self.assertEqual(grid["JJJJ", "KKKK"], [0, 3, 12, 12])  # loses on supporting sites
+        self.assertEqual(grid["GGGG", "HHHH"], [1, 1, 12, 12])  # then on sites with both bands
+        self.assertEqual(grid["AAAA", "BBBB"], [1, 2, 10, 6])   # then on the smaller pair total
+        self.assertEqual(grid["MMMM", "EEEE"], [1, 2, 8, 8])    # then on codes
+        self.assertEqual(sum(any(row) for row in grid.values()), 5)
+        primary = report["primary"]
+        self.assertEqual((primary["a"], primary["b"], primary["b_band_hz"]),
+                         ("DDDD", "EEEE", ["5000", "6000"]))
+        self.assertEqual(report["primary_summary"]["supporting_sites"], 1)
+        self.assertEqual(report["verdict"], "thin")
+        # MABI1004 holds the most pairs once `none` is counted. Only the two band conditions rank.
+        pairs = {row["site"]: row["potential_pairs"] for row in primary["per_site"]}
+        self.assertEqual(pairs["MABI1003"], {"in_band": 7, "out_of_band": 7, "none": 0})
+        self.assertEqual(pairs["MABI1004"], {"in_band": 1, "out_of_band": 1, "none": 13})
+        reduced = report["without_largest_site"]
+        self.assertEqual(reduced["site"], "MABI1003")
+        self.assertEqual(reduced["potential_pairs"], {"in_band": 1, "out_of_band": 1, "none": 13})
+        self.assertEqual((reduced["supporting_sites"], reduced["sites_with_both_bands"]), (0, 1))
+        self.assertEqual(primary["paired_units"]["in_band"],
+                         {"sites": 2, "days": 7, "site_days": 8})
+        self.assertEqual(reduced["paired_units"], {
+            "in_band": {"sites": 1, "days": 1, "site_days": 1},
+            "out_of_band": {"sites": 1, "days": 1, "site_days": 1},
+            "none": {"sites": 1, "days": 13, "site_days": 13}})
+        self.assertEqual(reduced["eligible_units"]["none"],
+                         {"sites": 1, "days": 14, "site_days": 14})
+        self.assertEqual(reduced["both_bands"], {"eligible": {"sites": 1, "site_days": 1},
+                                                 "paired": {"sites": 1, "site_days": 1}})
+        self.assertEqual(report["leave_one_site_out"], {
+            "supporting_sites": [0, 1], "pairs_in_band": [1, 8], "pairs_out_of_band": [1, 8]})
+        controls = report["controls"]
+        self.assertEqual(controls["band_above_nyquist"], {"eligible_ends": 0, "potential_pairs": 0})
+        # Every third-species box leaves the anchors, so both band conditions empty.
+        moved = controls["third_species_shifted_300s"]
+        self.assertEqual(moved["eligible_ends"], {"in_band": 0, "out_of_band": 0, "none": 58})
+        self.assertEqual((moved["eligible_change"], moved["coupled"]),
+                         ({"in_band": -1.0, "out_of_band": -1.0}, True))
+        self.assertEqual({g: report["primary_funnel"].get(g, 0) for g in chorus.GROUPS},
+                         primary["eligible_ends"])
 
 
 if __name__ == "__main__":
