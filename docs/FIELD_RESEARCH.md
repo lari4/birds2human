@@ -2,7 +2,7 @@
 
 A design note. It covers two things from the maintainer's research report of 2026-12-25. The first is how to check for errors of audibility in existing recordings. The second is a possible independent check with new passive recordings.
 
-**Status.** Proposed. No site has been chosen and no recordings have been collected. Nothing in this note is part of the agent workflow. [AGENTS.md](../AGENTS.md) limits that workflow to authorized existing recordings and tables, and it does not instruct field playback, animal handling or new disturbances. New recording would be led by people, would be passive only and would need its own authorization.
+**Status.** The audit of existing recordings belongs to phases 4 and 6 of the [roadmap](ROADMAP.md) and is part of the work on H05. The check with new recordings is a proposal only, and it is not part of the agent workflow. The project has no field site and has collected no recordings. [AGENTS.md](../AGENTS.md) limits the agent workflow to authorized existing recordings and tables, and it does not instruct field playback, animal handling or new disturbances. New recording would be led by people, would be passive only and would need its own authorization.
 
 ## Why detectability comes first
 
@@ -14,14 +14,19 @@ The same concern applies elsewhere. A box can span several calls and hide silenc
 
 This is the report's main condition for any conclusion about behavior in H05.
 
-1. Draw windows at random from all four combinations of "A ends or A continues" and "C in band or C out of band". Include windows that carry no B annotation.
-2. Two annotators mark B starts independently. They see neither the source table nor the hypothesis.
-3. Estimate the difference in the share of missed starts between the conditions.
-4. If that difference is comparable to the effect, the result concerns detection of the signal.
+1. Fix the sampling rule in the plan before anyone listens, including the number of windows per group and the seed. Draw windows at random from all four combinations of "A ends or A continues" and "C in band or C out of band". Include windows that carry no B annotation.
+2. Two annotators mark B starts independently. They see neither the source table nor the hypothesis. The plan says how their disagreements are resolved.
+3. For each audited window, determine the primary outcome again from the blind annotation. The outcome is defined in the [methodology](METHODOLOGY.md): B's first new start falls between +0.5 and +1.5 s. A newly found earlier start can change which start is first. A start found in the 2 s before zero can make a window ineligible, and the plan says beforehand how such a window is handled.
+4. Compute the primary contrast twice over the audited windows, once from the original annotation and once from the blind one. Use the same four groups, the same denominators and the same site weights for both.
+5. If the corrected contrast no longer shows what the original showed, by the rule fixed in the plan, the result concerns detection of the signal.
 
-Two limits remain. Agreement between annotators does not exclude a B song that the interference hid completely. And the audit needs audio, which is used under the terms of its source and stays outside Git. Audio from the sealed park is opened only under the frozen confirmation plan.
+Do not compare a share of missed starts with the contrast. The share is taken over B starts. The contrast is a difference of differences of shares over all eligible windows. The two have different denominators.
 
-Check also how well a rectangular box matches the actual energy in the recording, since the band conditions are computed from box edges.
+During development the windows come from MABI. Windows from ACAD are drawn only in Phase 6, under the frozen and reviewed confirmation plan.
+
+Two limits remain. Agreement between annotators does not exclude a B song that the interference hid completely. And the audit needs audio, which is used under the terms of its source and stays outside Git. Audio from the sealed park is opened only under that frozen and reviewed confirmation plan.
+
+Check also, on development audio, how well a rectangular box matches the actual energy in the recording, since the band conditions are computed from box edges.
 
 ## A possible independent check with two passive recorders
 
@@ -59,6 +64,6 @@ Any such study would need its own plan, written with the [plan template](../expe
 
 ## Where this sits in the roadmap
 
-The audit of missed detections belongs to phases 4 and 6 of the [roadmap](ROADMAP.md). The two-recorder check comes after the route. It is one way to test the strongest remaining rival once the analysis of existing recordings is reported.
+The audit of missed detections belongs to phases 4 and 6 of the [roadmap](ROADMAP.md). In Phase 4 it runs on MABI audio. In Phase 6 it runs on ACAD audio, and the exit gate of that phase requires its result. The two-recorder check comes after the route. It is one way to test the strongest remaining rival once the analysis of existing recordings is reported.
 
 [Agenda](RESEARCH_AGENDA.md) · [Roadmap](ROADMAP.md) · [Methodology](METHODOLOGY.md) · [Evidence](EVIDENCE.md) · [Experiment log](../LOG.md)

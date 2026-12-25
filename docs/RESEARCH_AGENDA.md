@@ -2,11 +2,12 @@
 
 Seven questions about a listener: what it heard, what it could see and what it did next. This page records what the original authors already published, what remains open, which explanations compete for each effect and what would change our view. It carries over the reasoning of the maintainer's research report of 2026-12-25. No call has been translated here.
 
-Three labels are kept apart.
+Four labels are kept apart.
 
 - **Published** — a result reported by the original authors. The [reading list](../LITERATURE.md) has the references.
-- **Reanalysis** — a retrospective calculation in this repository, made after reading the publication. These are runs B01–B03 and A01 in the [experiment log](../LOG.md).
-- **Proposed** — a test nobody has run yet.
+- **Reanalysis** — a retrospective calculation in this repository on published data, made after reading the publication. Runs B01–B03 in the [experiment log](../LOG.md) are reanalyses.
+- **Synthetic** — a software check on invented rows. It shows that code behaves as intended and nothing about birds. Run A01 is synthetic.
+- **Proposed** — a test nobody has run yet. Each section lists these under **Open**.
 
 The stage of each question is recorded in the [log](../LOG.md), which also defines the stages. Sources are cited by their IDs in the [source ledger](../SOURCES.md).
 
@@ -68,7 +69,7 @@ The unit of analysis is an episode with a defined listener, a context and a poss
 - The bird interrupts everything more often as training goes on. Discrimination is a difference of two rates for this reason.
 - Presentation order or count changes together with variety.
 - The playback schedule may react to earlier interruptions. This has to be checked.
-- Voice properties stand in for reward class. In the initial ladders only six callers are represented by both songs and distance calls. For every listener the same four change reward class and the same two keep it. A direct test of transfer needs one voice assigned differently across listeners.
+- A change of reward class between call types cannot be separated from voice properties. Within a call type the class of each voice is balanced across listeners. In the initial ladders every voice is rewarded for ten listeners and nonrewarded for the other ten, for songs and for distance calls. Only six callers are represented by both call types. For every listener the same four switch class between songs and distance calls and the same two keep it. A direct test of transfer between call types needs that keep-or-switch status to vary across listeners. These assignments were recounted for this page from the pinned S03 file, over the 84,495 trials of the initial ladders, without reading any outcome. The recount is not a logged run.
 
 **What would change our view.** If discrimination does not grow from four to five distinct examples, or changes only with order, the variety claim is set aside for this range. A wide interval means too little power. The `MonthLater` condition has 3,254 rows from two birds. It can describe two individual histories and nothing about a typical rate of forgetting.
 
@@ -78,7 +79,7 @@ The unit of analysis is an episode with a defined listener, a context and a poss
 
 **Reanalysis.** [B03](../experiments/h03_alarm/README.md) transfers frequencies from the 2018 study to the 2020 study.
 
-**Open.** Whether the match between movement and signal matters. Compare two models chosen in advance on new conditions. One adds the effects of signal and of movement salience on log odds. The other allows an extra response to the congruent pairing of danger and movement. First check whether the 2020 tables keep stimulus, site and flock keys. If they do, estimate the spread across recordings and hold out one sound set entirely.
+**Open.** Whether the match between movement and signal matters. Compare two models chosen in advance on new conditions. One adds the effects of signal and of movement salience on log odds. The other allows an extra response to the congruent pairing of danger and movement. First check whether the 2020 tables keep stimulus, site and flock keys. If they do, estimate the spread across recordings and hold out one sound set entirely, together with any set that shares its recordings.
 
 **Competing explanations.**
 
@@ -99,7 +100,7 @@ The report reads these counts of approach within two metres of the speaker from 
 | tää · recruitment | 12/14 | 2/14 |
 | zi · alarm | 1/14 | 2/14 |
 
-**Open.** Whether the published interaction of order and source carries over to a sound set held out entirely. The [card](../theories/current/h04.md) states the test. Reproduce the authors' result from their tables and code first. Never use flock size after the response began as a predictor. Wing flicks are a secondary outcome.
+**Open.** Whether the published interaction of order and source carries over to a sound set held out entirely. The [card](../theories/current/h04.md) states the test, and sets that share source voices are held out together. Reproduce the authors' result from their tables and code first. Never use flock size after the response began as a predictor. Wing flicks are a secondary outcome.
 
 **Competing explanations.** The interpretation is disputed, as the [reading list](../LITERATURE.md) notes.
 
@@ -108,7 +109,7 @@ The report reads these counts of approach within two metres of the speaker from 
 - A familiar order is easier to respond to.
 - The birds infer from the situation, or group sounds by their source.
 - One salient sound set drives the result.
-- Parts of a sequence differ in audibility. A [2026 study of road noise](https://pubmed.ncbi.nlm.nih.gov/41591726/) is relevant to future recordings.
+- Parts of a sequence differ in audibility. [Moriya et al. (2026)](https://pubmed.ncbi.nlm.nih.gov/41591726/) report that traffic noise reduced approach more for combined calls than for single calls. This matters for future recordings.
 
 To separate these, hold the order of actions constant while changing the source.
 
@@ -118,7 +119,7 @@ To separate these, hold the order of actions constant while changing the source.
 
 **Published.** [Powdermill research](https://doi.org/10.1111/ibi.13192) (S07) found that species with more similar frequencies sing at the same time less often. [Walters et al.](https://doi.org/10.1038/s41598-026-62575-3) showed temporal partitioning at several scales. [Suzuki and Cody](https://sites.google.com/view/alcore-suzuki/home/songbirds) studied asymmetric influence between species. A finding that B is often heard after A would add little to these results.
 
-**Reanalysis.** No response in a real recording had been scored when this page was written. [A01](../experiments/h05_chorus/README.md) tests a matching rule on invented rows. The log lists later runs.
+**Synthetic.** [A01](../experiments/h05_chorus/README.md) tests a matching rule on invented rows. No response in a real recording had been scored when this page was written. The log lists later runs.
 
 **Open.** A ends while C keeps singing. Does B start less often when C occupies B's band than when C sings elsewhere in frequency? The natural contrast separates waiting for a free band from reacting to a particular neighbor.
 
@@ -135,7 +136,7 @@ To separate these, hold the order of actions constant while changing the source.
 
 ## H06 · Waiting for a pause
 
-**Published.** [Staniewicz et al.](https://doi.org/10.1093/beheco/araf154) (S09) recorded 9,361 songs from 60 males of five species. Each male had four ten-minute sessions made of 150-second blocks with one of three kinds of interference or control silence. The broadest interference fully covered the subjects' frequencies. The authors already showed that species avoid overlap in different ways, including changes in song frequency, duration and timing.
+**Published.** [Staniewicz et al.](https://doi.org/10.1093/beheco/araf154) (S09) recorded 9,361 songs from 60 males of five species. Each male had four ten-minute sessions made of 150-second blocks with one of three kinds of interference or control silence. The abstract describes one narrow treatment that masks partially and two broad ones that mask fully, one continuous and one non-continuous. The archive's data dictionary labels one of the broad treatments as partially masking, so the grouping has to be reconciled before treatments are compared, as the [roadmap](ROADMAP.md) notes. The authors already showed that species avoid overlap in different ways, including changes in song frequency, duration and timing.
 
 **Open.** Whether song starts become more tightly attached to the boundary between interference and silence as the cycle repeats. The [card](../theories/current/h06.md) states the test.
 
@@ -151,7 +152,7 @@ To separate these, hold the order of actions constant while changing the source.
 
 ## H07 · Head turns
 
-**Published.** [Perez et al.](https://doi.org/10.1016/j.anbehav.2015.05.019) studied visual contact and call turn-taking in pairs. [Stowell et al.](https://doi.org/10.1098/rsif.2016.0296) modeled group sequences from earlier calls. The [ZF-AIM preprint](https://doi.org/10.64898/2026.02.12.705387) trained a model that sustains call exchanges. [Fujibayashi et al.](https://doi.org/10.1016/j.crmeth.2024.100844) studied attention through head position. The [V33DA preprint](https://arxiv.org/abs/2610.38109) (S10) attributes a call that is already sounding.
+**Published.** [Perez et al.](https://doi.org/10.1016/j.anbehav.2015.05.019) studied visual contact and call turn-taking in pairs. [Stowell et al.](https://doi.org/10.1098/rsif.2016.0296) modeled group sequences from earlier calls. The [ZF-AIM preprint](https://doi.org/10.64898/2026.02.12.705387) of James et al. trained a model that sustains call exchanges. [Fujibayashi et al.](https://doi.org/10.1016/j.crmeth.2024.100844) studied attention through head position. The [V33DA preprint](https://arxiv.org/abs/2610.38109) (S10) attributes a call that is already sounding.
 
 **Open.** A narrower question. Does the simultaneity of two birds' head turns add information beyond how often each turns and the group's usual rhythm?
 

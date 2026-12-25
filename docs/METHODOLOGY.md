@@ -2,7 +2,7 @@
 
 How a question becomes a study. The rules below come from the maintainer's research report of 2026-12-25 and are written for H05, the first field question, with notes for the other six. They explain the fields of the [plan template](../experiments/PLAN.md). The working rules for contributors are in [AGENTS.md](../AGENTS.md). Where this page and a theory card or the H05 [audit README](../experiments/h05_chorus/README.md) differ, the card and the README are the record.
 
-Everything here for H05 is proposed. No response in a real recording had been scored when this page was written.
+The H05 rules here are proposals from the report. No response in a real recording had been scored when this page was written. The [log](../LOG.md) shows the current stage.
 
 ## From question to study
 
@@ -17,21 +17,23 @@ Everything here for H05 is proposed. No response in a real recording had been sc
 
 ## The unit
 
-Reproduce the basic Powdermill link between frequency overlap and temporal overlap first (S07). Then use Panwar et al. version 2 (S08), where the authors allowed calls less than two seconds apart to be merged. Count the boundaries of one species' bouts. Never join different files unless continuity is certain.
+Before scoring any response, reproduce the basic Powdermill link between frequency overlap and temporal overlap (S07). The coverage count on MABI scores no response and does not wait for that baseline. The field data are Panwar et al. version 2 (S08), where the authors allowed calls less than two seconds apart to be merged. Use MABI rows only. Count the boundaries of one species' bouts. Never join different files unless continuity is certain.
 
 A box can span several calls and hide silence inside it. Its frequency edges can summarize a whole bout. Missed periods are stored apart from confirmed silence.
 
 ## Development and sealed units
 
 - **MABI** is the development park. Pairs, bands, windows and thresholds are chosen there.
-- **ACAD** is the confirmation park. It stays closed until a reviewed plan is frozen.
-- **HBEF and KAWW** are kept for the next check.
+- **ACAD** is the confirmation park. It stays closed until a reviewed plan is frozen. That covers its annotations, its audio and the ACAD rows in the mixed-park bundle of S08.
+- **HBEF and KAWW** are kept for the next check and stay unopened as well.
 
-Choose A and B by their counts and coverage on MABI, before any effect is calculated. If ACAD turns out to share no pairs with MABI, change the status of the study to a feasibility check. Do not pick a replacement by looking at results.
+Choose A and B by their counts and coverage on MABI, before any effect is calculated. Then commit a development plan that fixes the pairs, bands and windows before any B start is scored on MABI. A contrast scored under it is exploratory. The confirmation plan for ACAD is a separate freeze.
+
+If ACAD turns out to share no pairs with MABI, change the status of the study to a feasibility check. That is learned only at the single run under the confirmation plan. Nobody opens or counts ACAD rows earlier to find out. Do not pick a replacement by looking at results.
 
 ## The prediction clock for H05
 
-**The band of B.** Fix it beforehand. Take separate B bouts on the development sites and use the medians of their lower and upper frequency edges. For each C box calculate the share of B's bandwidth that C occupies. The proposed thresholds are at least 50% for "in band" and at most 10% for "out of band". Check against audio how well a rectangular box matches the actual energy. Limit the primary analysis to cases with a single additional C. Where possible, compare the same C species.
+**The band of B.** Fix it beforehand. Take separate B bouts on the development sites and use the medians of their lower and upper frequency edges. For each C box calculate the share of B's bandwidth that C occupies. The proposed thresholds are at least 50% for "in band" and at most 10% for "out of band". Check against development audio how well a rectangular box matches the actual energy. Limit the primary analysis to cases with a single additional C. Where possible, compare the same C species.
 
 **Moments at risk.** Time zero is the end of an A bout that overlaps B's band. B must not be annotated in the last 2 s before zero. Keep the full observation window. Matched control points lie in the same file, where A is sounding and continues until +1.5 s. Match them on time since A began, time since B last sang, chorus activity, site, time from sunrise and signal level where available. Points inside long songs can differ from endings even after matching.
 
@@ -55,7 +57,7 @@ For H05 the report names three.
 - Swap the direction of A and B.
 - Repeat with another window width.
 
-The detectability audit in the [field note](FIELD_RESEARCH.md) is a further check. It decides whether a result is about behavior at all.
+The [audit of missed detections](FIELD_RESEARCH.md#audit-of-missed-detections-in-existing-recordings) in the field note is a further check. It decides whether a result is about behavior at all.
 
 The other questions have their own.
 
@@ -72,7 +74,7 @@ Declare one primary comparison. When many pairs are searched, control the false 
 
 ## Guarding against leakage
 
-- Hold out whole biological or recording units. Never split rows at random. This applies to the 64 flocks of H04 and to the events of H07.
+- Hold out whole biological or recording units. Never split rows at random. This applies to the 64 flocks of H04 and to the events of H07. In H04, sets linked by shared source voices are held out together.
 - Group by original recording before building overlapping windows. A padded version of an event duplicates the central event.
 - In H02 use the assigned class and never the delivered reward, which depends on the response. Do not select only the trials that were heard to the end.
 - Give a model no information from after the anchor. In H07 this excludes sensor data recorded after the event, `overlap` labels and the output of automatic source attribution.
@@ -88,7 +90,7 @@ Declare one primary comparison. When many pairs are searched, control the false 
 | H04 | The sound-set key cannot be recovered. A blocked test is then impossible. If the advantage disappears without one set, make no claim of stable transfer. |
 | H05 | MABI has too few sites. Switch to H06 and record the reason. |
 | H05 | ACAD shares no pairs with MABI. Change the status to a feasibility check. |
-| H05 | The difference in missed starts is comparable to the effect. The result then concerns detection of the signal. |
+| H05 | The contrast recomputed from the blind annotation in the audit of missed detections no longer shows the effect, by the rule fixed in the plan. The result then concerns detection of the signal. |
 | H05 | The analysis was corrected after the result was seen. Label it and keep another park for confirmation. |
 | H06 | The reconstructed phase has an ambiguous offset. Stop the phase analysis. |
 | H06 | The intervals in which the bird was present are unknown. Describe only the distribution of phase among recorded starts. Do not carry notional pauses over to the control without checking the schedule. |
