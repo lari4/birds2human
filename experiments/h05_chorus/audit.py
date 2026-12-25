@@ -127,6 +127,24 @@ def match_file(events, duration, a, b, low, high):
     return eligible, matched
 
 
+def units(keys):
+    """Sites are the independent unit. A day label shared by sites is one day."""
+    keys = set(keys)
+    return {"sites": len({site for site, _ in keys}),
+            "days": len({day for _, day in keys}), "site_days": len(keys)}
+
+
+def both(seen):
+    """Units holding in-band and out-of-band opportunities.
+
+    A site may qualify through two days and a day through two sites.
+    """
+    def shared(pick):
+        return len({pick(k) for k in seen["in_band"]} & {pick(k) for k in seen["out_of_band"]})
+    return {"sites": shared(lambda key: key[0]), "days": shared(lambda key: key[1]),
+            "site_days": shared(lambda key: key)}
+
+
 def audit(stream, a, b, low, high):
     if not a or not b or a == b or a != a.strip() or b != b.strip():
         raise ValueError("supply two distinct species codes")
@@ -138,21 +156,36 @@ def audit(stream, a, b, low, high):
     if not {a, b} <= present:
         raise ValueError("both species must occur in the development input")
     eligible, matched = Counter(), Counter()
-    sites = {g: set() for g in GROUPS}
+    seen = {"eligible": {g: set() for g in GROUPS}, "paired": {g: set() for g in GROUPS}}
+    by_site = defaultdict(lambda: {"days": set(), "files": 0,
+                                   "eligible": Counter(), "paired": Counter()})
     for key, events in files.items():
         site, day, duration = metadata[key]
         ends, pairs = match_file(events, duration, a, b, low, high)
         eligible.update(ends)
         matched.update(pairs)
-        for group in pairs:
-            sites[group].add((site, day))
+        entry = by_site[site]
+        entry["days"].add(day)
+        entry["files"] += 1
+        for name, counts in (("eligible", ends), ("paired", pairs)):
+            entry[name].update(counts)
+            for group in counts:
+                seen[name][group].add((site, day))
     return {
         "park": park, "files": len(files), "a": a, "b": b,
         "b_band_hz": [str(low), str(high)],
+        "input_units": units((site, day) for site, day, _ in metadata.values()),
         "eligible_ends": {g: eligible[g] for g in GROUPS},
         "potential_pairs": {g: matched[g] for g in GROUPS},
-        "paired_site_days": {g: len(sites[g]) for g in GROUPS},
-        "site_days_with_both_bands": len(sites["in_band"] & sites["out_of_band"]),
+        "eligible_units": {g: units(seen["eligible"][g]) for g in GROUPS},
+        "paired_units": {g: units(seen["paired"][g]) for g in GROUPS},
+        "both_bands": {name: both(seen[name]) for name in ("eligible", "paired")},
+        "per_site": [
+            {"site": site, "days": len(entry["days"]), "files": entry["files"],
+             "eligible_ends": {g: entry["eligible"][g] for g in GROUPS},
+             "potential_pairs": {g: entry["paired"][g] for g in GROUPS}}
+            for site, entry in sorted(by_site.items())
+        ],
     }
 
 

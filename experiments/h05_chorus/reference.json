@@ -5,22 +5,84 @@
     "2000",
     "3000"
   ],
+  "both_bands": {
+    "eligible": {
+      "days": 1,
+      "site_days": 1,
+      "sites": 1
+    },
+    "paired": {
+      "days": 1,
+      "site_days": 1,
+      "sites": 1
+    }
+  },
   "eligible_ends": {
     "in_band": 1,
     "none": 4,
     "out_of_band": 1
   },
+  "eligible_units": {
+    "in_band": {
+      "days": 1,
+      "site_days": 1,
+      "sites": 1
+    },
+    "none": {
+      "days": 1,
+      "site_days": 1,
+      "sites": 1
+    },
+    "out_of_band": {
+      "days": 1,
+      "site_days": 1,
+      "sites": 1
+    }
+  },
   "files": 1,
-  "paired_site_days": {
-    "in_band": 1,
-    "none": 1,
-    "out_of_band": 1
+  "input_units": {
+    "days": 1,
+    "site_days": 1,
+    "sites": 1
+  },
+  "paired_units": {
+    "in_band": {
+      "days": 1,
+      "site_days": 1,
+      "sites": 1
+    },
+    "none": {
+      "days": 1,
+      "site_days": 1,
+      "sites": 1
+    },
+    "out_of_band": {
+      "days": 1,
+      "site_days": 1,
+      "sites": 1
+    }
   },
   "park": "SYNTHETIC",
+  "per_site": [
+    {
+      "days": 1,
+      "eligible_ends": {
+        "in_band": 1,
+        "none": 4,
+        "out_of_band": 1
+      },
+      "files": 1,
+      "potential_pairs": {
+        "in_band": 1,
+        "none": 1,
+        "out_of_band": 1
+      },
+      "site": "S1"
+    }
+  ],
   "potential_pairs": {
     "in_band": 1,
     "none": 1,
     "out_of_band": 1
-  },
-  "site_days_with_both_bands": 1
+  }
 }
