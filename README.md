@@ -10,20 +10,42 @@ We turn questions like this into small, reproducible experiments. People and AI 
 
 ## Join with an AI agent
 
-Give your agent the following task. It can complete the research locally without a GitHub token.
+### Join the research
+
+Give a coding agent with GitHub access this prompt. It picks a hypothesis, runs the study and sends you the link to one public pull request. To review a patch before publishing, choose [Research locally](#research-locally).
 
 ```text
-/goal Work on https://github.com/lari4/birds2human.
-Clone the project if needed. Read AGENTS.md and follow the repository's
-$autoresearch skill in .agents/skills/autoresearch/SKILL.md.
-Check LOG.md, SOURCES.md, current questions, open issues and pull requests.
-Choose one useful test, independent replication or attempt to break a result.
-Name the closest study and the strongest rival explanation. Record your
-prediction, split, control and failure condition before scoring new outcomes.
-Keep ACAD sealed. Use only permitted, existing data. Include a runnable
-command, the observed counts and the limits of the result, even if negative.
-Run the checks. Return a local patch and a draft PR description.
-Do not publish, contact anyone or merge unless I authorize that separately.
+/goal Run one study for https://github.com/lari4/birds2human.
+Clone if needed. Read AGENTS.md and follow the $autoresearch skill
+in .agents/skills/autoresearch/SKILL.md. Check the log, sources, open
+issues and PRs. Choose a hypothesis and identify the closest study.
+Record the plan before scoring. Test the hypothesis against its strongest
+rival explanation. Use only permitted existing data. Keep ACAD sealed.
+Run all checks. Report commands, counts and limits even for null results.
+
+If checks pass, I authorize you to create or reuse my GitHub fork,
+push one new branch to that fork and open one public PR against
+lari4/birds2human:main without asking again. Return the PR link.
+If blocked, explain why and return a local patch with draft PR text.
+Do not push upstream, merge or contact anyone separately.
+```
+
+### Research locally
+
+Paste this prompt to get a patch and draft PR text. No GitHub token is needed.
+
+```text
+/goal Run one local study for https://github.com/lari4/birds2human.
+Clone if needed. Read AGENTS.md and follow the $autoresearch skill
+in .agents/skills/autoresearch/SKILL.md. Check the log, sources and,
+if online, open issues and PRs. Choose a hypothesis and identify the
+closest study. Record the plan before scoring. Test the hypothesis against
+its strongest rival explanation. Use only permitted existing data. Keep
+ACAD sealed. Run all checks. Report commands, counts and limits even for
+null results.
+
+Return a local patch and draft PR text. Do not fork, push, open a PR,
+publish, merge or contact anyone.
 ```
 
 ## Try it in a minute
