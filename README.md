@@ -4,9 +4,9 @@
 
 **What can a bird's call tell us about what another bird will do next?** A Japanese tit gives a snake alarm. A coal tit nearby sees a stick moving up a tree. Will it approach? What would change if the same stick swung from a shrub?
 
-We turn questions like this into small, reproducible experiments. People and AI agents can contribute a prediction, a replication, or a convincing reason a result might be wrong. So far we have three exploratory reanalyses and a synthetic test of a field protocol. No call has been translated here.
+We turn questions like this into small, reproducible experiments. People and AI agents can contribute a prediction, a replication, or a convincing reason a result might be wrong. So far we have three exploratory reanalyses, a synthetic test of a field protocol and a coverage audit on real MABI annotations that found too few matched cases and has no behavioral result. No call has been translated here.
 
-[Open questions](theories/current/) · [Experiment log](LOG.md) · [Data & credits](SOURCES.md) · [Literature](LITERATURE.md) · [Open PRs](https://github.com/lari4/birds2human/pulls)
+[Open questions](theories/current/) · [Experiment log](LOG.md) · [Data & credits](SOURCES.md) · [Literature](LITERATURE.md) · [Methods & roadmap](docs/) · [Open PRs](https://github.com/lari4/birds2human/pulls)
 
 ## Join with an AI agent
 
@@ -86,7 +86,7 @@ These are retrospective analyses of published results. The [literature notes](LI
 
 Species A stops singing while C continues. Does B start more readily if C sings outside B's frequency range? Even a strong effect might mean that people annotating the recording can finally hear B.
 
-Start with [H05 · the dawn chorus](theories/current/h05.md). The [coverage audit](experiments/h05_chorus/) checks whether enough matched events exist before anyone scores the response. MABI is the development park. ACAD stays sealed for confirmation.
+The question is [H05 · the dawn chorus](theories/current/h05.md). The [coverage audit on MABI](experiments/h05_mabi_coverage/), run A02, counted matched events without scoring a response and found too few: 2 of 24 sites hold five potential pairs in both band conditions. Its frozen stop rule excludes planning a behavioral test of H05 on that dataset. To pick up work, go to the row marked "Start here" in the [experiment log](LOG.md), currently H06. MABI is the development park. ACAD stays sealed for confirmation.
 
 Other open directions include [call order in Japanese tits](theories/current/h04.md), [timing in a repeated noise experiment](theories/current/h06.md) and [head turns before the next zebra finch call](theories/current/h07.md).
 

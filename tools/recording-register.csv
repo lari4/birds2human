@@ -1,0 +1,93 @@
+date,run,source,source_version,unit_type,unit_id,within,role,flag,alias_group,units,note
+2026-12-25,,S08,zenodo:20038954,park,ACAD,,sealed,,,1,Kept unseen for confirmation (AGENTS.md and H05). The record description lists ACAD recordings in DatasetACAD and DatasetSIMR. Both are covered.
+2026-12-25,,S08,zenodo:20038954,park,HBEF,,reserved,,,1,Reserved for later work (H05 report). The record description places its recordings in DatasetSIMR.
+2026-12-25,,S08,zenodo:20038954,park,KAWW,,reserved,,,1,Reserved for later work (H05 report). The record description places its recordings in DatasetSIMR.
+2026-12-25,,S08,zenodo:20038954,park,MABI,,development,,,1,Open for development (H05). The record description lists MABI recordings in DatasetMABI and DatasetSIMR.
+2026-12-25,,S10,hf:songbirdini/v33da (unpinned),dataset,v33da,,unassigned,,birdpark-aviary,1,"Single-caller events from experiments BP01, BP02 and BP05 with ten birds, per the dataset card."
+2026-12-25,,S10,hf:songbirdini/v33da_pp (unpinned),dataset,v33da_pp,,unassigned,,birdpark-aviary,1,"Cut from the same recordings and birds as v33da, per the dataset card. Padded windows repeat v33da events and are never new units."
+2026-12-25,,S11,zenodo:13144875,dataset,birdpark-13144875,,unassigned,,birdpark-aviary,1,"Same aviary and laboratory as S10. Shared sessions or birds are unchecked, so it stays grouped with S10 until shown distinct."
+2026-12-25,B01,S01,git:302813b411c1,individual,M322,,exploratory,,,1,"Male listener, four-voice panel."
+2026-12-25,B01,S01,git:302813b411c1,individual,M324,,exploratory,,s01-m324,1,"Male listener, four-voice panel."
+2026-12-25,B01,S01,git:302813b411c1,individual,M324_2,,exploratory,,s01-m324,1,"Male listener, two-voice panel. Treated as the same male as M324, as in the B01 report."
+2026-12-25,B01,S01,git:302813b411c1,individual,M325,,exploratory,,s01-m325,1,"Male listener, four-voice panel."
+2026-12-25,B01,S01,git:302813b411c1,individual,M325_2,,exploratory,,s01-m325,1,"Male listener, two-voice panel. Treated as the same male as M325, as in the B01 report."
+2026-12-25,B01,S01,git:302813b411c1,individual,M373,,exploratory,,,1,"Male listener, two-voice panel."
+2026-12-25,B01,S01,git:302813b411c1,individual,M380,,exploratory,,,1,"Male listener, two-voice panel."
+2026-12-25,B01,S01,git:302813b411c1,individual,M878,,exploratory,,,1,"Male listener, four-voice panel."
+2026-12-25,B01,S01,git:302813b411c1,individual,M982,,exploratory,,,1,"Male listener, two-voice panel."
+2026-12-25,B01,S01,git:302813b411c1,stimulus_set,StF1069,,exploratory,,,1,"Calls of one female, two-voice set."
+2026-12-25,B01,S01,git:302813b411c1,stimulus_set,StF269,,exploratory,,,1,"Calls of one female, four-voice set."
+2026-12-25,B01,S01,git:302813b411c1,stimulus_set,StF270,,exploratory,,,1,"Calls of one female, four-voice set."
+2026-12-25,B01,S01,git:302813b411c1,stimulus_set,StF327,,exploratory,,,1,"Calls of one female, four-voice set."
+2026-12-25,B01,S01,git:302813b411c1,stimulus_set,StF393,,exploratory,,,1,"Calls of one female, two-voice set."
+2026-12-25,B01,S01,git:302813b411c1,stimulus_set,StF765,,exploratory,,,1,"Calls of one female, four-voice set."
+2026-12-25,B02,S03,git:68a52c100898,individual,BlaGre1349M,,exploratory,,,1,Listener.
+2026-12-25,B02,S03,git:68a52c100898,individual,BluYel2571F,,exploratory,,,1,Listener.
+2026-12-25,B02,S03,git:68a52c100898,individual,GraWhi4040F,,exploratory,,,1,Listener.
+2026-12-25,B02,S03,git:68a52c100898,individual,GreBla3404M,,exploratory,,,1,Listener.
+2026-12-25,B02,S03,git:68a52c100898,individual,GreBla5671F,,exploratory,,,1,Listener. Also in the month-later test.
+2026-12-25,B02,S03,git:68a52c100898,individual,GreBla7410M,,exploratory,,,1,Listener. Also in the month-later test.
+2026-12-25,B02,S03,git:68a52c100898,individual,GreBlu5039F,,exploratory,,,1,Listener.
+2026-12-25,B02,S03,git:68a52c100898,individual,HpiBlu6194F,,exploratory,,,1,Listener.
+2026-12-25,B02,S03,git:68a52c100898,individual,RedBla0907M,,exploratory,,,1,Listener.
+2026-12-25,B02,S03,git:68a52c100898,individual,WhiRed9510F,,exploratory,,,1,Listener.
+2026-12-25,B02,S03,git:68a52c100898,individual,WhiWhi2526M,,exploratory,,,1,Listener.
+2026-12-25,B02,S03,git:68a52c100898,individual,XXXBla0054F,,exploratory,,,1,Listener.
+2026-12-25,B02,S03,git:68a52c100898,individual,XXXBla0055M,,exploratory,,,1,Listener.
+2026-12-25,B02,S03,git:68a52c100898,individual,XXXBla0081M,,exploratory,,,1,Listener.
+2026-12-25,B02,S03,git:68a52c100898,individual,XXXHpi0038M,,exploratory,,,1,Listener.
+2026-12-25,B02,S03,git:68a52c100898,individual,XXXOra0037F,,exploratory,,,1,Listener.
+2026-12-25,B02,S03,git:68a52c100898,individual,XXXOra0039F,,exploratory,,,1,Listener.
+2026-12-25,B02,S03,git:68a52c100898,individual,XXXRed0088M,,exploratory,,,1,Listener.
+2026-12-25,B02,S03,git:68a52c100898,individual,YelPur7906M,,exploratory,,,1,Listener.
+2026-12-25,B02,S03,git:68a52c100898,individual,YelRed3010F,,exploratory,,,1,Listener.
+2026-12-25,B02,S03,git:68a52c100898,stimulus_set,BlaBla0506,,exploratory,,,1,"Songs of one vocalizer, initial ladders."
+2026-12-25,B02,S03,git:68a52c100898,stimulus_set,BlaLbl8026,,exploratory,,,1,"Distance calls of one vocalizer, initial ladders."
+2026-12-25,B02,S03,git:68a52c100898,stimulus_set,BluRas07dd,,exploratory,,,1,"Distance calls of one vocalizer, initial ladders."
+2026-12-25,B02,S03,git:68a52c100898,stimulus_set,BluRas61dd,,exploratory,,,1,"Songs of one vocalizer, initial ladders."
+2026-12-25,B02,S03,git:68a52c100898,stimulus_set,GraGra0201,,exploratory,,,1,"Distance calls of one vocalizer, initial ladders."
+2026-12-25,B02,S03,git:68a52c100898,stimulus_set,GraLbl0457,,exploratory,,,1,"Songs and distance calls of one vocalizer, initial ladders."
+2026-12-25,B02,S03,git:68a52c100898,stimulus_set,GreOra1817,,exploratory,,,1,"Distance calls of one vocalizer, initial ladders."
+2026-12-25,B02,S03,git:68a52c100898,stimulus_set,GreWhi1242,,exploratory,,,1,"Distance calls of one vocalizer, initial ladders."
+2026-12-25,B02,S03,git:68a52c100898,stimulus_set,HPiHPi4748,,exploratory,,,1,"Songs and distance calls of one vocalizer, initial ladders."
+2026-12-25,B02,S03,git:68a52c100898,stimulus_set,HpGraFather,,exploratory,,,1,"Songs of one vocalizer, initial ladders."
+2026-12-25,B02,S03,git:68a52c100898,stimulus_set,LblBla4419,,exploratory,,,1,"Songs and distance calls of one vocalizer, initial ladders."
+2026-12-25,B02,S03,git:68a52c100898,stimulus_set,LblBla4548,,exploratory,,,1,"Songs and distance calls of one vocalizer, initial ladders."
+2026-12-25,B02,S03,git:68a52c100898,stimulus_set,LblRed0613,,exploratory,,,1,"Songs of one vocalizer, initial ladders."
+2026-12-25,B02,S03,git:68a52c100898,stimulus_set,OraBla0595M,,exploratory,,,1,"Songs of one vocalizer, initial ladders."
+2026-12-25,B02,S03,git:68a52c100898,stimulus_set,Red12M,,exploratory,,,1,"Songs of one vocalizer, initial ladders."
+2026-12-25,B02,S03,git:68a52c100898,stimulus_set,RedRas3600,,exploratory,,,1,"Songs and distance calls of one vocalizer, initial ladders."
+2026-12-25,B02,S03,git:68a52c100898,stimulus_set,WhiBlu4818,,exploratory,,,1,"Songs of one vocalizer, initial ladders."
+2026-12-25,B02,S03,git:68a52c100898,stimulus_set,WhiBlu4917,,exploratory,,,1,"Distance calls of one vocalizer, initial ladders."
+2026-12-25,B02,S03,git:68a52c100898,stimulus_set,WhiBlu5698,,exploratory,,,1,"Songs of one vocalizer, initial ladders."
+2026-12-25,B02,S03,git:68a52c100898,stimulus_set,WhiLbl0010,,exploratory,,,1,"Songs of one vocalizer, initial ladders."
+2026-12-25,B02,S03,git:68a52c100898,stimulus_set,YelGre5275,,exploratory,,,1,"Songs of one vocalizer, initial ladders."
+2026-12-25,B02,S03,git:68a52c100898,stimulus_set,YelOra2575,,exploratory,,,1,"Songs and distance calls of one vocalizer, initial ladders."
+2026-12-25,B02,S03,git:68a52c100898,stimulus_set,vocalizers-outside-initial-ladders,,exploratory,,,22,Later-stage trials were counted only. No outcome was analysed and the labels are not listed.
+2026-12-25,B03,S04,PMC5816198 Fig. 3,aggregate,fig3-approach-counts,,development,,,7,Seven published cells with 84 trials. The model was fitted here. Individual birds cannot be identified.
+2026-12-25,B03,S05,doi:10.1016/j.cub.2020.04.062 Fig. 2,aggregate,fig2-approach-counts,,held-out,non-independent,,7,Seven published cells with 93 trials. Scored here. The outcomes were published and read before the analysis.
+2026-12-25,A01,synthetic,experiments/h05_chorus/example.csv,recording,file1,,synthetic,,,1,Invented boxes for one site-day. No animal data.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1001,park:MABI,development,,,1,19 ten-minute recordings on 19 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1002,park:MABI,development,,,1,19 ten-minute recordings on 19 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1003,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1004,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1005,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1006,park:MABI,development,,,1,15 ten-minute recordings on 15 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1007,park:MABI,development,,,1,20 ten-minute recordings on 20 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1008,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1009,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1010,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1101,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1102,park:MABI,development,,,1,20 ten-minute recordings on 20 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1103,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1104,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1105,park:MABI,development,,,1,16 ten-minute recordings on 16 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1106,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1107,park:MABI,development,,,1,19 ten-minute recordings on 19 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1108,park:MABI,development,,,1,20 ten-minute recordings on 20 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1110,park:MABI,development,,,1,19 ten-minute recordings on 19 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1201,park:MABI,development,,,1,20 ten-minute recordings on 20 days. Opportunities counted and species pair and band chosen here. No B response scored. One further recording was excluded for a malformed box.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1202,park:MABI,development,,,1,16 ten-minute recordings on 16 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1203,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1204,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.
+2026-12-25,A02,S08,zenodo:20038954,site,MABI1205,park:MABI,development,,,1,21 ten-minute recordings on 21 days. Opportunities counted and species pair and band chosen here. No B response scored.

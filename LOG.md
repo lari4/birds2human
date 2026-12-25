@@ -10,8 +10,8 @@ The primary aim is to predict a listener's behavior from a signal after accounti
 | [H02 · Memory](theories/current/h02.md) | exploratory | Reconstruct the original exclusions and match exposure counts across new renditions. |
 | [H03 · Alarm calls](theories/current/h03.md) | exploratory | Find stimuli that separate movement from location. |
 | [H04 · Call order](theories/current/h04.md) | proposed | Confirm whether S06 contains a recoverable sound-set key before splitting flocks. |
-| [H05 · Dawn chorus](theories/current/h05.md) | synthetic | **Start here.** Build a MABI-only converter for S08 and count sites with both band conditions. Keep ACAD sealed. |
-| [H06 · Timing](theories/current/h06.md) | proposed | Validate reconstructed playback phase against the S09 indicator. |
+| [H05 · Dawn chorus](theories/current/h05.md) | exploratory | Coverage on MABI is thin (A02). The frozen stop rule reads: "Do not plan a behavioral test of H05 on S08. Record the reason and move the first field study to H06." No next step on S08. The question stays open for other recordings. Keep ACAD sealed. |
+| [H06 · Timing](theories/current/h06.md) | proposed | **Start here.** Validate reconstructed playback phase against the S09 indicator. The A02 plan moves the first field study here because H05 coverage is thin. |
 | [H07 · Head turns](theories/current/h07.md) | proposed | Check pose coverage, frame timing and caller labels across the same source clips. |
 
 ## Baseline runs · 2026-12-25
@@ -24,6 +24,15 @@ The primary aim is to predict a listener's behavior from a signal after accounti
 | [A01 · coverage audit](experiments/h05_chorus/) | Invented rows based on the S08 use case | Six eligible endings and three pairs in one synthetic site-day. | No real recordings have been scored. Corrected in the next row. |
 | [A01 · correction, 2026-12-25](experiments/h05_chorus/README.md#read-the-coverage) | Same invented rows | Counts unchanged: six eligible endings and three pairs at one site on one day. The first report counted only site-day combinations, so one site over ten days and ten sites on one day both read as 10. It now lists sites, days and site-days separately, for endings and for pairs, with per-site counts. | Reported by an external reviewer and corrected in [#2](https://github.com/lari4/birds2human/pull/2). The [first report](https://github.com/lari4/birds2human/blob/8e67049659f23f283ffe8cebf7ceb4af145b566a/experiments/h05_chorus/reference.json) stays in history. Its keys map to `paired_units.<condition>.site_days` and `both_bands.paired.site_days`. No real recordings have been scored. |
 
+## Data audits · 2026-12-25
+
+| Run | Source | Observed | Remaining explanation |
+| --- | --- | --- | --- |
+| [A02 · MABI coverage](experiments/h05_mabi_coverage/) | S08 version 2, DatasetMABI annotations only | 476 recordings, 24 sites, 24 days, 94,967 boxes. 90 species pairs audited. Best pair OVEN and SCTA: 6,135 in-band and 201 out-of-band eligible endings, 1,163 and 19 potential pairs. 8 sites have a pair in both band conditions and 2 have five in each. Stop rule: thin. No B response scored. | Annotators may miss a faint B, so a missing box is not silence. Out-of-band cases are scarce partly because bands come from padded boxes. Shifting third-species boxes by 300 s removes 37% of out-of-band endings, past the plan's 25% line. The plan's reading for that case is that A endings and other boxes are coupled in fine time, by birds or by annotators, and that a later test must model it. One shift on 201 endings cannot tell coupling within seconds from shared activity over minutes, so the report words the reading with that caveat and lists it as a deviation. |
+| [A02 · corrections after review, 2026-12-25](experiments/h05_mabi_coverage/README.md#corrections-after-review) | Same S08 files | Counts, pair, band and verdict unchanged. `reference.json` gained the sites, days and site-days per condition without the largest site, MABI1104, which the plan's step 4 asks for: the 19 out-of-band pairs stay at 8 sites, 8 days and 11 site-days. It also gained one count per exclusion cause: 1 row with a high edge not above its low edge and 0 for the other six causes. Both `both_bands` blocks gained `days` once the A01 audit counted days with both band conditions: 19 by endings and 8 by pairs. | The first report quoted the stop rule with the added words "with this design" and gave a redesign on MABI as the next step. The plan has no such qualifier. The redesign is now listed in the report as a suggestion that needs a new reviewed plan and the maintainer's approval. |
+
+A02 protocol: [plan frozen in `fb336f8`](https://github.com/lari4/birds2human/blob/fb336f855dcac67548cdda191bfeecdbfcec00ea/experiments/h05_mabi_coverage/PLAN.md) before the tables were downloaded. Command: `python3 -I experiments/h05_mabi_coverage/coverage.py PATH_TO_S08_FILES`. One recording was excluded for a box without a positive bandwidth: `attrition.excluding_rows_high_not_above_low` is 1 in `reference.json` and the other six causes are 0. ACAD, HBEF and KAWW were not opened.
+
 Software and initial reanalyses were prepared with AI assistance. All entries describe work in this repository. None is a preregistered discovery.
 
 ## Evidence stages
@@ -35,4 +44,4 @@ Software and initial reanalyses were prepared with AI assistance. All entries de
 - **Failed** — a prediction missed a declared test with adequate measurement.
 - **Replicated** — a previously frozen prediction held on independent material with controls. Document shared sources, remaining alternatives and review before changing this status.
 
-Append runs with dates, source IDs, protocol revision, code, exact commands, counts and limitations. Keep disputes and corrections linked. Update the [cover ledger](assets/progress.json) when the stage of a question changes.
+Append runs with dates, source IDs, protocol revision, code, exact commands, counts and limitations. Give each run its rows in the [recording register](tools/recording-register.md). Keep disputes and corrections linked. Update the [cover ledger](assets/progress.json) when the stage of a question changes.

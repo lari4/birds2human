@@ -3,7 +3,7 @@
   {"id":"H02", "name":"Memory", "stage":"exploratory"},
   {"id":"H03", "name":"Alarm calls", "stage":"exploratory"},
   {"id":"H04", "name":"Call order", "stage":"proposed"},
-  {"id":"H05", "name":"Dawn chorus", "stage":"synthetic"},
+  {"id":"H05", "name":"Dawn chorus", "stage":"exploratory"},
   {"id":"H06", "name":"Timing", "stage":"proposed"},
   {"id":"H07", "name":"Head turns", "stage":"proposed"}
 ]

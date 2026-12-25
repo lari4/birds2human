@@ -47,6 +47,9 @@ unchanged values.
 Use [Panwar et al., version 2](https://zenodo.org/records/20038954) MABI only.
 Keep ACAD separate for confirmation. Reserve HBEF and KAWW for later work.
 The script accepts a normalized UTF-8 CSV with this exact header.
+[The S08 importer](../h05_mabi_coverage/) writes it from the MABI tables.
+Run A02 counted those tables with this audit on 2026-12-25. Its frozen stop
+rule read thin: "Do not plan a behavioral test of H05 on S08."
 
 ```csv
 park,site,day,file_id,duration_s,species,start_s,end_s,low_hz,high_hz
