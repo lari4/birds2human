@@ -10,9 +10,7 @@ Work from the checkout root. Read AGENTS.md first. Select a concrete question an
 
 ## 1. Find a useful difference
 
-Read the experiment log, source ledger and relevant question. Look for an equivalent analysis in the literature and open contributions. Write one sentence explaining what your result could change. If a replication, correction or data audit would be more informative than a new model, prefer it.
-
-Use [paper-lookup](../paper-lookup/SKILL.md) to find and verify the closest study.
+Read the experiment log, source ledger and relevant question. Look for an equivalent analysis in the literature and open contributions. Write one sentence explaining what your result could change. If a replication, correction or data audit would be more informative than a new model, prefer it. Use [paper-lookup](../paper-lookup/SKILL.md) to find and verify the closest study.
 
 The default first field task is H05 coverage on MABI. Never inspect ACAD in this loop. With no large files available, use the H03 counts to test a rival prediction or try to break a bundled fixture. If nothing distinguishes the proposal, stop with the missing evidence.
 
