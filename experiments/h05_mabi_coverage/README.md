@@ -266,6 +266,14 @@ pair, the band and the verdict are the same.
   the pair selection, the choice of the largest site and both controls.
 - **Converter command.** It now shows where the row-level output goes, and
   Git ignores the two metadata tables by name.
+- **The 25% lines.** Added after the review, the same day. The script
+  compared ratios already rounded to three places: `largest_site_share`
+  for the stop rule and `eligible_change` for the shift control. A value
+  between 25% and 25.05% would have counted as not above 25%. Both
+  comparisons now use the counts. Neither case occurred here. The largest
+  site holds 31.6% of the out-of-band pairs and 16.2% of the in-band
+  pairs, the shift changed endings by 4.7% and 37.3%, and the verdict was
+  decided before the share is read. `reference.json` is unchanged.
 
 ## Limits and next step
 
