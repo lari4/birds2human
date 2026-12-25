@@ -22,8 +22,9 @@ The primary aim is to predict a listener's behavior from a signal after accounti
 | [B02 · rendition diversity](experiments/h02_memory/) | S03 | 437 trials. Average difference +1.2 percentage points, 95% listener bootstrap −26.5 to +28.0. | Training schedule and caller effects remain. Direction unresolved. |
 | [B03 · cross-species approach](experiments/h03_alarm/) | S04, S05 | 84 training trials, 93 test trials. Brier 0.1610 for call alone and 0.1239 with movement. | A smoothed additive model performed just as well as a smoothed combination model. |
 | [A01 · coverage audit](experiments/h05_chorus/) | Invented rows based on the S08 use case | Six eligible endings and three pairs in one synthetic site-day. | No real recordings have been scored. |
+| A01 · correction, 2026-12-25 | Same invented rows | Counts unchanged: six eligible endings and three pairs at one site on one day. The first report counted only site-day combinations, so one site over ten days and ten sites on one day both read as 10. It now lists sites, days and site-days separately, for endings and for pairs, with per-site counts. | Reported by an external reviewer. The earlier keys map to `paired_units.<condition>.site_days` and `both_bands.paired.site_days`. No real recordings have been scored. |
 
-Software and initial reanalyses were prepared with AI assistance. All four entries describe work in this repository. None is a preregistered discovery.
+Software and initial reanalyses were prepared with AI assistance. All entries describe work in this repository. None is a preregistered discovery.
 
 ## Evidence stages
 

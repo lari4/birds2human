@@ -17,7 +17,30 @@ python3 -m unittest discover -s tests -p test_chorus.py -v
 The example has six eligible endings and three potential pairs, one per
 condition. In the first pair A ends at 6 s. The control time is 11 s, two
 seconds into another A bout, with C covering 50% of B's band at both anchors.
-All three pairs come from just one synthetic site-day.
+All three pairs come from just one synthetic site on one day.
+
+## Read the coverage
+
+Sites are the independent unit. Ten days at one site and one day at ten
+sites both give ten site-days, so the report counts each unit separately.
+
+| Key | Content |
+| --- | --- |
+| `input_units` | Unique sites, days and site-days across all supplied recordings. |
+| `eligible_ends`, `potential_pairs` | Totals per condition, as before. |
+| `eligible_units`, `paired_units` | Unique sites, days and site-days holding at least one eligible ending or pair, per condition. |
+| `both_bands` | Sites and site-days holding `in_band` and `out_of_band` opportunities, for endings and for pairs. A site can qualify through two different days. A site-day needs both on one date. |
+| `per_site` | Days, recordings, eligible endings and pairs for every input site, sorted by site. Look here for one dominant site. |
+
+A day is the `day` label alone. The same label at two sites is one day,
+because a date brings shared weather and season. Use one calendar-date
+format for the whole input. Site and day labels are compared as exact text.
+
+Until 2026-12-25 the report held only `paired_site_days` and
+`site_days_with_both_bands`. Both counted pairs of site and day, which hid the
+difference between repeated days and separate sites. They are now
+`paired_units.<condition>.site_days` and `both_bands.paired.site_days`, with
+unchanged values.
 
 ## Development data
 
@@ -63,5 +86,6 @@ A box can hide internal silence and its frequency edges can summarize the
 entire bout. These are retrospective eligibility checks. Additional controls
 for chorus activity, detectability and recording conditions, blinded audio
 review and a frozen analysis plan are needed before testing behavior. Report
-site-day coverage alongside pairs. One shared site-day supplies little
-independent evidence.
+sites, days and site-days alongside pairs. Judge whether the data can support
+a test by the number of sites with both band conditions. Many days at one
+site supply little independent evidence.
