@@ -1,5 +1,7 @@
 # Birds2Human on GitHub Pages
 
+The site is published at <https://lari4.github.io/birds2human/> from the main branch.
+
 Build from the repository root with Python 3.9 or newer. No packages are required.
 
 ```sh
