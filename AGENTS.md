@@ -10,7 +10,7 @@ The research question is whether information in a signal improves a prediction a
 
 ## Before scoring
 
-Write the study design using [the plan template](experiments/PLAN.md). Specify who heard what, what counts as an opportunity, what gets excluded, when prediction begins and which direction would count against the claim. Mark any outcomes you have already seen.
+Write the study design using [the plan template](experiments/PLAN.md). Specify who heard what, what counts as an opportunity, what gets excluded, when prediction begins and which direction would count against the claim. Mark any outcomes you have already seen. Declare the units you plan to test on as `sealed` in the [recording register](tools/recording-register.md) before scoring, unless a logged run has already inspected them, and run `python3 scripts/register.py --check`.
 
 For a prospective test, commit or otherwise timestamp the plan before revealing the outcomes. Link the frozen revision. Preserve it when reporting deviations. Keep ACAD out of development and exploratory work. A separate, reviewed confirmation plan must define access to that park before any test there.
 

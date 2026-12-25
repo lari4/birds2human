@@ -14,14 +14,17 @@ FIELDS = ("date,run,source,source_version,unit_type,unit_id,within,role,flag,"
 UNIT_TYPES = ("individual", "group", "stimulus_set", "event", "recording", "session",
               "site", "park", "dataset", "aggregate")
 CONTAINERS = {"group", "site", "park", "dataset"}
+OUTER = {"park", "dataset"}  # where a source declares these, its sites and groups sit within them
+HOMES = ({"park"}, OUTER)  # and where it declares a park, its datasets sit within a park too
 DECLARED = {"sealed", "reserved", "development", "unassigned"}  # rows without a run
 INSPECTED = {"development", "exploratory", "held-out", "confirmation"}  # real outcomes seen
 TESTS = {"held-out", "confirmation"}
 FLAG = "non-independent"
+RUN_CELL = re.compile(r"\[?(\w[\w-]*)(?:[\s\]]|$)")  # an ID, alone or before a space or "]"
 
 
 def read(stream):
-    reader = csv.reader(stream)
+    reader = csv.reader(stream, strict=True)  # an unclosed quote must not swallow later rows
     if next(reader, None) != FIELDS:
         raise ValueError("expected header " + ",".join(FIELDS))
     rows = []
@@ -38,14 +41,20 @@ def known_ids(root=ROOT):
     """Source IDs from SOURCES.md and run IDs from the LOG.md tables headed Run."""
     ledger = (root / "SOURCES.md").read_text(encoding="utf-8")
     runs, head = [], None
-    for line in (root / "LOG.md").read_text(encoding="utf-8").splitlines():
-        if not line.startswith("|"):
+    log = (root / "LOG.md").read_text(encoding="utf-8").splitlines()
+    for number, line in enumerate(log, 1):
+        cell = line.strip().split("|")[1].strip() if line.lstrip().startswith("|") else None
+        if cell is None:
             head = None
         elif head is None:
-            head = line.split("|")[1].strip()
-        elif head == "Run":
-            runs += re.findall(r"^\| \[(\w+) ·", line)
-    return set(re.findall(r"^\| (S\d+) \|", ledger, re.M)), runs
+            head = cell.strip("*_").lower()
+        elif head == "run" and not re.fullmatch(":?-+:?", cell):  # every row but the separator
+            found = RUN_CELL.match(cell)
+            if not found:
+                raise ValueError(f"LOG.md line {number}: no run ID can be read from {cell!r}. "
+                                 "Write ID or ID · description, plain or as a link")
+            runs.append(found[1])
+    return set(re.findall(r"^\| (S\d+) \|", ledger, re.M)), list(dict.fromkeys(runs))
 
 
 def name(unit):
@@ -109,6 +118,13 @@ def link(rows):
     return chains, {unit: alias.get(unit, unit) for unit in units}, errors
 
 
+def admits(rule):
+    """Roles in which a run may use a unit that overlaps this declaration."""
+    if rule["role"] == "sealed":
+        return {"confirmation"} if rule["unit_type"] == "park" else TESTS
+    return set() if rule["role"] == "reserved" else INSPECTED
+
+
 def check(rows, sources, runs):
     """List every problem. An empty list means the registered uses are consistent."""
     errors = [f"line {row['line']}: {fault}"
@@ -129,23 +145,38 @@ def check(rows, sources, runs):
     for unit, who in same.items():
         members[who].add(unit)
 
-    def cover(unit):
-        """Identities of a unit and of every container of it or of one of its aliases."""
-        found, todo = set(), [same[unit]]
+    def holders(unit):
+        """The containers of a unit, of its aliases and of those containers, by identity."""
+        found, todo = defaultdict(set), [unit]
         while todo:
-            who = todo.pop()
-            if who not in found:
-                found.add(who)
-                todo += [same[chains[twin][1]] for twin in members[who] if len(chains[twin]) > 1]
-        return found
+            for twin in members[same[todo.pop()]]:
+                for up in chains[twin][1:2]:  # the container of this label, if it has one
+                    if up not in found[same[up]]:
+                        found[same[up]].add(up)
+                        todo.append(up)
+        return dict(found)
 
-    covers = {unit: cover(unit) for unit in chains}
+    held = {unit: holders(unit) for unit in chains}
+    parts = defaultdict(set)  # every registered unit inside an identity, at any depth
+    for unit, ups in held.items():
+        for who in ups:
+            parts[who].add(unit)
+
+    def touch(a, b):
+        """One unit or aliases, container and content, or parts of two aliased containers."""
+        if same[a] == same[b] or same[a] in held[b] or same[b] in held[a]:
+            return True
+        # Parts of one identity are distinct only where one of its labels holds them both.
+        return any(held[a][who].isdisjoint(held[b][who]) for who in held[a].keys() & held[b].keys())
 
     def overlap(a, b):
-        """Same unit, aliases, container and content, or parts of two aliased containers."""
+        """Two units overlap when they touch, or when registered parts of them do.
+
+        A container cannot hide what is registered inside it.
+        """
         a, b = a["unit"], b["unit"]
-        return same[a] in covers[b] or same[b] in covers[a] or any(
-            x != y and same[x] == same[y] for x in chains[a][1:] for y in chains[b][1:])
+        return any(touch(one, other) for one in {a} | parts[same[a]]
+                   for other in {b} | parts[same[b]])
 
     def say(row, text):
         errors.append(f"line {row['line']}: {name(row['unit'])} is {row['role']} in run "
@@ -153,16 +184,23 @@ def check(rows, sources, runs):
 
     declared = [row for row in rows if not row["run"]]
     used = [row for row in rows if row["run"] and row["role"] in INSPECTED]
+    for row in declared + used:
+        home = {rule["unit"] for rule in declared
+                if rule["source"] == row["source"] and rule["unit_type"] in CONTAINERS}
+        for kinds in HOMES:
+            home = {unit for unit in home if unit[1] in kinds} or home
+        if home and not home.intersection(chains[row["unit"]]):
+            kinds = sorted({unit[1] for unit in home})
+            # Declaring places a unit only when its own type is one of the accepted homes.
+            also = " or declare it as well" if row["unit_type"] in kinds else ""
+            errors.append(f"line {row['line']}: {name(row['unit'])} is outside every declared "
+                          f"{' or '.join(kinds)} of {row['source']}. Place it within one{also}")
     for row in used:
         for rule in declared:
-            blocked = rule["role"] == "reserved" or (
-                rule["role"] == "sealed" and row["role"] not in TESTS)
-            if blocked and overlap(rule, row):
-                say(row, f"{name(rule['unit'])} is {rule['role']} (line {rule['line']})")
-        marked = {rule["unit"] for rule in declared if rule["source"] == row["source"]}
-        if any(unit[1] in CONTAINERS for unit in marked) and not marked.intersection(
-                chains[row["unit"]]):
-            say(row, f"{row['source']} has declared containers. Place it within one")
+            if row["role"] not in admits(rule) and overlap(rule, row):
+                roles = " or ".join(sorted(admits(rule)))
+                say(row, f"{name(rule['unit'])} is {rule['role']} (line {rule['line']}), "
+                    + (f"open only to {roles}" if roles else "closed to every run"))
         for prior in used if row["role"] in TESTS else ():
             if prior is row or not overlap(prior, row):
                 continue
