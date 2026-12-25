@@ -54,6 +54,7 @@ OVERLAPPING = [
     ("first", "padded"),  # aliased containers
     ("BP01", "e9"), ("f1", "e9"), ("b1", "b2"),  # parts of two aliased containers
     ("g7", "e9"),  # the alias of a part of one and a part of the other
+    ("copy", "first"), ("copy", "padded"),  # containers that hold one recording under two names
 ]
 DISTINCT = [
     ("BP01", "f1"), ("g7", "g8"), ("e9", "PP02"),  # parts of one container
@@ -106,6 +107,11 @@ class RegisterTests(unittest.TestCase):
                 row("", "S11", "dataset", "copy", "unassigned"),
                 row("R1", "S11", "recording", "g7", "development", "dataset:copy", "same-file")]
         self.assertRegex(problems(*PARKS, *twin, runs=["R1"])[0], "S08 park ACAD is sealed")
+        # Registering the copy as a whole dataset does not hide the sealed file inside it.
+        whole = [*twin[:2], row("", "S11", "recording", "g7", "unassigned", "dataset:copy",
+                                "same-file"),
+                 row("R1", "S11", "dataset", "copy", "development")]
+        self.assertRegex(problems(*PARKS, *whole, runs=["R1"])[0], "S08 park ACAD is sealed")
         # Omitting the park is not a way around it, and reserved means no use at all.
         loose = row("R1", "S08", "site", "x1", "development")
         self.assertRegex(problems(*PARKS, loose, runs=["R1"])[0], "Place it within one")
@@ -172,6 +178,19 @@ class RegisterTests(unittest.TestCase):
                                  taped), "")
         self.assertRegex(problems(*RELEASES, row("", "S10", "group", "BP01", "unassigned"),
                                   runs=[])[0], "line 4: .* outside every declared dataset of S10")
+        # Where a source declares parks, a dataset is no home until it names its park.
+        archive = row("", "S08", "dataset", "DatasetACAD", "unassigned")
+        self.assertRegex(problems(*PARKS, archive, runs=[])[0],
+                         "^line 4: S08 dataset DatasetACAD is outside every declared park of S08. "
+                         "Place it within one$")
+        filed = row("R1", "S08", "recording", "f1", "development", "dataset:DatasetACAD")
+        self.assertRegex(outside(archive, filed), "line 5: S08 recording f1 is outside")
+        self.assertRegex(outside(archive, row("R1", "S08", "dataset", "DatasetACAD",
+                                              "development")), "line 5: .* is outside")
+        placed = archive.replace(",,unassigned", ",park:ACAD,unassigned")
+        self.assertRegex(outside(placed, filed), "^line 5: .* S08 park ACAD is sealed")
+        self.assertEqual(outside(archive.replace("ACAD,,", "MABI,park:MABI,"),
+                                 filed.replace("DatasetACAD", "DatasetMABI")), "")
         # A source that declares only groups or sites has those as its containers.
         flock = row("", "S11", "group", "g1", "development")
         bird = row("R1", "S11", "individual", "blue", "exploratory", "group:g1")
@@ -180,6 +199,12 @@ class RegisterTests(unittest.TestCase):
                          "line 5: S11 individual blue is outside every declared group of S11")
         self.assertRegex(outside(flock, row("R1", "S11", "group", "g2", "exploratory"),
                                  bird.replace("group:g1", "group:g2")), "line 5: .*\nline 6: ")
+        # The advice to declare is given only to a unit whose own type can be a home.
+        self.assertRegex(outside(flock, row("R1", "S11", "group", "g2", "exploratory")),
+                         "S11 group g2 is outside .* Place it within one or declare it as well$")
+        self.assertRegex(outside(flock, bird.replace("group:g1", "")), "Place it within one$")
+        self.assertEqual(outside(flock, row("", "S11", "group", "g2", "sealed"),
+                                 row("R1", "S11", "group", "g2", "held-out")), "")
 
     def test_unknown_source_or_run(self):
         self.assertRegex(problems(row("R1", "S99", "site", "a", "development"), runs=["R1"])[0],
@@ -209,6 +234,20 @@ class RegisterTests(unittest.TestCase):
         self.assertRegex(problems(*RELEASES, fit, clip)[0], "run R1 already inspected it")
         other = row("R2", "S10", "group", "BP02", "held-out", within="dataset:first")
         self.assertEqual(problems(*RELEASES, fit, other), [])
+
+    def test_two_groups_that_hold_one_bird_cannot_be_split(self):
+        birds = [row("", "S11", "individual", "blue", "unassigned", "group:g1", "one-bird"),
+                 row("", "S11", "individual", "b14", "unassigned", "group:g2", "one-bird"),
+                 row("", "S11", "individual", "red", "unassigned", "group:g3")]
+        flocks = {label: row("R1", "S11", "group", label, role)
+                  for label, role in (("g1", "development"), ("g2", "held-out"),
+                                      ("g3", "held-out"))}
+        self.assertRegex(problems(*birds[:2], flocks["g1"], flocks["g2"], runs=["R1"])[0],
+                         "S11 group g2 is held-out .* in the same run")
+        # Both on the development side is fine, and a flock with other birds stays separable.
+        self.assertEqual(problems(*birds, flocks["g1"], flocks["g3"],
+                                  flocks["g2"].replace("held-out", "development"),
+                                  runs=["R1"]), [])
 
     def test_overlap_follows_aliases_and_containers(self):
         """Each relation, in both orders: a later run, the same run and a sealed declaration."""

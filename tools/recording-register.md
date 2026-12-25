@@ -60,11 +60,11 @@ Two units are cleared of the presumption when one container of the alias group i
 
 ## When to add rows
 
-1. **Before scoring, with the [plan](../experiments/PLAN.md).** Declare the units you will test on as `sealed`, unless a logged run has already inspected them. Those stay unsealed and are flagged in step 2. The check fails if a logged run has developed or explored on a sealed unit. Declarations need no run ID.
+1. **Before scoring, with the [plan](../experiments/PLAN.md).** Declare the units you will test on as `sealed`, unless a logged run has already inspected them. Those stay unsealed and are flagged in step 2. The check fails if a logged run has developed or explored on a sealed unit. Declarations need no run ID. In a source with no declared park or dataset, the first declared `group` or `site` makes declared groups and sites the only homes. When you seal one there, also declare the other groups or sites that the source's rows use, or declare a dataset and place every row of that source within it.
 2. **When the run enters LOG.md.** Add a row for each unit the run read, at the granularity of its split and its uncertainty unit. Flag a held-out unit `non-independent` when its outcomes were known before the plan, from an earlier run or from a publication. A logged run without rows fails the check.
 3. **When two labels turn out to be one unit.** Add the alias group to both.
 
-Where a source has declared `dataset`, `park`, `site` or `group` units, every unit registered from it, used or declared, must be one of them or sit within one. Where the source declares a `park` or a `dataset`, only those count, so a declared `site` or `group` names its park or dataset too. A unit's own `within` chain must lead there. Declaring a unit does not place it, and neither does an alias, a `recording` or a `session`. That holds for S08, S10 and S11 today.
+Where a source has declared `dataset`, `park`, `site` or `group` units, every unit registered from it, used or declared, must be one of them or sit within one. Where the source declares a `park` or a `dataset`, only those count, so a declared `site` or `group` names its park or dataset too. Where it declares a `park`, only parks count, so a `dataset` names its park as well and an archive that spans several parks, as DatasetSIMR does in S08, cannot be a unit. Register its material by site within each park. A unit's own `within` chain must lead there. Declaring a unit does not place it, and neither does an alias, a `recording` or a `session`. That holds for S08, S10 and S11 today.
 
 Copy labels and counts only. Leave out coordinates, local paths, measurements and media. A row may stand for many unlisted units through `units`. The checker then sees one opaque unit. Lift a seal or reservation by editing its row in a reviewed pull request. Git keeps the history.
 
@@ -78,13 +78,12 @@ Copy labels and counts only. Leave out coordinates, local paths, measurements an
 - Within a run, no test unit overlaps a development or exploratory unit.
 - A held-out unit overlapping anything inspected by an earlier run carries the flag. A confirmation unit overlaps nothing inspected earlier. Earlier means an earlier date, or the same date and a higher place in the file.
 
-Two units overlap when they are one unit or aliases, or when one contains the other. They also overlap when both sit in containers of one alias group and no single container of that group holds both. In each case a unit stands for all its aliases, and its containers include those of its aliases and of the containers themselves.
+Two units overlap when they are one unit or aliases, or when one contains the other. Two containers overlap when some registered unit lies in both, as a dataset does with another dataset that holds an alias of one of its recordings. Two units also overlap when both sit in containers of one alias group and no single container of that group holds both. In each case a unit stands for all its aliases, and its containers include those of its aliases and of the containers themselves.
 
 ## What it cannot see
 
-- Units nobody registered, and overlaps nobody entered as an alias or a container. The script reads this file, LOG.md and SOURCES.md. It never opens data.
+- Units nobody registered, and overlaps nobody entered as an alias or a container. Two containers that share an unregistered recording look distinct. The script reads this file, LOG.md and SOURCES.md. It never opens data.
 - Overlapping windows cut from one recording, unless the recording is the registered unit.
-- A declared dataset that cuts across a declared park, as DatasetSIMR cuts across ACAD in S08. Register such material by site within its park.
 - A run logged outside a table headed Run, or in a table row that does not start with `|`.
 - The inside of an aggregate or of a row with `units` above 1.
 - One bird with different labels in two sources, or shared callers across stimulus sets such as those in S06, until someone adds the alias.

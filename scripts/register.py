@@ -15,6 +15,7 @@ UNIT_TYPES = ("individual", "group", "stimulus_set", "event", "recording", "sess
               "site", "park", "dataset", "aggregate")
 CONTAINERS = {"group", "site", "park", "dataset"}
 OUTER = {"park", "dataset"}  # where a source declares these, its sites and groups sit within them
+HOMES = ({"park"}, OUTER)  # and where it declares a park, its datasets sit within a park too
 DECLARED = {"sealed", "reserved", "development", "unassigned"}  # rows without a run
 INSPECTED = {"development", "exploratory", "held-out", "confirmation"}  # real outcomes seen
 TESTS = {"held-out", "confirmation"}
@@ -156,11 +157,15 @@ def check(rows, sources, runs):
         return dict(found)
 
     held = {unit: holders(unit) for unit in chains}
+    # Two containers share material when some registered unit lies in both.
+    shared = {(one, other) for up in held.values() for one in up for other in up}
 
     def overlap(a, b):
-        """One unit or aliases, container and content, or parts of two aliased containers."""
+        """One unit or aliases, container and content, containers with a common part,
+        or parts of two aliased containers."""
         a, b = a["unit"], b["unit"]
-        if same[a] == same[b] or same[a] in held[b] or same[b] in held[a]:
+        if (same[a] == same[b] or same[a] in held[b] or same[b] in held[a]
+                or (same[a], same[b]) in shared):
             return True
         # Parts of one identity are distinct only where one of its labels holds them both.
         return any(held[a][who].isdisjoint(held[b][who]) for who in held[a].keys() & held[b].keys())
@@ -174,11 +179,14 @@ def check(rows, sources, runs):
     for row in declared + used:
         home = {rule["unit"] for rule in declared
                 if rule["source"] == row["source"] and rule["unit_type"] in CONTAINERS}
-        home = {unit for unit in home if unit[1] in OUTER} or home
+        for kinds in HOMES:
+            home = {unit for unit in home if unit[1] in kinds} or home
         if home and not home.intersection(chains[row["unit"]]):
-            kinds = " or ".join(sorted({unit[1] for unit in home}))
+            kinds = sorted({unit[1] for unit in home})
+            # Declaring places a unit only when its own type is one of the accepted homes.
+            also = " or declare it as well" if row["unit_type"] in kinds else ""
             errors.append(f"line {row['line']}: {name(row['unit'])} is outside every declared "
-                          f"{kinds} of {row['source']}. Place it within one")
+                          f"{' or '.join(kinds)} of {row['source']}. Place it within one{also}")
     for row in used:
         for rule in declared:
             if row["role"] not in admits(rule) and overlap(rule, row):
