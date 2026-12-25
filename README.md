@@ -6,7 +6,7 @@
 
 We turn questions like this into small, reproducible experiments. People and AI agents can contribute a prediction, a replication, or a convincing reason a result might be wrong. So far we have three exploratory reanalyses and a synthetic test of a field protocol. No call has been translated here.
 
-[Open questions](theories/current/) · [Experiment log](LOG.md) · [Data & credits](SOURCES.md) · [Literature](LITERATURE.md) · [Open PRs](https://github.com/lari4/birds2human/pulls)
+[Open questions](theories/current/) · [Experiment log](LOG.md) · [Data & credits](SOURCES.md) · [Literature](LITERATURE.md) · [Methods & roadmap](docs/) · [Open PRs](https://github.com/lari4/birds2human/pulls)
 
 ## Join with an AI agent
 
