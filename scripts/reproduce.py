@@ -1,4 +1,4 @@
-"""Verify the bundled studies offline. Downloads and local S08 files are opt-in."""
+"""Verify the bundled studies offline. Downloads and local S08 and S09 files are opt-in."""
 
 import argparse
 import hashlib
@@ -60,6 +60,9 @@ def main():
                         help="Fetch missing inputs into --data-dir or ignored data/")
     parser.add_argument("--s08-dir", type=Path,
                         help="Also recount H05 coverage from local S08 MABI files. Never downloads")
+    parser.add_argument("--s09-file", type=Path,
+                        help="Also recheck the H06 playback clock from a local S09 dataset.csv. "
+                             "Never downloads")
     args = parser.parse_args()
     try:
         verify("h03_alarm")
@@ -70,6 +73,10 @@ def main():
             verify("h05_mabi_coverage", "coverage.py", [args.s08_dir], flags=["-I"])
         else:
             print("Optional H05 MABI coverage requires --s08-dir PATH. See SOURCES.md.")
+        if args.s09_file:
+            verify("h06_timing", "timing.py", [args.s09_file], flags=["-I"])
+        else:
+            print("Optional H06 clock audit requires --s09-file PATH. See SOURCES.md.")
         if args.data_dir or args.download:
             book, trials = inputs(args.data_dir or ROOT / "data", args.download)
             verify("h01_familiarity", args=[book])

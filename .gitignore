@@ -18,5 +18,6 @@ __pycache__/
 TrialData.csv
 recording_metadata.csv
 species_metadata.csv
+dataset.csv
 *.zip
 *.tar*

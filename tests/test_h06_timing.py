@@ -133,6 +133,12 @@ class VerdictTests(unittest.TestCase):
         self.assertEqual(report["drift"]["males_apart"], 12)
         self.assertEqual(report["verdict"], "not verifiable")
         self.assertFalse(audit(drift=0.2)["criteria"]["drift_in_over_10_percent_of_males"])
+        # Blocks 1 to 8 are the first half. By the clock when the order runs 1 to 4.
+        rows = [{"order": k, "t": (k - 1) * timing.BLOCK} for k in range(1, 17)]
+        for session_orders in (False, True):
+            first, second = timing.halves(rows, session_orders)
+            self.assertEqual([r["order"] for r in first], list(range(1, 9)))
+            self.assertEqual([r["order"] for r in second], list(range(9, 17)))
 
     def test_an_indicator_unrelated_to_the_clock_is_not_verifiable(self):
         report = audit(scramble=True)
@@ -182,6 +188,7 @@ class ParseTests(unittest.TestCase):
         text = json.dumps(parsed)
         for private in ("QQ ZZ", "N 1 E 2", "site9", "01.01.2000", "04:00:00"):
             self.assertNotIn(private, text)
+        self.assertTrue({"Observers", "GPS", "gpsCoordinates", "Date", "Time"}.isdisjoint(timing.READ))
 
     def test_pre_rows_are_counted_and_dropped_and_each_cause_is_counted(self):
         parsed = timing.parse(self.table(
