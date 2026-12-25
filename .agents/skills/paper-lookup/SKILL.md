@@ -20,7 +20,7 @@ Build the query from what was measured. Words such as "language", "syntax" or "t
 - **Species.** Common and scientific name, plus a close relative. For example zebra finch and *Taeniopygia guttata*, Japanese tit and *Parus minor*.
 - **Design.** Playback, operant discrimination, passive acoustic monitoring, matched control, held-out individuals or sites.
 
-Run each query in at least two of these sources. All answer without an account.
+Run each query in at least two of these sources. They are meant to answer without an account. If one asks for a key, use another.
 
 | Source | Request |
 | --- | --- |
@@ -28,7 +28,9 @@ Run each query in at least two of these sources. All answer without an account.
 | OpenAlex | `https://api.openalex.org/works?search=<terms>&per-page=10` |
 | Europe PMC | `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=<terms>&format=json` |
 | Preprints | Europe PMC with `AND SRC:PPR`, then `https://api.biorxiv.org/details/biorxiv/<doi>` |
-| arXiv | `https://export.arxiv.org/api/query?search_query=all:<terms>&max_results=10` |
+| arXiv | `https://export.arxiv.org/api/query?search_query=all:<term1>+AND+all:<term2>&max_results=10` |
+
+On arXiv give each word its own `all:` and join them with `+AND+`. Words listed after a single `all:` match any one of them.
 
 Then follow citations both ways from the closest hit. Read its reference list and ask OpenAlex for later work with `filter=cites:<OpenAlex ID>`. A critique or a reply often appears only there.
 
@@ -36,7 +38,7 @@ Send public search terms only. Keep names, email addresses, local paths, unpubli
 
 ## 3. Verify each candidate
 
-1. Resolve the DOI. `https://doi.org/api/handles/<doi>` returns `"responseCode": 1` for a registered DOI. Compare title, first author, year and journal with `https://api.crossref.org/works/<doi>`.
+1. Resolve the DOI. `https://doi.org/api/handles/<doi>` returns `"responseCode": 1` for a registered DOI. Compare title, first author, year and journal with `https://api.crossref.org/works/<doi>`. An arXiv DOI such as `10.48550/arXiv.<id>` is not registered in Crossref. Compare an arXiv candidate with its arXiv record at `https://export.arxiv.org/api/query?id_list=<id>` instead.
 2. Read the passage that supports your sentence in the methods or results. Note species, who listened, the design, the outcome and the number of animals, sites or sound sets. If you could read only the abstract, write "abstract only".
 3. Check the status. Look for `update-to` or `updated-by` in Crossref and `is_retracted` in OpenAlex. Link a preprint to its published version when one exists. List a published dispute together, as the tits section of LITERATURE.md does.
 4. Never cite from memory or from a search snippet. A reference that does not resolve stays out of the repository. A paper that says less than the sentence needs gets a weaker sentence.
@@ -57,3 +59,5 @@ Keep a forecast, a causal claim and a proposed meaning distinct when summarizing
 - **Report** — list queries that found nothing and any paper you could not open.
 
 Do not contact authors, request data on the project's behalf or post comments on a paper. Put an access question or a suspected error in your report for the user.
+
+The topic follows the [whales2human skill of the same name](https://github.com/DenisSergeevitch/whales2human/tree/main/.agents/skills/paper-lookup), which is adapted from [K-Dense scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) (MIT). The text here was written for Birds2Human.

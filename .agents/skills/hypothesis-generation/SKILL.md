@@ -42,13 +42,13 @@ Write three outcomes before looking.
 
 - **Against.** The direction and size that would make you drop the claim. H02 drops the variety claim if the gain disappears after accounting for presentation order.
 - **Unresolved.** Usually an interval that includes both zero and the practical threshold.
-- **Stop.** What ends the study before scoring. Typical causes are missing identifiers, sparse coverage and clocks that cannot be verified. Each card in theories/current has one.
+- **Stop.** What ends the study before scoring. Typical causes are missing identifiers, sparse coverage and clocks that cannot be verified. The cards for H04, H05, H06 and H07 show examples. Not every card has one.
 
 ## 5. Choose the cheapest decisive data
 
 Prefer an authorized table that already exists and a coverage count before any outcome is scored. Name the independent units and check their number with [statistical-power](../statistical-power/SKILL.md). List the individuals, recordings, sites and stimulus sets already inspected in LOG.md. A new split of those rows is exploratory. Check overlap with [data-leakage-audit](../data-leakage-audit/SKILL.md).
 
-Do not propose playback, capture, handling or new field recording. If only new stimuli could settle the question, say so as a limitation, as H03 does. Keep ACAD out of every development idea.
+Do not propose playback, capture, handling or new field recording. If only new stimuli could settle the question, say so as a limitation, as H03 does. Keep ACAD, and the reserved S08 parks HBEF and KAWW, out of every development idea.
 
 ## 6. Write it down
 
@@ -56,3 +56,5 @@ Do not propose playback, capture, handling or new field recording. If only new s
 - **Ledger.** A new card needs a row under "Open tracks" in LOG.md at stage `proposed`, with the most useful next step. The cover in assets/progress.json is drawn for the current seven tiles. Leave adding a tile to the maintainer.
 - **Issue draft.** Answer the four headings of .github/ISSUE_TEMPLATE/question.md. Opening an issue is external publication and needs the user's authorization. Return the draft otherwise.
 - **Plan.** When the study starts, carry the same answers into experiments/PLAN.md and mark any outcomes already seen.
+
+The topic follows the [whales2human skill of the same name](https://github.com/DenisSergeevitch/whales2human/tree/main/.agents/skills/hypothesis-generation), which is adapted from [K-Dense scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) (MIT). The text here was written for Birds2Human.

@@ -8,7 +8,7 @@ license: MIT
 
 Use this at step 3 of [autoresearch](../autoresearch/SKILL.md), before any annotation table becomes a timeline of who sang when. Every check asks whether the bird did this or whether the recording and its annotation produced it.
 
-Work only with authorized existing recordings and tables. Do not propose playback, new recording or any disturbance. Keep raw media and the coordinates of sensitive sites out of Git.
+Work only with authorized existing recordings and tables. Do not propose playback, new recording or any disturbance. Keep raw media and the coordinates of sensitive sites out of Git. In S08 open MABI rows only. ACAD is sealed and HBEF and KAWW are reserved for later work.
 
 ## 1. Read the annotation protocol
 
@@ -27,7 +27,7 @@ Absence of a box means a bird was silent only if the file was annotated exhausti
 
 - **Coverage.** Separate files annotated for every species over their whole length from files where only some species or some minutes were marked. Use absence only from the first kind. Keep a margin from the file edges, since a boundary cuts bouts.
 - **Masking.** A loud or broadband singer hides a quieter one in the same band. When A or C stops, B may become audible to the annotator without changing its behavior. That alone produces "B starts after A ends" and "B starts less often while C occupies its band".
-- **Check.** Compare B's annotation rate across the number of other species sounding at the same time. Use matched moments while A continues. Name blind reannotation of a sample as the follow-up that would settle it. If missed starts could explain the contrast, the result concerns detectability. Say that.
+- **Check.** Compare B's annotation rate across the number of other species sounding at the same time. Use matched moments while A continues. Name blind reannotation of a sample as the follow-up that would settle it. If missed starts could explain the contrast, the result concerns detectability. Say that. In the H05 coverage step this check counts boxes only. Do not score B starts after A endings there.
 - **Detectors.** Automatic labels have a threshold. A change in threshold moves onsets and removes faint calls. Record the model version and threshold.
 
 ## 4. A label is not a bird
@@ -59,7 +59,7 @@ SOURCES.md is the authority. Recheck these there and in the dataset's own docume
 | Source | Check before use |
 | --- | --- |
 | S07 | The annotation tables span four recording days. Reconstruct segment boundaries. |
-| S08 | A box can span several calls. Check species codes and site counts against the v2 metadata. MABI is for development and ACAD is sealed. |
+| S08 | A box can span several calls. Check species codes and site counts against the v2 metadata. MABI is for development. ACAD is sealed. HBEF and KAWW are reserved for later work. |
 | S09 | Verify clocks, exposure and observation periods. |
 | S10 | Treat a padded window as a duplicate of its central event. V33DA and V33DA++ windows are not separate observations. Check frame indices before interpreting gaze. |
 | S11 | Check continuous coverage and overlap with S10. |

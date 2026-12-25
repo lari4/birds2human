@@ -6,7 +6,7 @@ license: MIT
 
 # Scientific critical thinking for Birds2Human
 
-Use this at step 4 of [autoresearch](../autoresearch/SKILL.md), on your own result or on one already in LOG.md. The aim is to find the explanation that makes the result uninteresting and to test it on the same opportunities.
+Use this at step 4 of [autoresearch](../autoresearch/SKILL.md), on your own result or on one already in LOG.md. The aim is to find the explanation that makes the result uninteresting and to test it on the same opportunities. Work on development data. No rival check or control justifies opening ACAD or the reserved S08 parks HBEF and KAWW.
 
 ## 1. Shrink the claim
 
@@ -35,12 +35,12 @@ Also ask the general questions. Who was excluded, and does missingness differ by
 
 ## 3. Run a control that could fail
 
-Write the expected outcome of each control before running it. Run it on the same opportunities as the main analysis, on development data. No control justifies opening ACAD.
+Write the expected outcome of each control before running it. Run it on the same opportunities as the main analysis, on development data. First check that the control could fail here. A control that the design or the eligibility rules force to one outcome tests nothing.
 
-- **Time shift.** Displace one stream within its recording so each keeps its own structure and their alignment is destroyed. The effect should vanish. If it persists, slow shared structure explains it.
-- **Label permutation at the right unit.** Shuffle condition labels across whole listeners, recordings, sites or sound sets, within the strata of the design. Shuffling rows treats repeated measurements as independent and overstates the evidence.
+- **Time shift.** Displace one stream within its recording so each keeps its own structure and their alignment is destroyed. Choose shifts that are not multiples of any period in the design, such as the 10 s cycle in H06. The effect should vanish. If it persists, slow shared structure or leftover periodic alignment may explain it. Test which.
+- **Label permutation at the right unit.** When each unit has one condition, shuffle labels across whole listeners, recordings, sites or sound sets, within the strata of the design. When every unit carries all conditions, as each sound set does in H04, permute the labels within each unit or flip the sign of each unit's difference, independently per unit. Move a label only at the level where it was assigned, such as a flock in H04 or a whole block in H06. Shuffling rows below that level treats repeated measurements as independent and overstates the evidence.
 - **Leave one group out.** Refit without each listener, caller, site or sound set. One group that carries the result marks the limit of the claim.
-- **Placebo window.** Score the same contrast in a window before the anchor. An effect that precedes its cause points to a common cause.
+- **Placebo window.** Score the same contrast in a window before the anchor. An effect that precedes its cause points to a common cause. Before scoring, check that the eligibility rules let the outcome occur in that window. H05 requires two seconds without B before the anchor, so a window inside them is always empty and tests nothing. Use a window the rules leave open or report that none exists.
 
 Choose the grouping keys with [data-leakage-audit](../data-leakage-audit/SKILL.md). Check annotation and clock artifacts with [bioacoustics](../bioacoustics/SKILL.md).
 
@@ -55,3 +55,5 @@ Choose the grouping keys with [data-leakage-audit](../data-leakage-audit/SKILL.m
 ## 5. Record it
 
 Return four things. Give the sentence the evidence supports, the strongest surviving rival, the single most damaging case with its file and row, and the cheapest observation that would separate the two. Put them in the study report and in the "Remaining explanation" column of the LOG.md run table. Log every control you tried, including those that changed nothing. A missed prediction from a declared test goes to theories/failed. An underpowered one stays in the log as inconclusive. Correct an earlier result by linking to it. Never delete it.
+
+The topic follows the [whales2human skill of the same name](https://github.com/DenisSergeevitch/whales2human/tree/main/.agents/skills/scientific-critical-thinking), which is adapted from [K-Dense scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) (MIT). The text here was written for Birds2Human.
