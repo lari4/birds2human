@@ -49,7 +49,7 @@ class ChorusTests(unittest.TestCase):
         report = audit(EXAMPLE)
         self.assertEqual(report["potential_pairs"], {"in_band": 1, "out_of_band": 1, "none": 1})
         self.assertEqual(report["input_units"], count(1, 1, 1))
-        self.assertEqual(report["both_bands"]["paired"], {"sites": 1, "site_days": 1})
+        self.assertEqual(report["both_bands"]["paired"], count(1, 1, 1))
         self.assertEqual(report["per_site"], [{
             "site": "S1", "days": 1, "files": 1,
             "eligible_ends": report["eligible_ends"],
@@ -128,7 +128,7 @@ class ChorusTests(unittest.TestCase):
                 for group in ("in_band", "out_of_band"):
                     self.assertEqual(report[name][group], count(sites, days, 10))
             for name in ("eligible", "paired"):
-                self.assertEqual(report["both_bands"][name], {"sites": sites, "site_days": 10})
+                self.assertEqual(report["both_bands"][name], count(sites, days, 10))
             self.assertEqual(len(report["per_site"]), sites)
             self.assertEqual(sum(s["potential_pairs"]["in_band"] for s in report["per_site"]), 10)
         self.assertEqual(deep["per_site"][0]["days"], 10)
@@ -136,22 +136,33 @@ class ChorusTests(unittest.TestCase):
 
     def test_mixed_sites_days_and_unpaired_endings(self):
         # X meets both bands on different days. Y has one condition. Z has an
-        # in-band ending that never finds a control. d1 is one day at X, Y and Z.
+        # in-band ending that never finds a control. d1 is one day at every site.
+        # W comes last in the input, sorts first and has no eligible ending.
         report = survey(("X", "d1", IN), ("X", "d2", OUT), ("Y", "d1", IN),
-                        ("Z", "d1", LONE), ("Z", "d3", OUT), ("Y", "d1", LONE))
-        self.assertEqual(report["files"], 6)
-        self.assertEqual(report["input_units"], count(3, 3, 5))
+                        ("Z", "d1", LONE), ("Z", "d3", OUT), ("Y", "d1", LONE),
+                        ("W", "d1", ("B,0,2,2000,3000",)))
+        self.assertEqual(report["files"], 7)
+        self.assertEqual(report["input_units"], count(4, 3, 6))
         self.assertEqual(report["eligible_ends"]["in_band"], 4)
         self.assertEqual(report["potential_pairs"], {"in_band": 2, "out_of_band": 2, "none": 0})
         self.assertEqual(report["eligible_units"]["in_band"], count(3, 1, 3))
         self.assertEqual(report["paired_units"]["in_band"], count(2, 1, 2))
         self.assertEqual(report["paired_units"]["out_of_band"], count(2, 2, 2))
         self.assertEqual(report["paired_units"]["none"], count(0, 0, 0))
-        # No site-day holds both conditions. Sites X and Z do by ending, only X by pair.
-        self.assertEqual(report["both_bands"], {"eligible": {"sites": 2, "site_days": 0},
-                                                "paired": {"sites": 1, "site_days": 0}})
+        # No day or site-day holds both conditions. Sites X and Z do by ending, only X by pair.
+        self.assertEqual(report["both_bands"], {"eligible": count(2, 0, 0),
+                                                "paired": count(1, 0, 0)})
         self.assertEqual([(s["site"], s["days"], s["files"]) for s in report["per_site"]],
-                         [("X", 2, 2), ("Y", 1, 2), ("Z", 2, 2)])
-        y = report["per_site"][1]
+                         [("W", 1, 1), ("X", 2, 2), ("Y", 1, 2), ("Z", 2, 2)])
+        w, _, y, _ = report["per_site"]
+        for name in ("eligible_ends", "potential_pairs"):
+            self.assertEqual(w[name], dict.fromkeys(chorus.GROUPS, 0))
         self.assertEqual((y["eligible_ends"]["in_band"], y["potential_pairs"]["in_band"]), (2, 1))
         self.assertEqual(y["potential_pairs"]["out_of_band"], 0)
+
+    def test_a_day_holds_both_bands_through_two_sites(self):
+        # d1 has in-band pairs at P and out-of-band pairs at Q. No site or
+        # site-day holds both conditions.
+        report = survey(("P", "d1", IN), ("Q", "d1", OUT))
+        for name in ("eligible", "paired"):
+            self.assertEqual(report["both_bands"][name], count(0, 1, 0))

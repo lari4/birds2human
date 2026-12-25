@@ -29,7 +29,7 @@ sites both give ten site-days, so the report counts each unit separately.
 | `input_units` | Unique sites, days and site-days across all supplied recordings. |
 | `eligible_ends`, `potential_pairs` | Totals per condition, as before. |
 | `eligible_units`, `paired_units` | Unique sites, days and site-days holding at least one eligible ending or pair, per condition. |
-| `both_bands` | Sites and site-days holding `in_band` and `out_of_band` opportunities, for endings and for pairs. A site can qualify through two different days. A site-day needs both on one date. |
+| `both_bands` | Sites, days and site-days holding `in_band` and `out_of_band` opportunities, for endings and for pairs. A site can qualify through two different days and a day through two different sites. A site-day needs both at one site on one date. |
 | `per_site` | Days, recordings, eligible endings and pairs for every input site, sorted by site. Look here for one dominant site. |
 
 A day is the `day` label alone. The same label at two sites is one day,

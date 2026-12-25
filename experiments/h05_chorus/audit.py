@@ -135,10 +135,14 @@ def units(keys):
 
 
 def both(seen):
-    """Units holding in-band and out-of-band opportunities, by site and by site-day."""
+    """Units holding in-band and out-of-band opportunities.
+
+    A site may qualify through two days and a day through two sites.
+    """
     def shared(pick):
         return len({pick(k) for k in seen["in_band"]} & {pick(k) for k in seen["out_of_band"]})
-    return {"sites": shared(lambda key: key[0]), "site_days": shared(lambda key: key)}
+    return {"sites": shared(lambda key: key[0]), "days": shared(lambda key: key[1]),
+            "site_days": shared(lambda key: key)}
 
 
 def audit(stream, a, b, low, high):
