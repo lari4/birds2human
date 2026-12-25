@@ -35,4 +35,4 @@ Any other external publication or outreach needs separate authorization. Neither
 
 ## Check the work
 
-Run `python3 -m unittest discover -s tests -v`, `python3 scripts/reproduce.py` and `python3 scripts/cover.py --check`. Also run the study with its actual inputs when available. Describe any untested steps. A synthetic fixture tests software only.
+Run `python3 -m unittest discover -s tests -v`, `python3 scripts/reproduce.py`, `python3 scripts/cover.py --check` and `python3 scripts/register.py --check`. The last one tests the [recording register](tools/recording-register.md) for reused or sealed units. Also run the study with its actual inputs when available. Describe any untested steps. A synthetic fixture tests software only.
