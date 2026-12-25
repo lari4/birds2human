@@ -38,7 +38,7 @@ With n units the smallest two-sided sign-test p-value is 2 / 2^n. Five units can
 
 `power()` takes `unit_effects`, one number per unit with units weighted equally. Before the plan is frozen, do not score development outcomes to fill it. Use one of two sources that need no scoring.
 
-- **Values already exposed.** Per-unit values published by the closest study, or computed by a run already in LOG.md, such as the per-listener differences of B02. Mark them as seen in the plan.
+- **Values already exposed.** Per-unit effects that the closest study published, or that a run already in LOG.md stores in its output, with the contrast defined for every unit. Open the output and check that they exist before planning on them. B02 stores only a pooled effect and a bootstrap interval, so sizing an H02 follow-up uses the assumed spread. Mark exposed values as seen in the plan.
 - **An assumed spread.** A low, a middle and a high standard deviation between units, in outcome units, written into the plan as assumptions with their reasons. Pass `assumed_units(sd)` and report the detectable effect for each.
 
 The H05 coverage step counts endings, pairs, sites and days. It must not compute B-start effects, for this skill or for any other purpose. With neither source, skip the simulation. Report coverage and the hard limits of section 3 and write "detectable effect not estimated". Outcomes scored on development units under a frozen plan count as exposed values and may size a later held-out test.
