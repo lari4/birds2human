@@ -85,10 +85,10 @@ A large row count does not rescue a wide interval. B02 has 437 trials, and its l
 
 ## 6. Check the dominant unit
 
-Before scoring, report the share of events contributed by the largest unit. That is a count. After scoring under the frozen plan, recompute the primary estimate leaving out each unit in turn. Name any unit whose removal changes the sign or the decision. Keep equal weighting of units as the primary analysis and show an event-weighted estimate only as a sensitivity check.
+Before scoring, report the share of events contributed by the largest unit. That is a count. After scoring under the frozen plan, recompute the primary estimate leaving out each unit in turn. Name any unit whose removal changes the sign or the decision. Where removing a unit leaves nothing to train on or to score, as in H07 with one held-out group, write "leave-one-out not available". Do not put calls or birds in place of the unit. Keep equal weighting of units as the primary analysis and show an event-weighted estimate only as a sensitivity check.
 
 ## 7. Record it
 
-Put the unit, practical threshold, decision rule, source of `unit_effects`, seed and replicate count in the plan. Put the unit table, the false-alarm share, the minimum detectable effect or "not estimated", and the exact command in the study report. Add the leave-one-out range once outcomes are scored. Write the count of effective independent units under the matching PR heading.
+Put the unit, practical threshold, decision rule, source of `unit_effects`, seed and replicate count in the plan. Put the unit table, the false-alarm share, the minimum detectable effect or "not estimated", and the exact command in the study report. Add the leave-one-out range, or "not available", once outcomes are scored. Write the count of effective independent units under the matching PR heading.
 
 The topic follows the [whales2human skill of the same name](https://github.com/DenisSergeevitch/whales2human/tree/main/.agents/skills/statistical-power), which is adapted from [K-Dense scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) (MIT). The text here was written for Birds2Human.
