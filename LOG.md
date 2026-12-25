@@ -43,4 +43,4 @@ Software and initial reanalyses were prepared with AI assistance. All entries de
 - **Failed** — a prediction missed a declared test with adequate measurement.
 - **Replicated** — a previously frozen prediction held on independent material with controls. Document shared sources, remaining alternatives and review before changing this status.
 
-Append runs with dates, source IDs, protocol revision, code, exact commands, counts and limitations. Keep disputes and corrections linked. Update the [cover ledger](assets/progress.json) when the stage of a question changes.
+Append runs with dates, source IDs, protocol revision, code, exact commands, counts and limitations. Give each run its rows in the [recording register](tools/recording-register.md). Keep disputes and corrections linked. Update the [cover ledger](assets/progress.json) when the stage of a question changes.

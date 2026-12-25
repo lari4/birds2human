@@ -63,7 +63,7 @@ These are leads for specific checks. No full dataset listed below is bundled or 
 
 2026-12-25 · A02 used S08 version 2 (Zenodo 20038954, Panwar, Cummings, Martinson, Lutz, ter Hofstede, Weed, Ayres & Symes): the 477 DatasetMABI annotation tables and the MABI rows of `recording_metadata.csv` and `species_metadata.csv`, for opportunity counts at 24 sites. No B response was scored. No ACAD, HBEF or KAWW annotation was opened, and no audio or coordinates were downloaded.
 
-Add date, study IDs, versions, original researchers and exact use here with each new analysis.
+Add date, study IDs, versions, original researchers and exact use here with each new analysis. List the units each run read in the [recording register](tools/recording-register.md).
 
 ## Project lineage
 
