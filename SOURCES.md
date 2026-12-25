@@ -2,7 +2,7 @@
 
 Credit the original researchers alongside the Birds2Human run you cite. The project license covers our own contributions. Each source retains its own terms. Public access alone does not establish permission to redistribute a file.
 
-## Inputs used in the baseline runs
+## Inputs used in runs
 
 | ID | Original work and input | Use and limits |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ Credit the original researchers alongside the Birds2Human run you cite. The proj
 | S03 | Yu et al. (2020), [paper](https://doi.org/10.1126/sciadv.abe0440), [TrialData.csv](https://github.com/theunissenlab/zebra-finch-memory/blob/68a52c100898ca7f932064d59a1c3b75a0fcc023/TrialData.csv) | B02 reads all 129,153 trials. The authors' repository lists MIT. External audio is separate and unused. |
 | S04 | Suzuki (2018), [Japanese tits, Fig. 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC5816198/) | B03 transcribes seven approach counts and sample sizes from the article. |
 | S05 | Suzuki (2020), [coal tits, Fig. 2](https://doi.org/10.1016/j.cub.2020.04.062), [Mendeley Data v2](https://data.mendeley.com/datasets/ym2p8x7hr5/2) | B03 uses the seven published counts and denominators. The separate dataset is marked CC BY 4.0. |
+| S08 | Panwar, Cummings, Martinson, Lutz, ter Hofstede, Weed, Ayres & Symes, [paper](https://doi.org/10.1038/s41597-026-08226-8), [Zenodo v2](https://zenodo.org/records/20038954) | A02 reads the DatasetMABI annotation tables and the MABI rows of two metadata tables. CC BY 4.0. Only counts are in Git. A missing box is not silence, and box edges include padding. See the limits below. |
 
 ### Pinned downloads
 
@@ -20,6 +21,25 @@ Credit the original researchers alongside the Birds2Human run you cite. The proj
 | `Manucript_Data.xlsx` | `9e727f72c6542047ca7254c8af812f5acab9e7d588b7028e9dc62e86ac30ccbd` |
 | `TrialData.csv` | `622f62a4ef60dacc0d41c4a3a7cfa3af756280529fb8b246a41725efdb44fb92` |
 
+### S08 files for A02
+
+No script downloads S08. Fetch these three files from [Zenodo record 20038954](https://zenodo.org/records/20038954), version 2 of concept 18041380, into one directory outside Git. Then run `python3 scripts/reproduce.py --s08-dir PATH`. The run stops if a checksum differs.
+
+| File | SHA-256 |
+| --- | --- |
+| `DatasetMABI_Annotations.zip` | `0ee28c734691f3db8fac01e7affcd6f316822d03e6afb62a5477ff7e2391dcc7` |
+| `recording_metadata.csv` | `805b890cf43956e0cbbc83e02c8c51c718b4fc314c49157d8bc8ee3f89a46c37` |
+| `species_metadata.csv` | `0c2f5e5d2943da387bea343d15c300f822851b771e8a221a5619089da13de999` |
+
+Limits and open checks for S08:
+
+- ACAD is sealed for confirmation. HBEF and KAWW are reserved. `DatasetSIMR` mixes all four parks, so an archive name is not a park guard. Filter on the dataset, park and site fields. Do not open `DatasetACAD_*` or `DatasetSIMR_*` in development work.
+- `recording_metadata.csv` and `species_metadata.csv` cover every park. A02 keeps DatasetMABI rows and the `N_DatasetMABI` column and discards the rest without counting or storing it.
+- `site_metadata.csv` holds coordinates and was not downloaded.
+- To verify: the record description states 104 sites while its per-park counts sum to 100, and gives 25 sites for the park MABI and 24 for DatasetMABI. A02 finds 24 site labels in DatasetMABI. Resolving this needs tables that are out of bounds for development.
+- To verify: BCCH has 2,539 boxes in the DatasetMABI tables and 2,535 in `species_metadata.csv`. The other 81 labels match.
+- The dataset ReadMe reports 88 species and the record description 96. A02 finds 77 bird labels in DatasetMABI.
+
 ## Candidates for further work
 
 These are leads for specific checks. No full dataset listed below is bundled or treated as a completed independent test. [Dryad reuse terms](https://datadryad.org/help/guides/reuse) describe CC0. File downloads can require sign-in. Review permissions and cite the exact record version before reuse.
@@ -29,7 +49,7 @@ These are leads for specific checks. No full dataset listed below is bundled or 
 | S02 | D'Amelio et al., [Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.4g8b7) | H01. Link both trials, female familiarity categories, latency and nonresponses. |
 | S06 | Suzuki & Matsumoto, [Figshare](https://doi.org/10.6084/m9.figshare.18007046.v1) | H04. Recover 16 sound sets from 64 flocks. Check permissions before redistribution. |
 | S07 | [Powdermill, Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.d2547d81z) | H05. Annotation tables span four recording days. Reconstruct segment boundaries. |
-| S08 | Panwar et al., [Zenodo v2](https://zenodo.org/records/20038954) and [code](https://github.com/ppanwar11/annotated-data-paper-code) | H05. Check species codes and recording-site counts against metadata. Use MABI only for development. ACAD is reserved. A01 uses synthetic rows only. |
+| S08 | Panwar et al., [code](https://github.com/ppanwar11/annotated-data-paper-code) and the MABI audio in the record above | H05. The code repository and the audio are unread. Check whether box edges match the energy in the audio before defining a band condition. |
 | S09 | Staniewicz et al., [Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.rn8pk0pqs) | H06. Verify clocks, exposure and observation periods in `dataset.csv`. |
 | S10 | [V33DA](https://huggingface.co/datasets/songbirdini/v33da), [V33DA++](https://huggingface.co/datasets/songbirdini/v33da_pp), [sample and code](https://github.com/marisbasha/v33da) | H07. Credit dataset creators under CC BY 4.0. Treat padded versions as duplicates of the central event. Check frame indices before interpreting gaze. |
 | S11 | Rüttimann et al., [BirdPark](https://zenodo.org/records/13144875) and [paper](https://doi.org/10.7717/peerj.20203) | H07. Check continuous coverage, reuse terms and overlap with S10. |
@@ -39,7 +59,11 @@ These are leads for specific checks. No full dataset listed below is bundled or 
 
 ## Use log
 
-2026-12-25 · B01 used S01, B02 used S03, B03 used the numerical results of S04 and S05. A01 used no animal data. Other records informed hypotheses only. Add date, study IDs, versions, original researchers and exact use here with each new analysis.
+2026-12-25 · B01 used S01, B02 used S03, B03 used the numerical results of S04 and S05. A01 used no animal data. Other records informed hypotheses only.
+
+2026-12-25 · A02 used S08 version 2 (Zenodo 20038954, Panwar, Cummings, Martinson, Lutz, ter Hofstede, Weed, Ayres & Symes): the 477 DatasetMABI annotation tables and the MABI rows of `recording_metadata.csv` and `species_metadata.csv`, for opportunity counts at 24 sites. No B response was scored. No ACAD, HBEF or KAWW annotation was opened, and no audio or coordinates were downloaded.
+
+Add date, study IDs, versions, original researchers and exact use here with each new analysis.
 
 ## Project lineage
 
