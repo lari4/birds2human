@@ -28,7 +28,7 @@ Run the baseline and focal analysis on the same opportunities. Try a broken-time
 
 ## 5. Leave a reproducible record
 
-Include a compact output, exact commands, source IDs, split keys, seed and counts before and after each exclusion. Update LOG.md, SOURCES.md and relevant study notes. Run the checks in AGENTS.md. Report the strongest remaining rival and the cheapest decisive follow-up.
+Include a compact output, exact commands, source IDs, split keys, seed and counts before and after each exclusion. Update LOG.md, SOURCES.md, the recording register in tools/recording-register.csv and relevant study notes. Run the checks in AGENTS.md. Report the strongest remaining rival and the cheapest decisive follow-up.
 
 ## 6. Deliver the result
 
