@@ -30,20 +30,20 @@ The contrast is signed as in the [methodology](METHODOLOGY.md), so the frozen di
 
 The table assumes that the development contrast on MABI was positive as well. If it was not, the first requirement fails whatever ACAD shows, and the second row gives no candidate for *replicated*.
 
-Read the first row first. Every other outcome falls in exactly one of the remaining rows.
+Read the first row first. Every other outcome falls in exactly one of the remaining rows. Check robustness to the audit before reading an interval: only a robust result says anything about behavior.
 
 | Outcome in the sealed park | What it supports | Relation to the log |
 | --- | --- | --- |
-| ACAD shares no pairs with MABI | Nothing about the effect. There is no interval to read. | The study becomes a feasibility check. No replacement is chosen from results. |
+| ACAD shares no pairs with MABI, or the contrast cannot be computed for the frozen pairs because one of its four groups has no eligible moments | Nothing about the effect. There is no interval to read. | The study becomes a feasibility check. The report names the empty groups. No replacement is chosen from results. |
 | The interval lies entirely above zero and the result is robust to the audit | The frozen prediction about direction held in a second park. All three requirements hold. | A candidate for *replicated*. The log's definition still applies in full, including shared sources, remaining alternatives and review. MABI and ACAD come from one dataset (S08). |
 | The interval lies entirely below zero and the result is robust to the audit | An effect in the direction that counts against the claim. | The frozen prediction was missed, and the measurement was adequate to exclude its direction. A candidate for the log's *failed*. The opposite direction is a new question and needs another park. |
-| The interval excludes zero on either side and the result is not robust to the audit | A statement about detecting the signal, none about behavior. | Conclusions are restricted to detectability, as the [H05 card](../theories/current/h05.md) says. |
-| The interval includes zero and lies entirely within the margin | A substantive limit on the size of the effect. No direction is shown. | The lower bound is not above zero, so the frozen prediction was missed, and the measurement was adequate to bound the effect. A candidate for the log's *failed*. |
-| The interval includes zero and extends beyond the margin on either side | The question stays open. | The log's *inconclusive*. Lack of power stays visible and is no failure of the prediction. |
+| The interval excludes zero on either side, or includes zero and lies entirely within the margin, and the result is not robust to the audit | A statement about detecting the signal, none about behavior. The measurement was not adequate, so the prediction is neither supported nor missed. | Conclusions are restricted to detectability, as the [H05 card](../theories/current/h05.md) says. |
+| The interval includes zero, lies entirely within the margin, and the result is robust to the audit | A substantive limit on the size of the effect. No direction is shown. | The lower bound is not above zero, so the frozen prediction was missed, and the measurement was adequate to bound the effect. A candidate for the log's *failed*. |
+| The interval includes zero and extends beyond the margin on either side, whatever the audit shows | The question stays open. | The log's *inconclusive*. Lack of power stays visible and is no failure of the prediction. |
 
 The second row concerns a prediction about direction. A positive effect can still be smaller than the practically relevant size. If the upper bound is below the margin, report the effect as positive and smaller than the size that matters.
 
-A prediction about a minimum size is compared with the bound fixed beforehand. It held only if the lower bound of the interval is at or above that bound. It was missed if the upper bound is below it. Otherwise it stays open. The sign alone never confirms a prediction about size. When the frozen prediction was about size, this comparison decides the relation to the log.
+A prediction about a minimum size is compared with the bound fixed beforehand. It held only if the lower bound of the interval is at or above that bound. It was missed if the upper bound is below it. Otherwise it stays open. The sign alone never confirms a prediction about size. When the frozen prediction was about size and the result is robust to the audit, this comparison decides the relation to the log. A result that is not robust stays restricted to detectability, whatever the comparison shows.
 
 Wherever there is an interval, the audit's corrected contrast is reported next to the original.
 

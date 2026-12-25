@@ -29,7 +29,7 @@ A box can span several calls and hide silence inside it. Its frequency edges can
 
 Choose A and B by their counts and coverage on MABI, before any effect is calculated. Then commit a development plan that fixes the pairs, bands and windows before any B start is scored on MABI. A contrast scored under it is exploratory. The confirmation plan for ACAD is a separate freeze.
 
-If ACAD turns out to share no pairs with MABI, change the status of the study to a feasibility check. That is learned only at the single run under the confirmation plan. Nobody opens or counts ACAD rows earlier to find out. Do not pick a replacement by looking at results.
+If ACAD turns out to share no pairs with MABI, change the status of the study to a feasibility check. Do the same if the contrast cannot be computed for the frozen pairs because one of its four groups (real or false boundary, with C in or out of the band) has no eligible moments, and name the empty groups. That is learned only at the single run under the confirmation plan. Nobody opens or counts ACAD rows earlier to find out. Do not pick a replacement by looking at results.
 
 ## The prediction clock for H05
 
@@ -89,7 +89,7 @@ Declare one primary comparison. When many pairs are searched, control the false 
 | H03 | No new sample exists for the two untested combinations. Compare forecasts but do not separate movement from place. A difference as small as the one in B03 cannot choose a mechanism. |
 | H04 | The sound-set key cannot be recovered. A blocked test is then impossible. If the advantage disappears without one set, make no claim of stable transfer. |
 | H05 | MABI has too few sites. Switch to H06 and record the reason. |
-| H05 | ACAD shares no pairs with MABI. Change the status to a feasibility check. |
+| H05 | ACAD shares no pairs with MABI, or one of the four groups of the contrast has no eligible moments for the frozen pairs. Change the status to a feasibility check. |
 | H05 | The contrast recomputed from the blind annotation in the audit of missed detections no longer shows the effect, by the rule fixed in the plan. The result then concerns detection of the signal. |
 | H05 | The analysis was corrected after the result was seen. Label it and keep another park for confirmation. |
 | H06 | The reconstructed phase has an ambiguous offset. Stop the phase analysis. |

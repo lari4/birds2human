@@ -53,7 +53,7 @@ The check matters. The [paper abstract](https://doi.org/10.1038/s41597-026-08226
 
 - **Enter when.** Phase 5 is complete, so the plan is frozen and reviewed. Until then no ACAD annotation or audio is opened.
 - **Work.** Run the calculation once. Run the [audit of missed detections](FIELD_RESEARCH.md#audit-of-missed-detections-in-existing-recordings) on a blind sample of ACAD audio, drawn by the rule the confirmation plan fixed. If the analysis had to be corrected after the result was seen, label the correction and keep another park for confirmation.
-- **Leave when.** The single run is recorded. The audit result is recorded with the original and the corrected contrast, computed with the same denominators and site weights. Without the audit result no conclusion about behavior is drawn. If ACAD shares no pairs with MABI, there is no contrast to audit and the phase ends with the feasibility result.
+- **Leave when.** The single run is recorded. The audit result is recorded with the original and the corrected contrast, computed with the same denominators and site weights. Without the audit result no conclusion about behavior is drawn. If ACAD shares no pairs with MABI, or the contrast cannot be computed for the frozen pairs because one of its four groups has no eligible moments, there is no contrast to audit and the phase ends with the feasibility result, which names the empty groups.
 - **Repository.** ACAD is sealed. The coverage audit refuses ACAD, HBEF and KAWW rows.
 
 ### Phase 7 · Report (days 28–30)
