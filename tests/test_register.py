@@ -55,6 +55,7 @@ OVERLAPPING = [
     ("BP01", "e9"), ("f1", "e9"), ("b1", "b2"),  # parts of two aliased containers
     ("g7", "e9"),  # the alias of a part of one and a part of the other
     ("copy", "first"), ("copy", "padded"),  # containers that hold one recording under two names
+    ("copy", "e9"),  # a container whose part overlaps the other unit
 ]
 DISTINCT = [
     ("BP01", "f1"), ("g7", "g8"), ("e9", "PP02"),  # parts of one container
@@ -62,6 +63,7 @@ DISTINCT = [
     ("BP01", "BP02"), ("BP01", "PP02"), ("g7", "PP02"),  # and when the other is in both releases
     ("e9", "BP02"), ("b1", "BP01"), ("b1", "e9"),
     ("g8", "e9"), ("g8", "first"), ("g8", "f1"),  # no alias leads from one to the other
+    ("copy", "BP01"), ("copy", "b1"), ("copy", "b2"),  # its shared file is another part of first
 ]
 
 

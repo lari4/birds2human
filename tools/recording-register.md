@@ -78,7 +78,7 @@ Copy labels and counts only. Leave out coordinates, local paths, measurements an
 - Within a run, no test unit overlaps a development or exploratory unit.
 - A held-out unit overlapping anything inspected by an earlier run carries the flag. A confirmation unit overlaps nothing inspected earlier. Earlier means an earlier date, or the same date and a higher place in the file.
 
-Two units overlap when they are one unit or aliases, or when one contains the other. Two containers overlap when some registered unit lies in both, as a dataset does with another dataset that holds an alias of one of its recordings. Two units also overlap when both sit in containers of one alias group and no single container of that group holds both. In each case a unit stands for all its aliases, and its containers include those of its aliases and of the containers themselves.
+Two units overlap when they are one unit or aliases, or when one contains the other. Two units also overlap when both sit in containers of one alias group and no single container of that group holds both. A container overlaps whatever a registered unit inside it overlaps, so registering a dataset, group or session as a whole hides nothing that is registered within it. A dataset therefore overlaps another dataset that holds an alias of one of its recordings. In each case a unit stands for all its aliases, and its containers include those of its aliases and of the containers themselves.
 
 ## What it cannot see
 

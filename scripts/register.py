@@ -157,18 +157,26 @@ def check(rows, sources, runs):
         return dict(found)
 
     held = {unit: holders(unit) for unit in chains}
-    # Two containers share material when some registered unit lies in both.
-    shared = {(one, other) for up in held.values() for one in up for other in up}
+    parts = defaultdict(set)  # every registered unit inside an identity, at any depth
+    for unit, ups in held.items():
+        for who in ups:
+            parts[who].add(unit)
 
-    def overlap(a, b):
-        """One unit or aliases, container and content, containers with a common part,
-        or parts of two aliased containers."""
-        a, b = a["unit"], b["unit"]
-        if (same[a] == same[b] or same[a] in held[b] or same[b] in held[a]
-                or (same[a], same[b]) in shared):
+    def touch(a, b):
+        """One unit or aliases, container and content, or parts of two aliased containers."""
+        if same[a] == same[b] or same[a] in held[b] or same[b] in held[a]:
             return True
         # Parts of one identity are distinct only where one of its labels holds them both.
         return any(held[a][who].isdisjoint(held[b][who]) for who in held[a].keys() & held[b].keys())
+
+    def overlap(a, b):
+        """Two units overlap when they touch, or when registered parts of them do.
+
+        A container cannot hide what is registered inside it.
+        """
+        a, b = a["unit"], b["unit"]
+        return any(touch(one, other) for one in {a} | parts[same[a]]
+                   for other in {b} | parts[same[b]])
 
     def say(row, text):
         errors.append(f"line {row['line']}: {name(row['unit'])} is {row['role']} in run "
