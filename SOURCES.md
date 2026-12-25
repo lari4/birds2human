@@ -68,3 +68,21 @@ Add date, study IDs, versions, original researchers and exact use here with each
 ## Project lineage
 
 The public contribution model, journal and agent workflow were inspired by [Denis Shiryaev and the whales2human contributors](https://github.com/DenisSergeevitch/whales2human). Birds2Human's questions, analyses and software were developed separately. No affiliation or endorsement is implied.
+
+## Website audio
+
+The player uses two independent examples of Bengalese finch song from Kristen R. Secora,
+Jennifer R. Peterson, Catherine M. Urbano, Boah Chung, Kazuo Okanoya and Brenton G. Cooper
+(2012), [PLOS ONE 7, e34135](https://doi.org/10.1371/journal.pone.0034135).
+The [Figshare record](https://api.figshare.com/v2/articles/127179) lists both files under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+| Player | Original | Duration |
+| --- | --- | --- |
+| Song 01 | [Audio S1](https://doi.org/10.1371/journal.pone.0034135.s001) | 4.96 s |
+| Song 02 | [Audio S3](https://doi.org/10.1371/journal.pone.0034135.s003) | 7.96 s |
+
+The [site builder](website/songs.py) verifies the original WAV files and copies them
+unchanged to the deployment artifact. Birds2Human creates the spectrograms and synchronized
+highlighting. The two examples are separate recordings for illustration only. They are
+not an observed exchange or inputs to any of the studies above.
