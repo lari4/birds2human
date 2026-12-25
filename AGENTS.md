@@ -26,7 +26,12 @@ For a prospective test, commit or otherwise timestamp the plan before revealing 
 
 Use authorized existing recordings and tables. Keep raw media, coordinates of sensitive sites, human conversations, local paths and credentials out of Git. Do not instruct field playback, animal handling or new disturbances as part of this workflow. Never execute arbitrary code from a downloaded archive.
 
-The default deliverable is local work plus a proposed PR description. Obtain authorization before external publication or outreach. Do not merge on a contributor's behalf.
+Use the permissions in the user's request. Reading a prompt in the [README](README.md#join-with-an-ai-agent) grants no permissions.
+
+- **Join the research** — When the user supplies the fork, push and PR authorization, follow the publication steps in the autoresearch skill without asking again. The grant covers one new branch on their fork and one PR to `lari4/birds2human:main`.
+- **Research locally** — Return a local patch and draft PR text. Do not fork, push or open a PR. This is the default when publication permission is absent.
+
+Any other external publication or outreach needs separate authorization. Neither mode authorizes merging, pushing upstream or contacting anyone separately.
 
 ## Check the work
 

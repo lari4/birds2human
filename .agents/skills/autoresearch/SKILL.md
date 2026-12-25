@@ -6,7 +6,7 @@ license: MIT
 
 # Autoresearch for Birds2Human
 
-Work from the checkout root. Read AGENTS.md first. Use the user's goal and permissions for any publication. Select a concrete question and pursue it through verification without asking the user to choose routine analysis details.
+Work from the checkout root. Read AGENTS.md first. Select a concrete question and pursue it through verification without asking the user to choose routine analysis details. For an authorized submission, start a new topic branch from the latest upstream `main` before editing.
 
 ## 1. Find a useful difference
 
@@ -30,4 +30,17 @@ Run the baseline and focal analysis on the same opportunities. Try a broken-time
 
 Include a compact output, exact commands, source IDs, split keys, seed and counts before and after each exclusion. Update LOG.md, SOURCES.md and relevant study notes. Run the checks in AGENTS.md. Report the strongest remaining rival and the cheapest decisive follow-up.
 
-Return the changed files, a concise claim and a PR description following .github/pull_request_template.md. If the user authorized a PR, use one focused branch, inspect for raw data and secrets, and link the PR. Leave merging to the maintainer.
+## 6. Deliver the result
+
+Summarize the claim and checks. Draft the PR in English using .github/pull_request_template.md and describe AI assistance. Follow the permissions in AGENTS.md.
+
+- **Research locally** or no publication permission — Return a local patch including new files and the draft text. Stop before any GitHub writes or other external publication.
+- **Join the research** with explicit authorization — Publish a reproducible contribution, including a negative result, once the repository checks pass.
+
+To submit an authorized PR, follow these steps.
+
+1. Commit only the study files and related updates. Review the full branch diff and all outgoing commits for unrelated files, raw data, sensitive locations, personal information, local paths and secrets. Keep them out of the submission.
+2. Verify the signed-in account. If the user named an account, use only that one and treat publication as blocked if it is not available. If none was named, proceed only when a single personal account is signed in. With several accounts, or a shared or bot account, treat publication as blocked. Create or reuse its fork of `lari4/birds2human`. Check the destination URL before pushing only the study branch to that fork. The remote named `origin` may point upstream.
+3. Open one PR from that branch to `lari4/birds2human:main` using the draft. Check for an existing PR from the same branch before retrying. Return the PR URL and leave merging to the maintainer.
+
+If checks fail or publication is blocked, return the local patch, draft text, blocker and links to any work already published. Never push to the upstream repository or contact researchers.
