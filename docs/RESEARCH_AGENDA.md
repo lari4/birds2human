@@ -100,7 +100,7 @@ The report reads these counts of approach within two metres of the speaker from 
 | tää · recruitment | 12/14 | 2/14 |
 | zi · alarm | 1/14 | 2/14 |
 
-**Open.** Whether the published interaction of order and source carries over to a sound set held out entirely. The [card](../theories/current/h04.md) states the test, and sets that share source voices are held out together. Reproduce the authors' result from their tables and code first. Never use flock size after the response began as a predictor. Wing flicks are a secondary outcome.
+**Open.** Whether the published interaction of order and source carries over to a sound set held out entirely. The [card](../theories/current/h04.md) states the test, and sets that share source voices are held out together. [A04](../experiments/h04_set_key/) found the set key without reading an outcome. Freeze the plan first, then reproduce the authors' result from their tables and code. Never use flock size after the response began as a predictor. Wing flicks are a secondary outcome.
 
 **Competing explanations.** The interpretation is disputed, as the [reading list](../LITERATURE.md) notes.
 
