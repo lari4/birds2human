@@ -49,8 +49,13 @@ def panels(rows):
     return dict(x), known
 
 
-def evaluate(x, known, omit=(), adjust=False):
-    """Permute labels only between listeners offered the same set of voices."""
+def male(panel):
+    """M324_2 is a second panel of male M324."""
+    return panel.split("_")[0]
+
+
+def latencies(x, omit=(), adjust=False):
+    """Group listeners by the set of voices offered. Optionally adjust for voice."""
     groups = defaultdict(list)
     for bird, voices in x.items():
         if bird not in omit:
@@ -69,15 +74,22 @@ def evaluate(x, known, omit=(), adjust=False):
                 - mean(x[j][s] - mean(x[j].values()) for j in birds if i != j)
                 for s in voices
             }
+    return y, groups
+
+
+def advantage(lags, label):
+    """Whether one panel's fastest reply went to the labelled voice, and by how much."""
+    diffs = [lag - lags[label] for s, lag in lags.items() if s != label]
+    return min(diffs) > 0, mean(diffs)  # ties do not earn a hit
+
+
+def evaluate(x, known, omit=(), adjust=False):
+    """Permute labels only between listeners offered the same set of voices."""
+    y, groups = latencies(x, omit, adjust)
 
     def score(labels):
-        hits = 0
-        gaps = []
-        for i, label in zip(y, labels):
-            diffs = [lag - y[i][label] for s, lag in y[i].items() if s != label]
-            hits += min(diffs) > 0  # ties do not earn a hit
-            gaps.append(mean(diffs))
-        return hits, mean(gaps), median(gaps)
+        hits, gaps = zip(*(advantage(y[i], label) for i, label in zip(y, labels)))
+        return sum(hits), mean(gaps), median(gaps)
 
     hits, gap, med = score(known[i] for i in y)
     sets = [set(permutations(known[i] for i in birds)) for birds in groups.values()]
@@ -89,12 +101,32 @@ def evaluate(x, known, omit=(), adjust=False):
     }
 
 
+def leave_one_male_out(x, known):
+    """Drop every panel of one male at a time. Sensitivity on rows already seen."""
+    return [{"male": m, **evaluate(x, known, tuple(i for i in sorted(x) if male(i) == m), adj)}
+            for adj in (False, True) for m in sorted(set(map(male, x)))]
+
+
+def panel_gaps(x, known):
+    """Each panel's own hit and gap under both rules, with all panels kept."""
+    plain, adjusted = (latencies(x, adjust=adj)[0] for adj in (False, True))
+    out = []
+    for i in sorted(x):
+        (hit, ms), (adj_hit, adj_ms) = (advantage(y[i], known[i]) for y in (plain, adjusted))
+        out.append({"panel": i, "male": male(i), "voices": len(x[i]),
+                    "hit": hit, "gap_ms": round(ms, 6),
+                    "adjusted_hit": adj_hit, "adjusted_gap_ms": round(adj_ms, 6)})
+    return out
+
+
 def audit(rows):
     x, known = panels(rows)
     omissions = [(), *product(("M324", "M324_2"), ("M325", "M325_2"))]
     return {"git_blob": BLOB, "female_rows": sum(map(len, x.values())),
             "analyses": [evaluate(x, known, drop, adj)
-                         for adj in (False, True) for drop in omissions]}
+                         for adj in (False, True) for drop in omissions],
+            "leave_one_male_out": leave_one_male_out(x, known),
+            "panel_gaps": panel_gaps(x, known)}
 
 
 if __name__ == "__main__":
