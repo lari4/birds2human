@@ -5,7 +5,7 @@ Seven questions about a listener: what it heard, what it could see and what it d
 Four labels are kept apart.
 
 - **Published** — a result reported by the original authors. The [reading list](../LITERATURE.md) has the references.
-- **Reanalysis** — a retrospective calculation in this repository on published data, made after reading the publication. Runs B01–B03 in the [experiment log](../LOG.md) are reanalyses.
+- **Reanalysis** — a retrospective calculation in this repository on published data, made after reading the publication. Runs B01–B04 in the [experiment log](../LOG.md) are reanalyses.
 - **Synthetic** — a software check on invented rows. It shows that code behaves as intended and nothing about birds. Run A01 is synthetic.
 - **Proposed** — a test nobody has run yet. Each section lists these under **Open**.
 
@@ -31,7 +31,7 @@ The unit of analysis is an episode with a defined listener, a context and a poss
 | [H01 · Familiarity](../theories/current/h01.md) | Check whether the mate's rank holds for individual listeners. | Few birds and differing protocols. |
 | [H02 · Examples](../theories/current/h02.md) | Separate the number of presentations from the variety of experience. | Few repeats and two exclusions. |
 | [H03 · Movement](../theories/current/h03.md) | Separate general conspicuousness from a match with the signal. | A strong conclusion needs new conditions. |
-| [H04 · Order](../theories/current/h04.md) | Test transfer to an entirely new sound set. | 16 sets and the availability of their keys. |
+| [H04 · Order](../theories/current/h04.md) | Test transfer to an entirely new sound set. | All 16 public sets have been scored, and a two-by-two design leaves two accounts standing. |
 | [H07 · Orientation](../theories/current/h07.md) | Estimate how informative synchrony is before the first call. | Clocks, pose coverage and the number of groups. |
 
 ## H01 · A familiar voice
@@ -100,7 +100,9 @@ The report reads these counts of approach within two metres of the speaker from 
 | tää · recruitment | 12/14 | 2/14 |
 | zi · alarm | 1/14 | 2/14 |
 
-**Open.** Whether the published interaction of order and source carries over to a sound set held out entirely. The [card](../theories/current/h04.md) states the test, and sets that share source voices are held out together. [A04](../experiments/h04_set_key/) found the set key without reading an outcome. Freeze the plan first, then reproduce the authors' result from their tables and code. Never use flock size after the response began as a predictor. Wing flicks are a secondary outcome.
+**Reanalysis.** [A04](../experiments/h04_set_key/README.md) found the set key without reading an outcome. [B04](../experiments/h04_transfer/README.md) then withheld each S06 set in turn. Knowing the treatment cell predicted approach better than separate effects of order and speaker count. The outcomes were public, so this confirms nothing, and no S06 set is unseen any more.
+
+**Open.** Whether the response needs a combined percept, or two independent requirements above a floor of approaches. A two-by-two design cannot tell them apart. That takes a new source with a graded factor, such as several distances between the speakers or several delays between the calls. The [card](../theories/current/h04.md) states the test on S06, and sets that share source voices are held out together. Freeze the plan before reading outcomes. Never use flock size after the response began as a predictor. Wing flicks are a secondary outcome.
 
 **Competing explanations.** The interpretation is disputed, as the [reading list](../LITERATURE.md) notes.
 

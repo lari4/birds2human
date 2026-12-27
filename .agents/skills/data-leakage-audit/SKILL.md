@@ -34,7 +34,7 @@ Keep local paths and sensitive coordinates out of the committed table. When `too
 | --- | --- | --- |
 | S10 V33DA and V33DA++ | A padded window repeats the central event of another window | One event, one group. Never place the two versions on different sides. |
 | S10 and S11 BirdPark | The same birds or recordings may appear in both | Treat as one source until the overlap is checked and written down. |
-| S06 | 16 sound sets are heard by 64 flocks, and sets may share callers | Hold out all four observations of a set together. Hold linked sets together. |
+| S06 | 16 sound sets are heard by 64 flocks. By the article's table no caller is in two sets (A04). Sets share test dates, and B04 has read every outcome | Hold out all four observations of a set together. No set is unseen any more. |
 | S14 | The same stimuli appear across order treatments | Split by stimulus and never by treatment row. |
 | S01 | Seven males supply nine panels | Keep a male's panels together. |
 | S03 | Listeners and callers repeat across 129,153 trials | Resample whole listeners. Hold out entire callers. |

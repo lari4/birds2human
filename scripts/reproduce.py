@@ -1,4 +1,4 @@
-"""Verify the bundled studies offline. Downloads and local S08 files are opt-in."""
+"""Verify the bundled studies offline. Downloads and local S06, S08 and S10 files are opt-in."""
 
 import argparse
 import hashlib
@@ -60,6 +60,8 @@ def main():
                         help="Fetch missing inputs into --data-dir or ignored data/")
     parser.add_argument("--s08-dir", type=Path,
                         help="Also recount H05 coverage from local S08 MABI files. Never downloads")
+    parser.add_argument("--s06-dir", type=Path,
+                        help="Also rescore the H04 held-out sets from local S06 tables. Never downloads")
     parser.add_argument("--s10-extract", type=Path,
                         help="Also rerun the H07 audit on a folder written by "
                              "experiments/h07_sync/extract.py. Never downloads")
@@ -73,6 +75,11 @@ def main():
             verify("h05_mabi_coverage", "coverage.py", [args.s08_dir], flags=["-I"])
         else:
             print("Optional H05 MABI coverage requires --s08-dir PATH. See SOURCES.md.")
+        if args.s06_dir:
+            verify("h04_transfer", args=[args.s06_dir], flags=["-I"])
+        else:
+            print("Optional H04 held-out sets require --s06-dir PATH. "
+                  "See experiments/h04_transfer/README.md.")
         if args.s10_extract:
             verify("h07_sync", "audit.py", [args.s10_extract], flags=["-I"])
         else:

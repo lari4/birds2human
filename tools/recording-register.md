@@ -86,7 +86,7 @@ Two units overlap when they are one unit or aliases, or when one contains the ot
 - Overlapping windows cut from one recording, unless the recording is the registered unit.
 - A run logged outside a table headed Run, or in a table row that does not start with `|`.
 - The inside of an aggregate or of a row with `units` above 1.
-- One bird with different labels in two sources, or shared callers across stimulus sets such as those in S06, until someone adds the alias.
+- One bird with different labels in two sources, or shared callers across stimulus sets, until someone adds the alias. A04 found none in S06, by the article's own table.
 - Whether a plan was frozen or reviewed, and outcomes seen outside a logged run.
 
 A pass means the registered history is consistent. It does not certify independence.
