@@ -58,7 +58,8 @@ data statement points to this record. Nothing found says that the
 article's licence extends to the Figshare files. Until the authors or
 Figshare state terms, treat the files as readable and not as
 redistributable. Git holds file names, sizes, checksums, column names and
-counts. It holds no row and no line of the R scripts.
+counts. It holds no row and no copied line of the R scripts. This report
+quotes the terms of their formulas on which the audit rests.
 
 The article was read as the full-text XML of PMC9509327 from the Europe PMC
 REST service: the set-up section, Methods, figure captions and availability
@@ -151,7 +152,10 @@ need to be held out together.
 In the tables `call_source` is `solo` for every odd `caller_ID` and `mix`
 for every even one, the pattern of Supplementary Table 3. The record does
 not say that `caller_ID` is the block number. The match on all 16 labels
-supports it and the verdict does not depend on it.
+supports it. The verdict leans on this reading in one direction: for labels
+1 to 16 the script takes a mismatch as a contradiction with the article's
+table and returns no-go under condition 6. Labels that are not 1 to 16
+cannot be compared and would not fail it.
 
 The project note that half the sets use both calls from one bird holds: 8
 of 16.
@@ -226,9 +230,35 @@ consecutive rows, and sets inferred from outcomes or flock size.
 - The plan was committed locally and not pushed before the download. See
   the note on times above.
 
+## Corrections after review
+
+Dated 2026-12-27. The verdict and every count are unchanged on the pinned
+files.
+
+- This report said that the verdict does not depend on the match between
+  `caller_ID` and block number. It does, as described under "Shared callers".
+- The log gave "no set shares a source bird" as a finding of this audit. It
+  is the article's statement. The constant `linked_sets_per_article` is gone
+  from the script and from `reference.json` for the same reason.
+- Condition 7 was tested only on set-by-treatment counts, which agree even
+  when two sets trade labels in one table. The script now matches trials on
+  date, specimen and call source and returns no-go if a matched trial has
+  another set or treatment. Rows without a match still fall back to the
+  counts, as the plan allows. Two rows alike in all three columns cannot be
+  told apart.
+- A model or `read.table` call that the script cannot parse now stops the
+  run. Both R scripts have eight `glmer` calls and all were read.
+- The report said that Git holds no line of the R scripts. The invented
+  script in the first version of the tests repeated the line that reads the
+  table and matched two model calls apart from the variable they are
+  assigned to. It has been rewritten. The first version remains in the
+  history of the branch.
+
 ## Next step
 
-Freeze a plan for the H04 test before reading any outcome column: predict
+Freeze a plan for the H04 test before reading any outcome column. That
+includes reproducing the authors' result, which reads the outcomes and so
+comes after the freeze. The test: predict
 approach in `merge_binary.txt`, leave one `caller_ID` out at a time,
 compare separate effects of order and speaker count with their interaction
 and resample over the 16 sets. The plan has to say how shared days are

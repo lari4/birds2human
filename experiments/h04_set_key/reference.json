@@ -96,7 +96,6 @@
     },
     "sets_by_number_of_dates": {"1": 8, "2": 7, "3": 1}
    },
-   "linked_sets_per_article": [],
    "rows": 64,
    "rows_per_set": {"4": 16},
    "rows_per_treatment": {"1A-R": 16, "1R-A": 16, "2A-R": 16, "2R-A": 16},
@@ -171,7 +170,6 @@
     },
     "sets_by_number_of_dates": {"1": 8, "2": 7, "3": 1}
    },
-   "linked_sets_per_article": [],
    "rows": 64,
    "rows_per_set": {"4": 16},
    "rows_per_treatment": {"1A-R": 16, "1R-A": 16, "2A-R": 16, "2R-A": 16},
@@ -211,7 +209,7 @@
   "failed": [],
   "go": true,
   "never": "a random split of the 64 rows, sets guessed from row order, sets inferred from outcomes or flock size",
-  "tables_agree": {"row_by_row_on_design_columns": true, "set_by_treatment": true}
+  "tables_agree": {"matched_rows": true, "row_by_row_on_design_columns": true, "set_by_treatment": true}
  },
  "version": 1
 }

@@ -1,6 +1,7 @@
-"""Invented tables in the S06 layout. No row of the record is bundled."""
+"""Invented tables and scripts in the S06 layout. No row or script line of the record is bundled."""
 
 import contextlib
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -12,11 +13,11 @@ from unittest import mock
 from experiments.h04_set_key import inventory
 
 HEADER = ["date", "caller_ID", "trt", "2m", "wing", "flock_size", "shrike", "call_source"]
-SCRIPT = ('d<-read.table("{table}",T)\n'
-          "m<-glmer({left}~trt+flock_size+call_source+(1|{group})+(1|shrike),"
-          'family=binomial("logit"),data=d)\n'
-          "r<-glmer({left}~flock_size+call_source+(1|{group})+(1|shrike),"
-          'family=binomial("logit"),data=d)\n')
+SCRIPT = ('d <- read.table("{table}", header = TRUE)\n'
+          "full <- glmer({left} ~ call_source + trt + flock_size + (1|shrike) + (1|{group}), "
+          'family = binomial("logit"), data = d)\n'
+          "less <- glmer({left} ~ call_source + flock_size + (1|shrike) + (1|{group}), "
+          'family = binomial("logit"), data = d)\n')
 SENTINEL = "777"  # stands in every outcome and flock-size cell
 
 
@@ -37,13 +38,17 @@ def checks(rows, header=HEADER):
     return inventory.audit(*inventory.read_table(text(rows, header)))["checks"]
 
 
-def record(binary=None, proportion=None, group="caller_ID", left="X2m", reads=None, header=HEADER):
+def files(binary=None, proportion=None, group="caller_ID", left="X2m", reads=None, header=HEADER):
     tables = {"merge_binary.txt": design() if binary is None else binary,
               "merge_proportion.txt": design() if proportion is None else proportion}
     contents = {name: text(rows, header).encode() for name, rows in tables.items()}
     for table, script in inventory.TABLES.items():
         contents[script] = SCRIPT.format(table=reads or table, left=left, group=group).encode()
-    return inventory.run(contents)
+    return contents
+
+
+def record(**kwargs):
+    return inventory.run(files(**kwargs))
 
 
 def failed(**kwargs):
@@ -136,7 +141,10 @@ class KeyTests(unittest.TestCase):
         self.assertFalse(go)
         self.assertIn("merge_binary.txt: no script uses the key as the term for call set", why)
         self.assertFalse(failed(reads="another.txt")[0])
-        self.assertFalse(failed(group="flock")[0])  # a variable the table lacks
+        # The key groups every model, but the script also uses a variable the table lacks.
+        go, why = failed(group="caller_ID)+(1|flock")
+        self.assertFalse(go)
+        self.assertIn("merge_binary.txt: no script uses the key as the term for call set", why)
         with self.assertRaises(ValueError):  # a design column used as a response
             record(left="trt")
 
@@ -187,11 +195,43 @@ class AgreementTests(unittest.TestCase):
         named = [{**row, "caller_ID": "set" + row["caller_ID"]} for row in design()]
         go, why = failed(proportion=named)  # each table passes alone
         self.assertFalse(go)
-        self.assertEqual(why, "the two tables assign sets and treatments differently")
+        self.assertIn("the two tables assign sets and treatments differently", why)
         # The same rows in another order are the plan's fallback: cells are compared.
         verdict = record(proportion=design()[::-1])["verdict"]
         self.assertEqual((verdict["go"], verdict["tables_agree"]), (True, {
-            "row_by_row_on_design_columns": False, "set_by_treatment": True}))
+            "row_by_row_on_design_columns": False, "matched_rows": True,
+            "set_by_treatment": True}))
+
+    def test_one_trial_cannot_have_two_sets_or_treatments(self):
+        why = "the two tables give one trial different sets or treatments"
+        # Sets 1 and 3 trade labels in one table. Every count stays the same.
+        trade = {"1": "3", "3": "1"}
+        labels = [{**row, "caller_ID": trade.get(row["caller_ID"], row["caller_ID"])}
+                  for row in design()]
+        self.assertTrue(all(checks(labels).values()))
+        self.assertEqual(failed(proportion=labels), (False, why))
+        self.assertEqual(failed(binary=labels, proportion=labels[::-1]), (True, ""))
+        # One trial per date: two rows of set 1 trade treatments in one table.
+        dated = [{**row, "date": f"2020/{10 + i // 28}/{i % 28 + 1}"}
+                 for i, row in enumerate(design())]
+        traded = [dict(row) for row in dated]
+        traded[0]["trt"], traded[1]["trt"] = traded[1]["trt"], traded[0]["trt"]
+        self.assertEqual(failed(binary=dated, proportion=traded), (False, why))
+        self.assertEqual(failed(binary=dated, proportion=dated[::-1]), (True, ""))
+
+    def test_rows_that_cannot_be_matched_fall_back_to_the_cells(self):
+        # A date that differs between the tables is no contradiction about set or treatment.
+        for other in ("2020/12/31", "2020/11/3"):
+            moved = design()
+            moved[0] = {**moved[0], "date": other}
+            self.assertEqual(failed(proportion=moved), (True, ""))
+        # Same trials are still compared when another row has no match.
+        moved = design()
+        moved[0] = {**moved[0], "date": "2020/12/31"}
+        trade = {"5": "9", "9": "5"}
+        moved = [{**row, "caller_ID": trade.get(row["caller_ID"], row["caller_ID"])}
+                 for row in moved]
+        self.assertFalse(failed(proportion=moved)[0])
 
 
 class ReadingTests(unittest.TestCase):
@@ -235,26 +275,60 @@ class ReadingTests(unittest.TestCase):
             "random_terms_in_every_model": ["caller_ID", "shrike"], "family": ["binomial logit"]})
         # The key has to group every model, not just one.
         partial = SCRIPT.format(table="merge_binary.txt", left="X2m", group="caller_ID").replace(
-            "(1|caller_ID)+(1|shrike)", "(1|shrike)", 1)
+            "(1|shrike) + (1|caller_ID)", "(1|shrike)", 1)
         found = inventory.read_script(partial)
         self.assertEqual((found["random_terms"], found["random_terms_in_every_model"]),
                          (["caller_ID", "shrike"], ["shrike"]))
         self.assertFalse(inventory.script_names_key(found, "merge_binary.txt", HEADER))
-        whole = inventory.read_script(partial.replace("(1|shrike)", "(1|caller_ID)+(1|shrike)", 1))
+        whole = inventory.read_script(
+            partial.replace("(1|shrike)", "(1|shrike) + (1|caller_ID)", 1))
         self.assertTrue(inventory.script_names_key(whole, "merge_binary.txt", HEADER))
         self.assertEqual(inventory.r_name("2m"), "X2m")
         self.assertEqual(inventory.r_name("wing"), "wing")
 
+    def test_a_call_the_patterns_do_not_know_stops_the_run(self):
+        script = SCRIPT.format(table="t.txt", left="X2m", group="caller_ID")
+        self.assertEqual(inventory.read_script(script)["models"], 2)
+        model = 'glmer(wing ~ trt + (1|flock), family = binomial("logit"), data = d)'
+        self.assertEqual(inventory.read_script(script + model)["models"], 3)
+        for unread in (model.replace("trt +", "trt +\n"),
+                       model.replace('family = binomial("logit"), data = d',
+                                     'data = d, family = binomial("logit")'),
+                       model.replace("data = d", "data = d, control = glmerControl()"),
+                       model.replace('binomial("logit")', "binomial"),
+                       "lmer(wing ~ trt + (1|flock), data = d)",
+                       "e <- read.table('other.txt')"):
+            with self.subTest(unread), self.assertRaises(ValueError):
+                inventory.read_script(script + unread)
+
     def test_only_the_pinned_files_are_read(self):
+        contents = files()
+        pins = {name: (len(data), hashlib.md5(data, usedforsecurity=False).hexdigest(),
+                       hashlib.sha256(data).hexdigest()) for name, data in contents.items()}
         with tempfile.TemporaryDirectory() as folder:
-            for name in inventory.INPUTS:
-                Path(folder, name).write_text(text(design()), encoding="ascii")
-            error = io.StringIO()
-            with mock.patch.object(sys, "argv", ["inventory.py", folder]), \
-                    contextlib.redirect_stderr(error), self.assertRaises(SystemExit) as stop:
-                inventory.main()
-            self.assertEqual(stop.exception.code, 1)
-            self.assertIn("is not the pinned S06 version", error.getvalue())
+            for name, data in contents.items():
+                Path(folder, name).write_bytes(data)
+
+            def main(inputs):
+                out, error = io.StringIO(), io.StringIO()
+                with mock.patch.object(sys, "argv", ["inventory.py", folder]), \
+                        mock.patch.object(inventory, "INPUTS", inputs), \
+                        contextlib.redirect_stdout(out), contextlib.redirect_stderr(error):
+                    try:
+                        inventory.main()
+                    except SystemExit as stop:
+                        self.assertEqual((stop.code, out.getvalue()), (1, ""))
+                return out.getvalue(), error.getvalue()
+
+            report = json.loads(main(pins)[0])
+            self.assertEqual(report["verdict"], record()["verdict"])
+            self.assertEqual({f["name"]: (f["bytes"], f["md5"], f["sha256"])
+                              for f in report["files"]}, pins)
+            # Size, MD5 and SHA-256 each stop the run alone, for every file.
+            for name, pin in pins.items():
+                for i, wrong in enumerate((pin[0] + 1, "0" * 32, "0" * 64)):
+                    changed = {**pins, name: pin[:i] + (wrong,) + pin[i + 1:]}
+                    self.assertIn(f"{name} is not the pinned S06 version", main(changed)[1])
 
     def test_reference_matches_the_pinned_files(self):
         folder = Path(inventory.__file__).parent

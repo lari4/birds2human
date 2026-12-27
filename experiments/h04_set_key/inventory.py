@@ -137,7 +137,6 @@ def audit(header, rows, empty=None):
         parity = all({("solo", "mix")[int(label) % 2 == 0]} == {row[BIRDS] for row in members}
                      for label, members in sets.items())
     report["blocks_match_supplementary_table_3"] = parity
-    report["linked_sets_per_article"] = []  # the article's statement, not computed here
     report["checks"] = {
         "key_column": KEY in header,
         "rows_and_sets": (len(rows) == ROWS and report["rows_without_set"] == 0
@@ -158,16 +157,25 @@ def r_name(column):
 
 
 def read_script(text):
-    """Model formulas of an R script, taken from its text. Nothing is evaluated."""
+    """Model formulas of an R script, taken from its text. Nothing is evaluated.
+
+    A model or table call in a form the patterns do not know stops the run.
+    """
     text = text.replace(" ", "")
     models = re.findall(r"glmer\((.+?)~(.+?),family=(\w+)\(\"(\w+)\"\),data=d\)", text)
+    reads = re.findall(r"read\.table\(\"([^\"]+)\"", text)
+    for call, pattern, found in (("mixed-model", r"lmer[\w.]*\(", models),
+                                 ("read.table", r"read\.table\(", reads)):
+        written = len(re.findall(pattern, text))
+        if written != len(found):
+            raise ValueError(f"a script has {written} {call} calls and {len(found)} were read")
 
     def words(part):
         return set(re.findall(r"[A-Za-z_.][\w.]*", part)) - {"cbind"}
 
     groups = [set(re.findall(r"\(1\|(\w+)\)", right)) for _, right, *_ in models]
     return {
-        "reads": sorted(set(re.findall(r"read\.table\(\"([^\"]+)\"", text))),
+        "reads": sorted(set(reads)),
         "models": len(models),
         "responses": sorted({left for left, *_ in models}),
         "response_variables": sorted(set().union(*(words(left) for left, *_ in models))),
@@ -190,6 +198,24 @@ def script_names_key(script, table, header):
             and r_name(KEY) in script["random_terms_in_every_model"])
 
 
+def matched_rows_agree(first, second):
+    """No trial that both tables hold has another set or treatment in one of them.
+
+    Rows are matched on the design columns that condition 7 does not test. Where the
+    tables hold different numbers of rows for one match, those rows cannot be matched.
+    """
+    def by_trial(rows):
+        found = {}
+        for row in rows:
+            trial = tuple(row.get(name) for name in (DAY, SPECIMEN, BIRDS))
+            found.setdefault(trial, Counter())[row.get(KEY), row.get(TREATMENT)] += 1
+        return found
+
+    one, other = by_trial(first), by_trial(second)
+    return all(one[trial] == other[trial] for trial in one.keys() & other.keys()
+               if sum(one[trial].values()) == sum(other[trial].values()))
+
+
 def verdict(tables, scripts_name_key, designs):
     """Go only if every condition of the plan holds in both tables."""
     failed = [f"{name}: {condition}" for name, report in sorted(tables.items())
@@ -202,8 +228,12 @@ def verdict(tables, scripts_name_key, designs):
         Counter((row.get(KEY), row.get(TREATMENT)) for row in second)
     if not same_cells:
         failed.append("the two tables assign sets and treatments differently")
+    same_trials = matched_rows_agree(first, second)
+    if not same_trials:
+        failed.append("the two tables give one trial different sets or treatments")
     return {"go": not failed, "failed": failed,
             "tables_agree": {"row_by_row_on_design_columns": same_rows,
+                             "matched_rows": same_trials,
                              "set_by_treatment": same_cells},
             "never": "a random split of the 64 rows, sets guessed from row order, "
                      "sets inferred from outcomes or flock size"}

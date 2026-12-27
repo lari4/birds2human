@@ -152,3 +152,6 @@ README. Keep the plan above intact.
 
 2026-12-25 · Verdict: go. The report and the deviations are in
 [README.md](README.md). The code is in the commit that adds this line.
+
+2026-12-27 · Corrections after review, in the
+[README](README.md#corrections-after-review). The verdict is unchanged.
