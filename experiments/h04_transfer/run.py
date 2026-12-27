@@ -8,7 +8,12 @@ carry an interval or a p-value (see --power and PLAN.md), so the report is
 descriptive. Standard library only.
 
     python3 -I experiments/h04_transfer/run.py PATH_TO_S06_FILES
+    python3 -I experiments/h04_transfer/run.py PATH_TO_S06_FILES --per-set
     python3 -I experiments/h04_transfer/run.py --power
+
+--per-set adds the gain of every set and the split by number of source birds.
+Both give outcomes of named sets away, and the reuse terms of S06 are unstated,
+so keep that output out of Git.
 """
 
 import argparse
@@ -172,16 +177,20 @@ def interval(values, rng, resamples):
     return means[int(0.025 * resamples)], means[int(0.975 * resamples) - 1]
 
 
-def contrast(sets, scores, rival, control=None):
+def contrast(sets, scores, rival, control=None, show_sets=False):
     per_set = gains(scores, rival)
     gain = fmean(per_set.values())
     without = drop_one(sets, rival)
+    # Labelled values determine every outcome of a set, so they are printed on request only.
+    labelled = {
+        "gain_per_set": {label: round(g, 6) for label, g in per_set.items()},
+        "gain_without_each_set": {label: round(g, 6) for label, g in without.items()},
+    } if show_sets else {}
     return {
         "rival": rival,
         "gain": round(gain, 6),
         "sets_with_gain": signs(per_set),
-        "gain_per_set": {label: round(g, 6) for label, g in per_set.items()},
-        "gain_without_each_set": {label: round(g, 6) for label, g in without.items()},
+        **labelled,
         "gain_without_each_set_range": [round(min(without.values()), 6),
                                         round(max(without.values()), 6)],
         "gain_by_prior": {str(prior): round(mean_gain(sets, rival, prior=prior), 6)
@@ -190,7 +199,7 @@ def contrast(sets, scores, rival, control=None):
     }
 
 
-def analyse(sets, shuffles=SHUFFLES, seed=SEED):
+def analyse(sets, shuffles=SHUFFLES, seed=SEED, show_sets=False):
     scores = held_out(sets)
     null = shuffled(sets, random.Random(seed), shuffles)
     control = fmean(null)
@@ -198,8 +207,8 @@ def analyse(sets, shuffles=SHUFFLES, seed=SEED):
     return {
         "sets": len(sets), "rows": sum(map(len, sets.values())),
         "brier": {name: round(fmean(s[name] for s in scores.values()), 6) for name in MODELS},
-        "primary": contrast(sets, scores, PRIMARY_RIVAL, control),
-        "strict": contrast(sets, scores, STRICT_RIVAL),
+        "primary": contrast(sets, scores, PRIMARY_RIVAL, control, show_sets),
+        "strict": contrast(sets, scores, STRICT_RIVAL, control, show_sets),
         "shuffled_labels": {"shuffles": shuffles, "mean_gain": round(control, 6),
                             "share_at_or_above_observed": round(
                                 sum(g >= gain for g in null) / shuffles, 4)},
@@ -259,7 +268,7 @@ def same_trials(binary, counts):
     return agree
 
 
-def run(folder):
+def run(folder, show_sets=False):
     binary, counts = read(folder)
     report = {"source": "S06", "record": "figshare:18007046", "version": 1,
               "prior": PRIOR, "threshold": THRESHOLD, "seed": SEED,
@@ -271,17 +280,23 @@ def run(folder):
     checked = {outcome: by_set(binary, outcome) for outcome in (PRIMARY, SECONDARY)}
     for role, outcome in (("primary", PRIMARY), ("secondary", SECONDARY)):
         sets = checked[outcome]
-        result = analyse(sets)
+        result = analyse(sets, show_sets=show_sets)
         result["flocks_responding_by_treatment"] = {
             cell: sum(rows[cell] for rows in sets.values()) for cell in ORDER}
-        blocked = held_out(sets, linked)
-        result["date_blocked"] = {"brier": {
+        if show_sets:  # which sets are solo or mix is public, and a cell can be all or nothing
+            result["flocks_responding_by_call_source"] = {
+                kind: {cell: sum(rows[cell] for label, rows in sets.items() if source[label] == kind)
+                       for cell in ORDER} for kind in sorted(set(source.values()))}
+        scores, blocked = held_out(sets), held_out(sets, linked)
+        left = [len(sets) - 1 - len(linked[label]) for label in sets]
+        result["date_blocked"] = {"training_sets_range": [min(left), max(left)], "brier": {
             name: round(fmean(s[name] for s in blocked.values()), 6) for name in MODELS}}
         for name, rival in (("primary", PRIMARY_RIVAL), ("strict", STRICT_RIVAL)):
-            result[name]["mean_gain_by_call_source"] = {
-                kind: round(fmean(g for label, g in result[name]["gain_per_set"].items()
-                                  if source[label] == kind), 6)
-                for kind in sorted(set(source.values()))}
+            if show_sets:  # the means alone give the counts above back
+                result[name]["mean_gain_by_call_source"] = {
+                    kind: round(fmean(g for label, g in gains(scores, rival).items()
+                                      if source[label] == kind), 6)
+                    for kind in sorted(set(source.values()))}
             result["date_blocked"][name] = {
                 "gain": round(fmean(gains(blocked, rival).values()), 6),
                 "sets_with_gain": signs(gains(blocked, rival))}
@@ -347,7 +362,15 @@ if __name__ == "__main__":
     parser.add_argument("folder", nargs="?", type=Path, help="folder with the S06 tables")
     parser.add_argument("--power", action="store_true",
                         help="simulate the reading on invented probabilities; reads no data")
+    parser.add_argument("--per-set", action="store_true",
+                        help="also print values that identify sets; do not commit that output")
     args = parser.parse_args()
     if args.power == bool(args.folder):
         parser.error("give a folder or --power")
-    print(json.dumps(power() if args.power else run(args.folder), indent=1, sort_keys=True))
+    if args.power and args.per_set:
+        parser.error("--per-set needs a folder")
+    try:
+        report = power() if args.power else run(args.folder, args.per_set)
+    except (OSError, ValueError) as error:
+        parser.exit(1, f"ERROR  {error}\n")
+    print(json.dumps(report, indent=1, sort_keys=True))

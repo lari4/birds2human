@@ -1,9 +1,12 @@
 """Invented flocks in the S06 layout. No row of the record is bundled."""
 
 import hashlib
+import json
 from math import log
 from pathlib import Path
 import random
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -18,6 +21,22 @@ NOTHING = dict.fromkeys(run.ORDER, 0)
 
 def study(pattern=ONE_CELL, sets=16):
     return {str(label): dict(pattern) for label in range(1, sets + 1)}
+
+
+def mixed():
+    """Most sets respond in one cell, some elsewhere too, so the two rivals give different gains."""
+    sets = study(ONE_CELL)
+    sets["3"], sets["5"] = dict(BY_ORDER), dict(NOTHING)
+    sets["8"] = {"1A-R": 0, "2A-R": 0, "1R-A": 1, "2R-A": 1}
+    return sets
+
+
+def keys(value):
+    """Every key of a nested report."""
+    if isinstance(value, dict):
+        for key, inner in value.items():
+            yield key
+            yield from keys(inner)
 
 
 def logit(p):
@@ -40,7 +59,7 @@ def text(table, scale=1):
     return "\r\n".join(lines).encode()
 
 
-def report(table, counts=None, scale=3):
+def report(table, counts=None, scale=3, show_sets=False):
     """Run the whole script on invented files, with the pins moved to them."""
     files = {"merge_binary.txt": text(table),
              "merge_proportion.txt": text(counts or table, scale)}
@@ -49,7 +68,7 @@ def report(table, counts=None, scale=3):
         for name, data in files.items():
             (Path(folder) / name).write_bytes(data)
         with mock.patch.dict(run.SHA256, pins), mock.patch.object(run, "SHUFFLES", 20):
-            return run.run(folder)
+            return run.run(folder, show_sets)
 
 
 class Models(unittest.TestCase):
@@ -199,18 +218,92 @@ class Tables(unittest.TestCase):
                          {"1A-R": 16, "2A-R": 0, "1R-A": 0, "2R-A": 0})
         self.assertEqual(secondary["primary"]["reading"], "against")
         self.assertEqual(out["rows_where_the_two_tables_agree"], 64)
-        self.assertEqual(set(primary["primary"]["mean_gain_by_call_source"]), {"mix", "solo"})
         self.assertEqual(primary["date_blocked"]["primary"]["gain"], primary["primary"]["gain"])
         self.assertEqual(primary["date_blocked"]["brier"], primary["brier"])
+        self.assertEqual(primary["date_blocked"]["training_sets_range"], [15, 15])
         self.assertEqual(out["sets_that_share_a_date_with_another"], 0)
+
+    def test_a_control_at_the_threshold_voids_both_readings(self):
+        with mock.patch.object(run, "shuffled", return_value=[run.THRESHOLD] * 20):
+            out = run.analyse(study(ONE_CELL), shuffles=20)
+        self.assertEqual((out["primary"]["reading"], out["strict"]["reading"]), ("void", "void"))
+        self.assertEqual(out["shuffled_labels"]["mean_gain"], run.THRESHOLD)
+
+    def test_the_split_by_call_source_keeps_the_two_kinds_apart(self):
+        sets = {label: dict(ONE_CELL if int(label) % 2 else NOTHING) for label in study()}
+        primary = report(rows(sets), show_sets=True)["outcomes"]["2m"]
+        self.assertEqual(primary["flocks_responding_by_call_source"],
+                         {"mix": dict.fromkeys(run.ORDER, 0),
+                          "solo": {"1A-R": 8, "2A-R": 0, "1R-A": 0, "2R-A": 0}})
+        by_source = primary["primary"]["mean_gain_by_call_source"]
+        self.assertGreater(by_source["solo"], 0)
+        self.assertLess(by_source["mix"], 0)
 
     def test_one_salient_set_cannot_carry_the_reading(self):
         sets = study(NOTHING)
         sets["7"] = dict(ONE_CELL)
-        primary = report(rows(sets))["outcomes"]["2m"]
+        primary = report(rows(sets), show_sets=True)["outcomes"]["2m"]
         self.assertNotEqual(primary["primary"]["reading"], "consistent")
         self.assertEqual(primary["primary"]["gain_without_each_set"]["7"], 0)
         self.assertEqual(primary["strict"]["gain_without_each_set"]["7"], 0)
+
+    def test_each_contrast_reports_its_own_rival(self):
+        sets = mixed()
+        out = report(rows(sets), show_sets=True)["outcomes"]["2m"]
+        source = {row["caller_ID"]: row["call_source"] for row in rows(sets)}
+        for name, rival in (("primary", "sum"), ("strict", "logit")):
+            block, without = out[name], run.drop_one(sets, rival)
+            per_set = run.gains(run.held_out(sets), rival)
+            self.assertEqual(block["gain"], round(run.mean_gain(sets, rival), 6))
+            self.assertEqual(block["gain_per_set"], {k: round(g, 6) for k, g in per_set.items()})
+            self.assertEqual(block["gain_without_each_set"],
+                             {k: round(g, 6) for k, g in without.items()})
+            self.assertEqual(block["gain_without_each_set_range"],
+                             [round(min(without.values()), 6), round(max(without.values()), 6)])
+            self.assertEqual(block["gain_by_prior"], {
+                str(prior): round(run.mean_gain(sets, rival, prior=prior), 6)
+                for prior in run.OTHER_PRIORS})
+            for kind, mean in block["mean_gain_by_call_source"].items():
+                own = [g for label, g in per_set.items() if source[label] == kind]
+                self.assertEqual(mean, round(sum(own) / len(own), 6))
+        for field in ("gain", "gain_per_set", "gain_without_each_set", "gain_by_prior",
+                      "gain_without_each_set_range", "mean_gain_by_call_source"):
+            self.assertNotEqual(out["primary"][field], out["strict"][field], field)
+
+    def test_a_gain_that_one_set_can_undo_is_unresolved(self):
+        sets, lowest = mixed(), {"sum": 0.01, "logit": 0.01}
+        with mock.patch.object(run, "drop_one", side_effect=lambda _, rival: {"1": lowest[rival]}), \
+                mock.patch.object(run, "THRESHOLD", 0.001):
+            for undone in (None, "sum", "logit"):
+                lowest.update(sum=0.01, logit=0.01)
+                if undone:
+                    lowest[undone] = 0.0
+                out = run.analyse(sets, shuffles=5)
+                for name, rival in (("primary", "sum"), ("strict", "logit")):
+                    self.assertEqual(out[name]["reading"],
+                                     "unresolved" if rival == undone else "consistent")
+
+    def test_values_that_identify_sets_are_printed_on_request_only(self):
+        table = rows(mixed())
+        plain, full = report(table), report(table, show_sets=True)
+        labels = set(study())
+        self.assertFalse(labels & set(keys(plain)))
+        self.assertFalse({"solo", "mix"} & set(keys(plain)))
+        self.assertTrue(labels | {"solo", "mix"} <= set(keys(full)))
+        for outcome in full["outcomes"].values():
+            del outcome["flocks_responding_by_call_source"]
+            for name in ("primary", "strict"):
+                for field in ("gain_per_set", "gain_without_each_set", "mean_gain_by_call_source"):
+                    del outcome[name][field]
+        self.assertEqual(plain, full)
+
+    def test_the_committed_output_gives_no_outcome_of_a_named_set(self):
+        committed = json.loads(Path(run.__file__).with_name("reference.json").read_text("utf-8"))
+        # The register names the solo and mix sets, so a split by them is as telling as a label.
+        self.assertFalse((set(study()) | {"solo", "mix"}) & set(keys(committed)))
+        for outcome in committed["outcomes"].values():
+            for cell, count in outcome["flocks_responding_by_treatment"].items():
+                self.assertTrue(0 < count < run.SETS, f"{cell} is the same in every set")
 
     def test_flock_size_and_specimen_never_reach_the_models(self):
         table = rows(study(ONE_CELL))
@@ -222,8 +315,11 @@ class Tables(unittest.TestCase):
         sets["7"] = dict(ONE_CELL)
         apart, together = report(rows(sets)), report(rows(sets, days={"1": "d", "7": "d"}))
         self.assertEqual(together["sets_that_share_a_date_with_another"], 2)
+        self.assertEqual(together["outcomes"]["2m"]["date_blocked"]["training_sets_range"], [14, 15])
         a, b = apart["outcomes"]["2m"], together["outcomes"]["2m"]
-        self.assertNotEqual(a["date_blocked"], b["date_blocked"])
+        self.assertNotEqual(a["date_blocked"]["brier"], b["date_blocked"]["brier"])
+        self.assertNotEqual(a["date_blocked"]["primary"], b["date_blocked"]["primary"])
+        self.assertEqual(a["date_blocked"]["brier"], a["brier"])
         self.assertEqual({k: v for k, v in a.items() if k != "date_blocked"},
                          {k: v for k, v in b.items() if k != "date_blocked"})
 
@@ -251,6 +347,27 @@ class Tables(unittest.TestCase):
                 (Path(folder) / name).write_bytes(text(rows(study(ONE_CELL))))
             with self.assertRaises(ValueError):
                 run.run(folder)
+
+
+class Command(unittest.TestCase):
+    def call(self, *args):
+        return subprocess.run([sys.executable, "-I", run.__file__, *args],
+                              capture_output=True, text=True)
+
+    def test_a_missing_or_wrong_file_is_one_line_and_not_a_traceback(self):
+        with tempfile.TemporaryDirectory() as folder:
+            missing = self.call(folder)
+            for name in run.SHA256:
+                (Path(folder) / name).write_bytes(b"another version")
+            wrong = self.call(folder)
+        for result in (missing, wrong):
+            self.assertEqual((result.returncode, result.stdout), (1, ""))
+            self.assertTrue(result.stderr.startswith("ERROR  "))
+            self.assertEqual(result.stderr.count("\n"), 1)
+        self.assertIn("not the pinned S06 version", wrong.stderr)
+
+    def test_the_simulation_takes_no_per_set_output(self):
+        self.assertEqual(self.call("--power", "--per-set").returncode, 2)
 
 
 class Power(unittest.TestCase):

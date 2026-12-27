@@ -166,3 +166,44 @@ been read at any point.
 ## After scoring
 
 Append a dated report with raw counts, attrition, effect sizes and intervals, control results, deviations, code revision and next test. Keep the original plan intact.
+
+### 2026-12-27 · report
+
+First scored with the script committed in `97cd018`. The committed
+[reference.json](reference.json) comes from the later revision of `run.py`
+beside it, which differs in the ways listed under Deviations. Full report:
+[README.md](README.md).
+
+- **Counts.** 64 flocks in 16 sets, none excluded, no stop rule fired. The
+  two tables agree in 64 of 64 rows. Flocks approaching within 2 m: 13, 3, 2
+  and 3 of 16 for `1A-R`, `2A-R`, `1R-A` and `2R-A`. Wing flicking: 15, 4, 1
+  and 3.
+- **Primary contrast.** Mean gain of `cell` over `sum` 0.0223, positive in
+  12 sets and negative in 4. Without one set: 0.0137 to 0.0318. Reading:
+  `consistent`. No interval, as planned.
+- **Strict contrast.** Gain over `logit` 0.0133. Without one set: 0.0069 to
+  0.0214. Reading: `consistent`.
+- **Secondary.** `wing`: 0.0320 over `sum` and 0.0201 over `logit`, both
+  `consistent`. Date-blocked fit, 10 to 15 training sets: 0.0255 and
+  0.0141. Priors 0.25 and 1.0: 0.0221 and 0.0225. By call source: larger in
+  `mix` than in `solo` sets, numbers withheld (see Deviations).
+- **Control.** Mean gain with labels permuted within sets: −0.0035. Not
+  void.
+- **Prediction clock, clarified.** The models are fitted after the fact on
+  every other set, including sets tested later. The start of playback limits
+  what is known about the scored flock and not the training rows.
+- **Deviations.** Two descriptive outputs were added after the first run
+  and changed no other value. The frozen script let the control void the
+  primary reading only. It now voids the strict reading too, as the plan's
+  text says. The control is −0.0035, so no reading changed. The gain of each
+  set, the gain without each set and the declared split by call source were
+  removed from `reference.json` after review, because they give back outcomes
+  of named sets. `run.py --per-set` prints them for a reader who has the
+  tables. The share of shuffles at or above the
+  observed gain, 5 of 1,000, was printed by the frozen script, is reported
+  and enters no reading. The authors' totals were checked against a chart.
+  A `consistent` strict contrast does not rule out two independent
+  requirements above a floor of approaches. That limit was seen after the
+  outcomes and is in the report. So is a second one: given the published
+  totals, the stability rule could hardly fail.
+- **Next test.** None that these 64 rows can carry.
