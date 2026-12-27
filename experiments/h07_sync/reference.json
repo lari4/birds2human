@@ -118,6 +118,12 @@
      "red": 4367,
      "white": 4765
     },
+    "calls_in_overlap_lists_by_bird": {
+     "blue": 1569,
+     "peach": 384,
+     "red": 573,
+     "white": 1233
+    },
     "colors_per_vocalizer_idx": {
      "0": [
       "red"
@@ -188,6 +194,7 @@
     "clip_names_past_47_hz_limit": 0,
     "events_ending_after_the_file": 0,
     "events_in_last_2_percent_of_file_seconds": 507,
+    "events_starting_before_the_file": 0,
     "events_with_frame_at_or_past_file_frames": 0,
     "events_with_frame_past_47_hz_limit": 0,
     "file_seconds": 419.43,
@@ -198,10 +205,10 @@
    },
    "file_structure": {
     "dates": 10,
-    "files": 570,
-    "files_absent_inside_sessions": 538,
-    "hours_with_released_events": 66.41,
-    "offsets_multiple_of_file_frames": 570,
+    "files": 571,
+    "files_absent_inside_sessions": 537,
+    "hours_with_released_events": 66.53,
+    "offsets_multiple_of_file_frames": 571,
     "rate_from_sessions_of_an_hour_or_more": {
      "max": 47.684355,
      "median": 47.683577,
@@ -353,7 +360,9 @@
     "clip_rate_within_1_percent": 34,
     "clips": 34,
     "rows": 34,
-    "wav_rates": 24414,
+    "wav_rates": {
+     "24414": 34
+    },
     "wav_seconds_minus_published_duration": {
      "max": 0.02004,
      "median": 0.020001,
@@ -497,6 +506,11 @@
      "purple": 2160,
      "yellow": 3645
     },
+    "calls_in_overlap_lists_by_bird": {
+     "brown": 35,
+     "purple": 30,
+     "yellow": 3
+    },
     "colors_per_vocalizer_idx": {
      "0": [
       "purple"
@@ -568,6 +582,7 @@
     "clip_names_past_47_hz_limit": 0,
     "events_ending_after_the_file": 0,
     "events_in_last_2_percent_of_file_seconds": 65,
+    "events_starting_before_the_file": 0,
     "events_with_frame_at_or_past_file_frames": 0,
     "events_with_frame_past_47_hz_limit": 0,
     "file_seconds": 419.43,
@@ -733,7 +748,9 @@
     "clip_rate_within_1_percent": 33,
     "clips": 33,
     "rows": 33,
-    "wav_rates": 24414,
+    "wav_rates": {
+     "24414": 33
+    },
     "wav_seconds_minus_published_duration": {
      "max": 0.020038,
      "median": 0.020002,

@@ -14,7 +14,7 @@ The H07 test cannot be run on this release.
 | Criterion | juvExpBP01 | juvExpBP05 | Why |
 | --- | --- | --- | --- |
 | Recording clocks | not verified | not verified | Published frame indices are floor(47 × seconds), not camera frames. No public code shows how video and pose windows were cut. |
-| Pose before the call | not verified | not verified | Pose reaches 2 frames before the onset. The window needs 38. Bird identity is assigned with later frames. |
+| Pose before the call | not verified | not verified | Padded pose arrays are at most 4 frames longer than the call. The window needs 38 before the onset. Bird identity is assigned with later frames. |
 | Continuous call coverage | not verified | not verified | The authors removed known calls, and the preprint says detection misses reduce coverage. |
 
 juvExpBP02 is the test group of H07. It was declared `sealed` in the
@@ -37,7 +37,8 @@ python3 -I experiments/h07_sync/audit.py OUT_DIR | diff - experiments/h07_sync/r
 `extract.py` needs `pyarrow`, `numpy` and `huggingface_hub`, listed in its
 header. It reads the pinned shards over HTTP by column, without an account
 token, so the audio bytes are never transferred. `SAMPLE_DIR` is
-`data/v33da_sample` of the code repository at the pinned commit. Keep both
+`data/v33da_sample` of the code repository at the pinned commit. The
+extractor checks the SHA-256 of its table, not of its media files. Keep both
 folders outside Git. `audit.py` and the tests use the standard library only.
 `python3 scripts/reproduce.py --s10-extract OUT_DIR` runs the same comparison.
 
@@ -68,7 +69,7 @@ rate of each recording day:
 
 | Group | Days | Files with events | Rate, median (range), Hz |
 | --- | ---: | ---: | --- |
-| juvExpBP01 | 10 | 570 | 47.68358 (47.68351 to 47.68436) |
+| juvExpBP01 | 10 | 571 | 47.68358 (47.68351 to 47.68436) |
 | juvExpBP05 | 3 | 221 | 47.68392 (47.68309 to 47.68425) |
 
 The documented rate is 47.6837158203125 Hz, 512 audio samples per frame. A
@@ -111,8 +112,8 @@ lengths cannot tell the scales apart.
 
 **What stays open.** A relabelled index is harmless if the video and pose
 windows were cut by time. If the same index was used to fetch camera frames,
-pose would run ahead of the audio by 1.43% of the time elapsed in the file,
-up to 6.0 s. Nothing public settles this: the code repository has the
+the pose shown with a call would come from before the call. It would lag the
+audio by 1.43% of the time elapsed in the file, up to 6.0 s. Nothing public settles this: the code repository has the
 benchmark loader, models and training scripts, and no file that computes a
 frame index or cuts a window. Under the frozen rule the clocks are therefore
 not verified. Every other check of the rule passes.
@@ -126,9 +127,12 @@ plan.
 
 ## Pose before the call
 
-**The pose arrays stop 2 frames before the onset.** The padded buckets state
-a context of 2.0 s for audio. Their pose arrays are 4 frames longer than the
-call, 2 on each side.
+**The pose arrays add at most 4 frames to the call.** The padded buckets
+state a context of 2.0 s for audio. Their pose arrays are 4 frames longer
+than the call, or 2 frames longer in 312 juvExpBP01 and 168 juvExpBP05
+events. If the call sits in the middle of the array, pose starts 2 frames
+before the onset, or 1 in those events. Array lengths cannot show where the
+call sits, but no split of 4 frames reaches 38.
 
 | Group | Padded events | Pose reaches 38 frames back | Every slot valid from 38 to 8 frames back |
 | --- | ---: | ---: | ---: |
@@ -164,7 +168,7 @@ S10 does not release.
   the raw continuous recordings are not released. No document claims every
   call was annotated, and none gives a miss rate for the proposal stage.
 - Released events sit in 571 files of juvExpBP01 and 221 of juvExpBP05.
-  Inside the recording days, 538 and 119 further files have no released
+  Inside the recording days, 537 and 119 further files have no released
   event. Nothing shows whether those were silent, unprocessed or filtered.
 - Events per file: median 3, maximum 917 in juvExpBP01; median 16, maximum
   244 in juvExpBP05.
@@ -199,8 +203,9 @@ padded windows are not separate observations.
 | Birds with a labelled call | all four | purple, yellow, brown |
 | `vocalizer_idx` to colour | 0 red, 1 peach, 2 white, 3 blue | 0 purple, 2 yellow, 3 brown |
 
-Slot 1 of juvExpBP05, named red, has no labelled call in any bucket. Its
-pose is valid in 99.998% of frames, so it is a tracked bird and not an empty
+Slot 1 of juvExpBP05, named red, has no labelled call in any bucket and is
+not named in any overlap list. The 8 listed calls without a row belong to
+brown (6) and purple (2). Its pose is valid in 99.998% of frames, so it is a tracked bird and not an empty
 slot. No document explains why it has no calls. It is not confirmed silent.
 The rows follow the order in `metadata.json`. The preprint's per-bird tables
 number the juvExpBP05 birds differently.
@@ -223,13 +228,14 @@ From the Zenodo record and file names only. Nothing of S11 was downloaded.
 - Two of three groups were read. Nothing here is a verdict for juvExpBP02.
 - The clock finding rests on published metadata. No image or audio sample
   was decoded, so no physical event was matched between video and audio.
-- The findings under "Documents" come from the preprint, the cards and the
-  code listing. A parallel review collected them. The passages on identity
+- The statements about how clips were cut, how pose and identity were made
+  and which calls were annotated come from the preprint, the cards and the
+  code listing. They are the `DOCUMENTS` flags of `audit.py`. A parallel review collected them. The passages on identity
   smoothing, missed proposals and unreleased recordings, the Zenodo record
   and the list of code files were checked again for this report.
 - Media containers were read for the 67 sample events only.
 - The card gives about 46 and 14 raw hours for the two groups. Files with a
-  released event alone add up to 66.4 and 25.8 hours. Unresolved.
+  released event alone add up to 66.5 and 25.8 hours. Unresolved.
 
 ## Deviations from the plan
 
@@ -237,14 +243,46 @@ From the Zenodo record and file names only. Nothing of S11 was downloaded.
   pipeline". The preprint describes it and the code is not public. The check
   is recorded as described, with the later-frame steps failing it.
 - Added counts the plan did not name: calls in overlap lists that are no
-  row, padded windows that share time, the least-squares slope, and events
-  in the last 2% of a file.
-- Caller labels and coverage use `v33da` and `overlap` rows together. One
-  juvExpBP01 file has an overlap row and no single-caller event, which is why
-  the tables show 570 and 571 files.
-- The pose window assumes the array is centred on the call. Every padded row
-  has an even number of extra frames, so this holds for all of them.
+  row, padded windows that share time and the least-squares slope.
+- Conditions added to the clock verdict after the freeze. The plan says that
+  step 3 must show which scale is physical and gives no number. The code
+  calls seconds physical when no event leaves the file, no frame index
+  passes the 47 Hz limit by more than 1 and at least 20 events start in the
+  last 2% of a file. It calls frames physical when at least 20 events end
+  after the file in seconds and none in frames. On the real data the counts
+  in the last 2% are 507 and 65, and no event leaves its file.
+- When the best rule uses another rate, the code waives two checks of the
+  first list: the documented rate, and events inside the file on both
+  scales. The second is judged on the physical scale instead. The plan does
+  not spell this out.
+- File structure uses the clip listing plus the files of the `v33da` and
+  `overlap` rows. The plan names the listing only, which misses one
+  juvExpBP01 file with an overlap row and no single-caller event.
+- The pose window assumes the array is centred on the call. This is not
+  tested. The verdict does not depend on it, since 4 extra frames cannot
+  reach 38 under any split.
+- The plan's command for `extract.py` has no `--sample-dir`. The flag is
+  required, because `audit.py` reads the sample.
 - Step 10 was done by the parallel document review, from file names.
+
+## Corrections after review
+
+2026-12-27, before merge. No verdict changed.
+
+- Files absent inside the juvExpBP01 recording days: 537, not 538. The file
+  with only an overlap row had been counted as absent. Files with events are
+  571 in every table, and their hours 66.5, not 66.4.
+- A 47 Hz index used to fetch camera frames would make pose lag the audio.
+  The first report said it would run ahead.
+- "2 frames on each side" was an assumption stated as a measurement, and it
+  left out the padded events with 2 extra frames.
+- The route from another rate to a `verified` clock skipped three checks of
+  the frozen rule: rate from file structure, array length and sample clips.
+  An event could also end 0.5 s after its file or start before it. The code
+  now follows the plan on these points. The route is closed on the current
+  data in any case, because no public material shows how windows were cut.
+- `reference.json` gained events that start before the file, calls in
+  overlap lists by bird and a count per WAV rate.
 
 ## Next step
 

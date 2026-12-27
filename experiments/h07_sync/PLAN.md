@@ -176,3 +176,6 @@ README. Keep the plan above intact.
 2026-12-27 · None of the three criteria is verified in juvExpBP01 or
 juvExpBP05. The report and the deviations are in [README.md](README.md).
 The code is in the commit that adds this line.
+
+2026-12-27 · Corrected after review, before merge. No verdict changed. See
+"Corrections after review" in [README.md](README.md#corrections-after-review).

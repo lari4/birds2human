@@ -20,6 +20,7 @@ RATE = 24414.0625 / 512  # 47.6837158203125 Hz, as the release metadata state
 FILE_FRAMES = 20_000  # step of the frame offset in recording stems
 FILE_SECONDS = FILE_FRAMES / RATE
 BEFORE = (38, 8)  # frames before onset: 800 ms to 150 ms at RATE
+ENOUGH = 20  # events needed near or past the file end to call a scale physical, not in the plan
 RULES = {f"{mode.__name__}_{label}": (rate, mode)
          for label, rate in (("47", 47.0), ("documented", RATE))
          for mode in (floor, round, ceil)}
@@ -32,16 +33,19 @@ CARD = {"reviewed": 39_329, "rejected_in_review": 1_768, "overlap": 3_784,
 # Bird names per experiment in metadata.json of songbirdini/v33da at the pinned revision.
 DOCUMENTED_BIRDS = {"juvExpBP01": ["red", "peach", "white", "blue"],
                     "juvExpBP05": ["purple", "red", "yellow", "brown"]}
-# What the public papers and code show, argued in README.md under "Documents".
+# What the public papers and code show. Each comment names the README.md section that argues it.
 DOCUMENTS = {
-    # No public code computes a frame index or cuts a video, pose or radio window.
+    # "Recording clocks": no public code computes a frame index or cuts a video, pose or
+    # radio window.
     "window_cut_shown": False,
-    # The preprint describes the pose pipeline in its appendix. The code is not public.
+    # "Pose before the call": the preprint describes the pipeline in its appendix. The code
+    # is not public.
     "pose_pipeline_described": True,
-    # Bird identity uses a centred 1 s window, a 3 s minimum run and the dominant colour
-    # of a track. Cross-view matching is chosen once per event.
+    # "Pose before the call": bird identity uses a centred 1 s window, a 3 s minimum run and
+    # the dominant colour of a track. Cross-view matching is chosen once per event.
     "pose_uses_no_later_frame": False,
-    # The preprint says missed proposals reduce coverage. Raw recordings are not released.
+    # "Continuous call coverage": the preprint says missed proposals reduce coverage. Raw
+    # recordings are not released.
     "complete_annotation_stated": False,
 }
 
@@ -171,8 +175,9 @@ def extent(rows, clips):
     return {
         "file_seconds": round(FILE_SECONDS, 3),
         "frames_in_file_seconds_at_47_hz": limit_47,
-        "events_ending_after_the_file": sum(r["event_offset_sec"] > FILE_SECONDS + 0.5
-                                            for r in rows),
+        "events_starting_before_the_file": sum(
+            r["event_onset_sec"] < 0 or r["event_onset_frame"] < 0 for r in rows),
+        "events_ending_after_the_file": sum(r["event_offset_sec"] > FILE_SECONDS for r in rows),
         "events_in_last_2_percent_of_file_seconds": sum(
             r["event_onset_sec"] > 0.98 * FILE_SECONDS for r in rows),
         "events_with_frame_at_or_past_file_frames": sum(
@@ -218,7 +223,7 @@ def sample_media(rows, timing):
     """Step 5. Containers of the sample clips against the table."""
     out = Counter(rows=0, clips=0, clip_frames_equal_n_frames=0, clip_rate_within_1_percent=0,
                   wavs_with_times=0)
-    rates, extra = [], []
+    rates, extra, wav_rates = [], [], Counter()
     for row in rows:
         out["rows"] += 1
         video, audio = row.get("video_container"), row.get("audio_container")
@@ -233,13 +238,16 @@ def sample_media(rows, timing):
             out["wavs_with_times"] += 1
             seconds = audio["frames"] / audio["rate"]
             extra.append(seconds - (when["event_offset_sec"] - when["event_onset_sec"]))
-            out["wav_rates"] = audio["rate"]
-    return {**out, "clip_rate": spread(rates),
+            wav_rates[audio["rate"]] += 1
+    return {**out, "clip_rate": spread(rates), "wav_rates": top(wav_rates),
             "wav_seconds_minus_published_duration": spread(extra)}
 
 
 def window(row):
-    """Frames of pose before the onset, and whether every slot is valid from 38 to 8 before it."""
+    """Frames of pose before the onset, and whether every slot is valid from 38 to 8 before it.
+
+    Assumes the call sits in the middle of the array. Lengths alone cannot show that.
+    """
     slots = row["pose"]
     if not slots or timed(row):
         return None, False
@@ -330,19 +338,26 @@ def duplicates(main, padded, overlap, overlap_padded):
 def caller_labels(group, rows):
     """Step 8. Pose slots against documented birds and birds with a labelled call."""
     slots, callers, index = Counter(), Counter(), defaultdict(set)
-    valid, frames = Counter(), Counter()
+    valid, frames, listed = Counter(), Counter(), set()
     for row in rows:
         slots[(row["pose_shape"] or [None, None])[1]] += 1
         callers[row["bird_color"]] += 1
         index[row["vocalizer_idx"]].add(row["bird_color"])
+        listed |= {(key(row, name, on, off), color) for name, color, on, off in zip(
+            row.get("overlap_caller_bird_names") or [], row.get("overlap_caller_bird_colors") or [],
+            row.get("overlap_caller_onset_frame") or [],
+            row.get("overlap_caller_offset_frame") or [])}
         for i, slot in enumerate(row["pose"] or []):
             frames[i] += len(slot)
             valid[i] += sum(letter in "vV" for letter in slot)
     documented = DOCUMENTED_BIRDS.get(group, [])
+    named = Counter(color for _, color in listed)
     return {"pose_slots_per_row": top(slots),
             "documented_birds": documented,
             "birds_with_a_labelled_call": dict(sorted(callers.items())),
-            "documented_birds_without_a_labelled_call": sorted(set(documented) - set(callers)),
+            "calls_in_overlap_lists_by_bird": dict(sorted(named.items())),
+            "documented_birds_without_a_labelled_call": sorted(
+                set(documented) - set(callers) - set(named)),
             "colors_per_vocalizer_idx": {str(k): sorted(v) for k, v in sorted(index.items())},
             "slots_with_no_labelled_caller": sorted(set(frames) - set(index)),
             "share_of_valid_frames_per_slot": {str(i): share(valid[i], frames[i])
@@ -370,7 +385,8 @@ def verdicts(report):
         "best_rule_matches_99.9_percent_in_each_third": bool(best) and all(
             cell["events"] and cell[best]["within_1"] >= 0.999
             for cell in scale["thirds"].values()),
-        "no_event_beyond_its_file": (extent_["events_ending_after_the_file"] == 0
+        "no_event_beyond_its_file": (extent_["events_starting_before_the_file"] == 0
+                                     and extent_["events_ending_after_the_file"] == 0
                                      and extent_["events_with_frame_at_or_past_file_frames"] == 0),
         "n_frames_equals_pose_length_99.9_percent": any(b["rows"] for b in length.values()) and all(
             b["n_frames_equals_pose_length"] / b["rows"] >= 0.999
@@ -381,14 +397,19 @@ def verdicts(report):
         "control_48_hz_at_most_5_percent": (scale["control_48_hz"]["within_1"] or 0) <= 0.05,
     }
     direct = all(clock.values())
-    seconds_on_clock = (extent_["events_ending_after_the_file"] == 0
+    # One stray event must not decide which scale is physical, so both sides need ENOUGH.
+    seconds_on_clock = (extent_["events_starting_before_the_file"] == 0
+                        and extent_["events_ending_after_the_file"] == 0
                         and extent_["events_with_frame_past_47_hz_limit"] == 0
-                        and extent_["events_in_last_2_percent_of_file_seconds"] >= 20)
-    frames_on_clock = (extent_["events_ending_after_the_file"] > 0
+                        and extent_["events_in_last_2_percent_of_file_seconds"] >= ENOUGH)
+    frames_on_clock = (extent_["events_starting_before_the_file"] == 0
+                       and extent_["events_ending_after_the_file"] >= ENOUGH
                        and extent_["events_with_frame_at_or_past_file_frames"] == 0)
+    # Another rate waives the documented rate. Events inside the file are then judged on the
+    # physical scale only, by the two conditions above. Every other check still holds.
+    waived = ("best_rule_uses_documented_rate", "no_event_beyond_its_file")
     by_conversion = (not clock["best_rule_uses_documented_rate"]
-                     and clock["best_rule_matches_99.9_percent_in_each_third"]
-                     and clock["control_48_hz_at_most_5_percent"]
+                     and all(ok for name, ok in clock.items() if name not in waived)
                      and seconds_on_clock != frames_on_clock
                      and DOCUMENTS["window_cut_shown"])
     pose = report["pose_before_call"]["padded"]
@@ -435,10 +456,13 @@ def audit(buckets, clips):
             timed_rows[name] = [row for row, cause in zip(mine[name], causes) if not cause]
         both = timed_rows["padded"] + timed_rows["overlap"]
         timing = {row["id"]: row for row in timed_rows["padded"]}
+        # The clip listing holds single-caller events only, so files with overlap rows are added.
+        stems = set(clips.get(group, {})) | {row["video_stem"]
+                                             for row in mine["v33da"] + mine["overlap"]}
         report["groups"][group] = part = {
             "rows": {name: len(rows) for name, rows in mine.items()},
             "excluded": dict(sorted(excluded.items())),
-            "file_structure": file_structure(clips.get(group, {})),
+            "file_structure": file_structure(stems),
             "frame_scale": frame_scale(both),
             "extent": extent(both, clips.get(group, {})),
             "array_length": {name: array_length(mine[name], timing)

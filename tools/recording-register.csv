@@ -11,7 +11,7 @@ date,run,source,source_version,unit_type,unit_id,within,role,flag,alias_group,un
 2026-12-27,A05,S10,hf:songbirdini/v33da_pp@bfbd233f,group,v33da_pp/juvExpBP01,dataset:v33da_pp,development,,s10-bp01,1,"The same experiment in the companion release: overlap rows and padded windows of the same calls."
 2026-12-27,A05,S10,hf:songbirdini/v33da@d8c4d256,group,v33da/juvExpBP05,dataset:v33da,development,,s10-bp05,1,"Four pose slots and three birds with labelled calls. Read for timing, labels and pose validity. No orientation feature and no next-caller sequence was computed."
 2026-12-27,A05,S10,hf:songbirdini/v33da_pp@bfbd233f,group,v33da_pp/juvExpBP05,dataset:v33da_pp,development,,s10-bp05,1,"The same experiment in the companion release: overlap rows and padded windows of the same calls."
-2026-12-25,,S11,zenodo:13144875,dataset,birdpark-13144875,,unassigned,,birdpark-aviary,1,"Same aviary and laboratory as S10. Shared sessions or birds are unchecked, so it stays grouped with S10 until shown distinct."
+2026-12-25,,S11,zenodo:13144875,dataset,birdpark-13144875,,unassigned,,birdpark-aviary,1,"Same aviary and laboratory as S10. A05 matched one juvExpBP01 file to an S10 source file by name: BP_2021-08-02_09-57-43_339267_0680000. Shared birds and other sessions are unchecked, so the whole dataset stays grouped with S10."
 2026-12-25,B01,S01,git:302813b411c1,individual,M322,,exploratory,,,1,"Male listener, four-voice panel."
 2026-12-25,B01,S01,git:302813b411c1,individual,M324,,exploratory,,s01-m324,1,"Male listener, four-voice panel."
 2026-12-25,B01,S01,git:302813b411c1,individual,M324_2,,exploratory,,s01-m324,1,"Male listener, two-voice panel. Treated as the same male as M324, as in the B01 report."

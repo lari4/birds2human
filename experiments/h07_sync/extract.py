@@ -9,10 +9,11 @@ transferred. Rows of the sealed group are dropped as each table is read. Pose
 coordinates are reduced to one validity letter per frame and slot. Writes JSON
 lines to OUT_DIR, which must stay outside Git. audit.py reads them.
 
-    uv run experiments/h07_sync/extract.py OUT_DIR [--sample-dir DIR]
+    uv run experiments/h07_sync/extract.py OUT_DIR --sample-dir SAMPLE_DIR
 """
 
 import argparse
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -29,6 +30,8 @@ RELEASES = {
     "overlap_padded": ("songbirdini/v33da_pp", "bfbd233f0e83a1dbb7159f0b830f2e3bda16c3d7",
                        "overlap_padded/v33da_pp_overlap_padded-*.parquet"),
 }
+# v33da_sample.parquet at commit 119b59088cba9b4b873a081152d7bb8bacb21f65 of marisbasha/v33da
+SAMPLE_SHA256 = "03a76b19abae68dc4d17b7c1da73ea067ce908ca2681aa5c5b9dc750caab08f3"
 COLUMNS = ("id", "experiment", "date", "video_stem", "bird_name", "bird_color",
            "vocalizer_idx", "n_frames", "keypoints_3d", "audio_path", "video_path",
            "event_onset_sec", "event_offset_sec", "event_onset_frame", "event_offset_frame",
@@ -167,9 +170,12 @@ def mp4_video(data):
 
 def sample(folder, out):
     """The 100-event sample of the code repository, with media containers where present."""
+    path = folder / "v33da_sample.parquet"
+    if hashlib.sha256(path.read_bytes()).hexdigest() != SAMPLE_SHA256:
+        raise ValueError(f"{path} is not the pinned version")
     import pyarrow.compute as pc
     import pyarrow.parquet as pq
-    file = pq.ParquetFile(folder / "v33da_sample.parquet")
+    file = pq.ParquetFile(path)
     table = file.read(columns=[c for c in COLUMNS if c in file.schema_arrow.names])
     total = table.num_rows
     table = table.filter(pc.not_equal(table["experiment"], SEALED))
@@ -188,14 +194,13 @@ def sample(folder, out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
-    parser.add_argument("--sample-dir", type=Path,
-                        help="data/v33da_sample of the code repository at the pinned commit")
+    parser.add_argument("--sample-dir", type=Path, required=True,
+                        help="data/v33da_sample of the code repository at the pinned commit. "
+                             "audit.py cannot run without it")
     parser.add_argument("--sample-only", action="store_true")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    report = {"sealed": SEALED}
-    if args.sample_dir:
-        report["sample"] = sample(args.sample_dir, args.out)
+    report = {"sealed": SEALED, "sample": sample(args.sample_dir, args.out)}
     if not args.sample_only:
         report["clip_folders"] = stems(args.out)
         report["buckets"] = shards(args.out)

@@ -4,6 +4,8 @@ import json
 from math import floor
 from pathlib import Path
 import struct
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -26,6 +28,15 @@ def event(on, off, rate=a.RATE, mode=floor, pad=0, slots=2, bird="b1", color="re
             "pose": pose, "event_onset_sec": on, "event_offset_sec": off,
             "event_onset_frame": f_on, "event_offset_frame": f_off,
             "context_pad_sec": pad / a.RATE if pad_sec is None else pad_sec}
+
+
+def overlapping(row, *others):
+    """The row as an overlap row that lists itself and others as (bird, color, on, off)."""
+    calls = [(row["bird_name"], row["bird_color"], row["event_onset_frame"],
+              row["event_offset_frame"]), *others]
+    names, colors, on, off = map(list, zip(*calls))
+    return {**row, "overlap_caller_bird_names": names, "overlap_caller_bird_colors": colors,
+            "overlap_caller_onset_frame": on, "overlap_caller_offset_frame": off}
 
 
 def spread_calls(**kw):
@@ -88,6 +99,15 @@ class ExtentTests(unittest.TestCase):
         self.assertEqual(found["events_ending_after_the_file"], 0)
         self.assertEqual(found["events_in_last_2_percent_of_file_seconds"], 1)
         self.assertEqual(found["events_with_frame_past_47_hz_limit"], 0)
+        self.assertEqual(found["events_starting_before_the_file"], 0)
+
+    def test_both_ends_are_held_to_the_file_without_slack(self):
+        found = a.extent([event(419.3, a.FILE_SECONDS + 0.01, rate=47.0)], {})
+        self.assertEqual(found["events_ending_after_the_file"], 1)
+        row = event(0.1, 0.3)
+        for early in ({"event_onset_sec": -0.01}, {"event_onset_frame": -1}):
+            found = a.extent([{**row, **early}, row], {})
+            self.assertEqual(found["events_starting_before_the_file"], 1, early)
 
 
 class PoseWindowTests(unittest.TestCase):
@@ -129,21 +149,23 @@ class DuplicateTests(unittest.TestCase):
     def test_calls_are_counted_once_across_buckets_and_lists(self):
         first, second = event(10, 10.2, pad=1, pad_sec=2.0), event(11, 11.2, pad=1, pad_sec=2.0)
         alone = event(100, 100.2, pad=1, pad_sec=2.0)
-        multi = event(30, 30.2, bird="b2")
-        multi.update(overlap_caller_bird_names=["b2", "b1", "b3"],
-                     overlap_caller_onset_frame=[multi["event_onset_frame"],
-                                                 first["event_onset_frame"], 1500],
-                     overlap_caller_offset_frame=[multi["event_offset_frame"],
-                                                  first["event_offset_frame"], 1510])
-        found = a.duplicates([first, second, alone], [first, second, alone], [multi], [multi])
-        self.assertEqual(found["rows_in_all_buckets"], 8)
-        self.assertEqual(found["unique_calls"], 5)
+        # The same frames in another file, and the same frames by another bird.
+        elsewhere = event(100, 100.2, pad=1, pad_sec=2.0, stem=STEMS[1])
+        twin = event(10, 10.2, pad=1, pad_sec=2.0, bird="b9")
+        multi = overlapping(event(30, 30.2, bird="b2"),
+                            ("b1", "red", first["event_onset_frame"], first["event_offset_frame"]),
+                            ("b3", "blue", 1500, 1510))
+        single = [first, second, alone, elsewhere, twin]
+        found = a.duplicates(single, single, [multi], [multi])
+        self.assertEqual(found["rows_in_all_buckets"], 12)
+        self.assertEqual(found["single_caller_calls"], 5)
+        self.assertEqual(found["unique_calls"], 7)
         self.assertEqual(found["listed_calls_that_are_single_caller_events"], 1)
         self.assertEqual(found["listed_calls_that_are_overlap_rows"], 1)
         self.assertEqual(found["listed_calls_in_no_row"], 1)
         self.assertEqual(found["overlap_rows_listing_their_own_call"], 1)
-        self.assertEqual(found["padded_ids_also_in_v33da"], 3)
-        self.assertEqual(found["padded_windows_sharing_time_with_another"], 2)
+        self.assertEqual(found["padded_ids_also_in_v33da"], 5)
+        self.assertEqual(found["padded_windows_sharing_time_with_another"], 3)
 
 
 class StructureAndLabelTests(unittest.TestCase):
@@ -156,6 +178,28 @@ class StructureAndLabelTests(unittest.TestCase):
                                220000 / 4620, 5)
         with self.assertRaises(ValueError):
             a.stem("BP_2021-01-01_notime_77_0000000")
+
+    def test_a_file_with_only_an_overlap_row_is_not_absent(self):
+        row = overlapping(event(10, 10.2, stem=STEMS[5]))
+        empty = {name: [] for name in ("v33da", "padded", "overlap_padded", "sample")}
+        report = a.audit({**empty, "overlap": [row]},
+                         {"juvExpBP01": {s: ["10.mp4"] for s in STEMS if s != STEMS[5]}})
+        found = report["groups"]["juvExpBP01"]["file_structure"]
+        self.assertEqual((found["files"], found["files_absent_inside_sessions"]), (12, 0))
+
+    def test_every_wav_rate_is_reported(self):
+        rows = [event(10 * i, 10 * i + 0.2) for i in (1, 2, 3)]
+        sample = [{**row, "audio_container": {"rate": rate, "frames": 5000}}
+                  for row, rate in zip(rows, (48000, 24414, 24414))]
+        found = a.sample_media(sample, {row["id"]: row for row in rows})
+        self.assertEqual(found["wav_rates"], {"24414": 2, "48000": 1})
+
+    def test_a_bird_named_only_in_an_overlap_list_has_a_labelled_call(self):
+        row = event(10, 10.2, slots=4, color="purple", idx=0)
+        found = a.caller_labels("juvExpBP05", [overlapping(row, ("b7", "red", 480, 490)),
+                                               overlapping(row, ("b7", "red", 480, 490))])
+        self.assertEqual(found["calls_in_overlap_lists_by_bird"], {"purple": 1, "red": 1})
+        self.assertEqual(found["documented_birds_without_a_labelled_call"], ["brown", "yellow"])
 
     def test_slot_without_a_labelled_caller(self):
         rows = [event(10, 10.2, slots=4, color="purple", idx=0),
@@ -170,7 +214,7 @@ class StructureAndLabelTests(unittest.TestCase):
 
 
 class VerdictTests(unittest.TestCase):
-    def report(self, rate, pad=40, late=25, shift_last_third=0):
+    def report(self, rate, pad=40, late=25, shift_last_third=0, change=None):
         calls = spread_calls(rate=rate, pad=pad)
         # Enough calls near the end of the file to show which scale stays inside it.
         calls += [event(411.5 + 0.3 * i, 411.6 + 0.3 * i, rate=rate, pad=pad) for i in range(late)]
@@ -186,7 +230,75 @@ class VerdictTests(unittest.TestCase):
                    "audio_container": None} for row in calls[:10]]
         buckets = {"v33da": calls, "padded": calls, "overlap": [], "overlap_padded": [],
                    "sample": sample}
-        return a.audit(buckets, {"juvExpBP01": {s: ["10.mp4"] for s in STEMS}})["groups"]["juvExpBP01"]
+        clips = {"juvExpBP01": {s: ["10.mp4"] for s in STEMS}}
+        if change:
+            change(calls, sample, clips["juvExpBP01"])
+        return a.audit(buckets, clips)["groups"]["juvExpBP01"]
+
+    def breakages(self, rate):
+        """One input broken at a time: the check that must fail and the change that breaks it."""
+        def slow_files(calls, sample, clips):
+            clips.clear()
+            clips.update({f"BP_2021-01-01_{6 + i // 6:02d}-{i % 6}0-00_77_{i * 20000:07d}": []
+                          for i in range(12)})
+
+        def pose_length(calls, sample, clips):
+            calls[-1]["n_frames"] += 1
+
+        def clip_frames(calls, sample, clips):
+            clip = sample[0]["video_container"]  # one frame more at the same rate
+            clip["frames"] += 1
+            clip["ticks"] = round(clip["frames"] * clip["timescale"] / a.RATE)
+
+        def clip_rate(calls, sample, clips):
+            sample[0]["video_container"]["ticks"] *= 2
+
+        def add(on, off, **frames):
+            return lambda calls, sample, clips: calls.append(
+                {**event(on, off, rate=rate, pad=40), **frames})
+
+        inside = "no_event_beyond_its_file"
+        yield "rate_from_file_structure_within_0.2_percent", slow_files
+        yield "n_frames_equals_pose_length_99.9_percent", pose_length
+        yield "sample_clips_match_95_percent", clip_frames
+        yield "sample_clips_match_95_percent", clip_rate
+        yield inside, add(-0.1, 0.1)
+        yield inside, add(419.3, a.FILE_SECONDS + 0.01)
+        if rate == a.RATE:  # still within one frame of the rule
+            yield inside, add(419.2, 419.42, event_offset_frame=a.FILE_FRAMES)
+
+    def test_each_clock_check_can_fail_alone_and_blocks_the_verdict(self):
+        for name, change in self.breakages(a.RATE):
+            clocks = self.report(a.RATE, change=change)["verdicts"]["recording_clocks"]
+            self.assertEqual([k for k, ok in clocks["checks"].items() if not ok], [name])
+            self.assertEqual(clocks["verdict"], "not verified", name)
+        with mock.patch.object(a, "CONTROL_RATE", a.RATE):
+            clocks = self.report(a.RATE)["verdicts"]["recording_clocks"]
+        self.assertEqual([k for k, ok in clocks["checks"].items() if not ok],
+                         ["control_48_hz_at_most_5_percent"])
+        self.assertEqual(clocks["verdict"], "not verified")
+
+    def test_a_conversion_waives_no_other_clock_check(self):
+        with mock.patch.dict(a.DOCUMENTS, {"window_cut_shown": True}):
+            for name, change in self.breakages(47.0):
+                clocks = self.report(47.0, change=change)["verdicts"]["recording_clocks"]
+                self.assertFalse(clocks["checks"][name])
+                self.assertEqual(clocks["verdict"], "not verified", name)
+            with mock.patch.object(a, "CONTROL_RATE", 47.0):
+                clocks = self.report(47.0)["verdicts"]["recording_clocks"]
+        self.assertEqual(clocks["verdict"], "not verified")
+
+    def test_frames_are_physical_only_with_enough_events_past_the_file(self):
+        def past(count):
+            return lambda calls, sample, clips: calls.extend(
+                event(419.4 + 0.15 * i, 419.5 + 0.15 * i, rate=47.0, pad=40) for i in range(count))
+        with mock.patch.dict(a.DOCUMENTS, {"window_cut_shown": True}):
+            many, one = (self.report(47.0, change=past(n))["verdicts"]["recording_clocks"]
+                         for n in (25, 1))
+        self.assertEqual((many["scale_on_the_recording_clock"], many["verdict"]),
+                         ("frames", "verified"))
+        self.assertEqual((one["scale_on_the_recording_clock"], one["verdict"]),
+                         ("undetermined", "not verified"))
 
     def test_documented_rate_verifies_the_clock_but_documents_gate_the_rest(self):
         verdicts = self.report(a.RATE)["verdicts"]
@@ -251,6 +363,35 @@ class VerdictTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 a.load(folder, "padded")
         self.assertEqual(extract.SEALED, a.SEALED)
+
+
+class ExtractTests(unittest.TestCase):
+    def test_sealed_rows_are_dropped_before_their_pose_is_read(self):
+        class Table:
+            column_names = ["id", "experiment", "keypoints_3d"]
+
+            def to_pylist(self):
+                return [{"id": "s", "experiment": extract.SEALED, "keypoints_3d": b"sealed"},
+                        {"id": "o", "experiment": "juvExpBP01", "keypoints_3d": b"open"}]
+        with mock.patch.object(extract, "validity", return_value=([1, 1, 5, 3], ["v"])) as pose:
+            rows = list(extract.records(Table()))
+        self.assertEqual([row["id"] for row in rows], ["o"])
+        pose.assert_called_once_with(b"open")
+
+    def test_another_version_of_the_sample_is_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "v33da_sample.parquet").write_bytes(b"another version")
+            with self.assertRaisesRegex(ValueError, "pinned"):
+                extract.sample(Path(folder), Path(folder))
+            self.assertFalse(Path(folder, "events_sample.jsonl").exists())
+
+    def test_the_sample_folder_is_required(self):
+        with tempfile.TemporaryDirectory() as folder:
+            run = subprocess.run([sys.executable, extract.__file__, f"{folder}/out"],
+                                 capture_output=True, text=True)
+            self.assertEqual(run.returncode, 2)
+            self.assertIn("--sample-dir", run.stderr)
+            self.assertFalse(Path(folder, "out").exists())
 
 
 def box(tag, payload):

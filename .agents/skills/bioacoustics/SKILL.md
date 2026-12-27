@@ -61,7 +61,7 @@ SOURCES.md is the authority. Recheck these there and in the dataset's own docume
 | S07 | The annotation tables span four recording days. Reconstruct segment boundaries. |
 | S08 | A box can span several calls. Check species codes and site counts against the v2 metadata. MABI is for development. ACAD is sealed. HBEF and KAWW are reserved for later work. |
 | S09 | Verify clocks, exposure and observation periods. |
-| S10 | Treat a padded window as a duplicate of its central event. V33DA and V33DA++ windows are not separate observations. Published frame indices are floor(47 × seconds), not camera frames, and pose stops 2 frames before a call (A05). |
+| S10 | Treat a padded window as a duplicate of its central event. V33DA and V33DA++ windows are not separate observations. Published frame indices are floor(47 × seconds), not camera frames, and padded pose arrays are at most 4 frames longer than the call (A05). |
 | S11 | Check continuous coverage and overlap with S10. |
 | S12 | Some annotations combine calls less than 0.5 s apart. |
 | S13 | A five-second grouping rule limits comparison with S08 and S12. |
