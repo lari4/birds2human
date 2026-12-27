@@ -52,7 +52,7 @@ The checker enforces `sealed` and `reserved`. The other two declarations inform.
 
 `within` says that a unit is part of a larger one, such as a site in a park or a bird in a group. A seal or reservation on the larger unit covers everything inside it. Two parts of one container are distinct.
 
-Units sharing an `alias_group` count as one unit everywhere. Use it for a bird with two labels, a recording in two datasets, or a padded clip and its central event. A unit takes the group from any of its rows. An unverified suspicion is also entered as an alias and described in the note. S11 stays grouped with S10 on that basis.
+Units sharing an `alias_group` count as one unit everywhere. Use it for a bird with two labels, a recording in two datasets, or a padded clip and its central event. A unit takes the group from any of its rows. An unverified suspicion is also entered as an alias and described in the note. S11 was grouped with S10 on that basis. A05 has since matched one recording by name, and the rest is still unchecked.
 
 When two containers are aliased, the same material was published twice and the register cannot tell which parts match. Each part of one is presumed to overlap each part of the other. An alias of a part counts as that part, so a recording in a third dataset that is aliased to a file in one release overlaps every part of the other release.
 
