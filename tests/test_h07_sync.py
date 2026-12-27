@@ -55,6 +55,12 @@ class FrameScaleTests(unittest.TestCase):
         self.assertEqual(scale["control_48_hz"]["within_1"], 1)
         self.assertEqual(scale["control_48_hz"]["events_after_10_s"], 98)
 
+    def test_both_boundaries_must_fit(self):
+        calls = spread_calls(rate=47.0)
+        for row in calls:
+            row["event_offset_frame"] += 9
+        self.assertEqual(a.frame_scale(calls)["thirds"]["middle"]["floor_47"]["within_1"], 0)
+
     def test_thirds_are_cut_on_published_seconds(self):
         cut = a.FILE_SECONDS / 3
         self.assertEqual([a.third(s) for s in (0, cut - 0.01, cut + 0.01, 2 * cut + 0.01, 500)],
@@ -164,10 +170,14 @@ class StructureAndLabelTests(unittest.TestCase):
 
 
 class VerdictTests(unittest.TestCase):
-    def report(self, rate, pad=40):
+    def report(self, rate, pad=40, late=25, shift_last_third=0):
         calls = spread_calls(rate=rate, pad=pad)
         # Enough calls near the end of the file to show which scale stays inside it.
-        calls += [event(411.5 + 0.3 * i, 411.6 + 0.3 * i, rate=rate, pad=pad) for i in range(25)]
+        calls += [event(411.5 + 0.3 * i, 411.6 + 0.3 * i, rate=rate, pad=pad) for i in range(late)]
+        for row in calls:
+            if a.third(row["event_onset_sec"]) == 2:
+                row["event_onset_frame"] += shift_last_third
+                row["event_offset_frame"] += shift_last_third
         for row in calls:
             row["context_pad_sec"] = 0.0
         sample = [{**row, "video_container": {"timescale": 48000, "frames": row["n_frames"],
@@ -184,7 +194,7 @@ class VerdictTests(unittest.TestCase):
         self.assertEqual(verdicts["recording_clocks"]["verdict"], "verified")
         pose = verdicts["pose_before_the_call"]
         self.assertTrue(pose["checks"]["every_slot_valid_in_window_95_percent"])
-        self.assertEqual(pose["verdict"], "not verified")  # pipeline not public
+        self.assertEqual(pose["verdict"], "not verified")  # identity uses later frames
         self.assertEqual(verdicts["continuous_call_coverage"]["verdict"], "not verified")
         public = dict.fromkeys(a.DOCUMENTS, True)
         with mock.patch.object(a, "DOCUMENTS", public), \
@@ -201,6 +211,28 @@ class VerdictTests(unittest.TestCase):
             clocks = self.report(47.0)["verdicts"]["recording_clocks"]
         self.assertEqual(clocks["scale_on_the_recording_clock"], "seconds")
         self.assertEqual(clocks["verdict"], "verified")
+
+    def test_each_document_finding_gates_its_verdict(self):
+        for flag, verdict in (("pose_pipeline_described", "pose_before_the_call"),
+                              ("pose_uses_no_later_frame", "pose_before_the_call"),
+                              ("complete_annotation_stated", "continuous_call_coverage")):
+            shown = {**dict.fromkeys(a.DOCUMENTS, True), flag: False}
+            with mock.patch.object(a, "DOCUMENTS", shown), \
+                    mock.patch.dict(a.CARD, {"removed_for_reprojection": 0}):
+                verdicts = self.report(a.RATE)["verdicts"]
+            self.assertEqual(verdicts[verdict]["verdict"], "not verified", flag)
+        with mock.patch.object(a, "DOCUMENTS", dict.fromkeys(a.DOCUMENTS, True)):
+            cover = self.report(a.RATE)["verdicts"]["continuous_call_coverage"]
+        self.assertEqual(cover["verdict"], "not verified")  # 152 known calls are in no bucket
+
+    def test_a_conversion_counts_only_if_one_scale_is_shown_physical(self):
+        with mock.patch.dict(a.DOCUMENTS, {"window_cut_shown": True}):
+            few_late = self.report(47.0, late=3)["verdicts"]["recording_clocks"]
+            drifting = self.report(47.0, shift_last_third=5)["verdicts"]["recording_clocks"]
+        self.assertEqual(few_late["scale_on_the_recording_clock"], "undetermined")
+        self.assertEqual(few_late["verdict"], "not verified")
+        self.assertFalse(drifting["checks"]["best_rule_matches_99.9_percent_in_each_third"])
+        self.assertEqual(drifting["verdict"], "not verified")
 
     def test_short_pose_fails_whatever_the_documents_say(self):
         with mock.patch.object(a, "DOCUMENTS", dict.fromkeys(a.DOCUMENTS, True)):

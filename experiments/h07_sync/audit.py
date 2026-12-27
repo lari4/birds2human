@@ -32,11 +32,16 @@ CARD = {"reviewed": 39_329, "rejected_in_review": 1_768, "overlap": 3_784,
 # Bird names per experiment in metadata.json of songbirdini/v33da at the pinned revision.
 DOCUMENTED_BIRDS = {"juvExpBP01": ["red", "peach", "white", "blue"],
                     "juvExpBP05": ["purple", "red", "yellow", "brown"]}
-# What the public papers and code show. Each entry is argued in README.md.
+# What the public papers and code show, argued in README.md under "Documents".
 DOCUMENTS = {
+    # No public code computes a frame index or cuts a video, pose or radio window.
     "window_cut_shown": False,
-    "pose_pipeline_public": False,
+    # The preprint describes the pose pipeline in its appendix. The code is not public.
+    "pose_pipeline_described": True,
+    # Bird identity uses a centred 1 s window, a 3 s minimum run and the dominant colour
+    # of a track. Cross-view matching is chosen once per event.
     "pose_uses_no_later_frame": False,
+    # The preprint says missed proposals reduce coverage. Raw recordings are not released.
     "complete_annotation_stated": False,
 }
 
@@ -389,7 +394,7 @@ def verdicts(report):
     pose = report["pose_before_call"]["padded"]
     pose_checks = {
         "every_slot_valid_in_window_95_percent": (pose["share_valid_in_window"] or 0) >= 0.95,
-        "pose_pipeline_public": DOCUMENTS["pose_pipeline_public"],
+        "pose_pipeline_described": DOCUMENTS["pose_pipeline_described"],
         "pose_uses_no_later_frame": DOCUMENTS["pose_uses_no_later_frame"],
     }
     cover_checks = {

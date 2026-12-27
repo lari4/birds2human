@@ -90,6 +90,8 @@ The report makes the comparison in step 3 for the treatment coded R. The [card](
 
 ### H07 · after the clocks are checked
 
+[A05](../experiments/h07_sync/) checked them on the S10 release and found none of the three stop criteria verified in BP01 or BP05. The steps below wait for pose from continuous video and a call list of known completeness. BP02 stays sealed.
+
 1. **Synchronize.** Take non-overlapping source segments from the start, middle and end of a recording. Compare audio seconds, frame indices and video timestamps. Confirm that poses cover 800 to 150 ms before the start of A and that smoothing uses no future frames.
 2. **Build the sequence.** Merge repeated references to one call by file, individual and boundaries. For each A with at least two known alternatives, find the first other caller after A ends. Include the episode if that start comes 150–1,000 ms later, the recording is complete and the order is unambiguous.
 3. **Check the feature.** Compute both individual fractions of lateral orientation and the fraction of frames in which they coincide, on the same valid frames. Synchrony is the joint fraction minus the product of the two.

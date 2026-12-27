@@ -60,6 +60,9 @@ def main():
                         help="Fetch missing inputs into --data-dir or ignored data/")
     parser.add_argument("--s08-dir", type=Path,
                         help="Also recount H05 coverage from local S08 MABI files. Never downloads")
+    parser.add_argument("--s10-extract", type=Path,
+                        help="Also rerun the H07 audit on a folder written by "
+                             "experiments/h07_sync/extract.py. Never downloads")
     args = parser.parse_args()
     try:
         verify("h03_alarm")
@@ -70,6 +73,10 @@ def main():
             verify("h05_mabi_coverage", "coverage.py", [args.s08_dir], flags=["-I"])
         else:
             print("Optional H05 MABI coverage requires --s08-dir PATH. See SOURCES.md.")
+        if args.s10_extract:
+            verify("h07_sync", "audit.py", [args.s10_extract], flags=["-I"])
+        else:
+            print("Optional H07 audit requires --s10-extract PATH. See experiments/h07_sync.")
         if args.data_dir or args.download:
             book, trials = inputs(args.data_dir or ROOT / "data", args.download)
             verify("h01_familiarity", args=[book])

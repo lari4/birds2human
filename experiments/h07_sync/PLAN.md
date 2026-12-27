@@ -172,3 +172,7 @@ stays as committed. Later changes go under "After the audit".
 
 Append the dated report, deviations and code revision here or link the
 README. Keep the plan above intact.
+
+2026-12-27 · None of the three criteria is verified in juvExpBP01 or
+juvExpBP05. The report and the deviations are in [README.md](README.md).
+The code is in the commit that adds this line.
