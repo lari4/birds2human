@@ -8,9 +8,10 @@ import json
 import re
 from collections import Counter, defaultdict
 from itertools import permutations
+from math import comb, log2, sqrt
 from pathlib import Path
 from random import Random
-from statistics import mean
+from statistics import mean, pstdev
 
 SOURCE_BLOB = "6b829595ff4b6e76d471e03327e6fe3abb832fd9"
 SEED = 20261225
@@ -18,9 +19,10 @@ TYPES = ("SO", "DC")
 CLASSES = ("Nonrewarded", "Rewarded")
 INITIAL = re.compile(r"SovsSo_(1v1|4v4|8v8_d[12])|DCvsDC_(1v1|4v4|6v6_d[12])")
 RENDITION = re.compile(r"^(So|DC)_Stim_(\d+)_")
+FINAL_DAY = {"SO": "SovsSo_8v8_d2", "DC": "DCvsDC_6v6_d2"}
 # Yu et al., Subjects: one female left out of the song analysis and a different
-# female left out of the distance-call analysis. These are the only listeners
-# absent from SovsSo_8v8_d2 and DCvsDC_6v6_d2 (Condition "None") respectively.
+# female left out of the distance-call analysis. The paper names neither. These
+# IDs are inferred: `final_day_cohorts` lists each as the only absent listener.
 SELECTION_EXCLUSION = {"SO": "XXXBla0054F", "DC": "XXXOra0039F"}
 
 
@@ -83,6 +85,61 @@ def uncertainty(cells, sex, repeats):
             "range": [min(sensitivity), max(sensitivity)] if sensitivity else None,
         },
     }
+
+
+def odds_summary(tables, always_correct):
+    """Geometric mean odds ratio with a 2 SEM interval, as in the authors' notebook.
+
+    Their `stats.py` adds 0.5 to every cell of every table (``always_correct``).
+    The other variant adds it only to a table that contains a zero.
+    """
+    logs = []
+    for table in tables:
+        shift = 0.5 if always_correct or 0 in table else 0
+        a, b, c, d = (cell + shift for cell in table)
+        logs.append(log2(a * d / (b * c)))
+    if not logs:
+        return None
+    center, half = mean(logs), 2 * pstdev(logs) / sqrt(len(logs))
+    # Rounded: the last digits of pstdev differ between Python versions.
+    return {"mean": round(2 ** center, 6),
+            "interval": [round(2 ** (center + sign * half), 6) for sign in (-1, 1)]}
+
+
+def fisher_greater(table):
+    """One-sided Fisher exact p for a higher odds of interruption in column one."""
+    a, b, c, d = table
+    row, column, total = a + b, a + c, a + b + c + d
+    tail = sum(comb(column, k) * comb(total - column, row - k)
+               for k in range(a, min(row, column) + 1))
+    return tail / comb(total, row)
+
+
+def final_day_cohorts(final, sex):
+    """Who took the final-day test behind Fig. 1D, who did not, and its odds ratios.
+
+    ``final`` maps call type and listener to [interrupted nonrewarded, interrupted
+    rewarded, waited nonrewarded, waited rewarded]. The absent listeners are the
+    basis for SELECTION_EXCLUSION.
+    """
+    absent = {kind: sorted(set(sex) - set(final[kind])) for kind in TYPES}
+    result = {}
+    for kind, other in zip(TYPES, reversed(TYPES)):
+        tables = list(final[kind].values())
+        without = [t for s, t in final[kind].items() if s not in absent[other]]
+        result[kind] = {
+            "context": FINAL_DAY[kind],
+            "listeners": len(tables),
+            "absent": [{"listener": s, "sex": sex[s]} for s in absent[kind]],
+            "tables_with_zero": sum(0 in t for t in tables),
+            "significant": sum(fisher_greater(t) < 0.05 / len(tables) for t in tables),
+            "odds_ratio": odds_summary(tables, True),
+            "odds_ratio_zero_tables_only": odds_summary(tables, False),
+            "without_other_absentee": {
+                "listeners": len(without), "odds_ratio": odds_summary(without, True),
+            },
+        }
+    return result
 
 
 def selection_exclusion(cells, sex, drops, repeats):
@@ -149,6 +206,7 @@ def audit(rows, repeats=10_000, drops=None):
     trial_counts = Counter()
     later = Counter()
     first = {}
+    final = {kind: {} for kind in TYPES}
     for row in rows:
         listener, kind = row["Subject"], row["Stimulus Call Type"]
         trial_counts[kind] += 1
@@ -173,6 +231,9 @@ def audit(rows, repeats=10_000, drops=None):
         if listener not in first or time < first[listener][0]:
             first[listener] = (time, kind)
         panels[key].append((time, int(match[2]), filename, row["Interrupt"] == "True"))
+        if row["Test Context"] == FINAL_DAY[kind] and row["Condition"] == "None":
+            table = final[kind].setdefault(listener, [0, 0, 0, 0])
+            table[2 * (row["Interrupt"] == "False") + (label == "Rewarded")] += 1
 
     cells = defaultdict(lambda: [0, 0])
     sizes = Counter()
@@ -222,6 +283,7 @@ def audit(rows, repeats=10_000, drops=None):
         "cells": table,
         "effects": effects,
         "equal_weight_effect": mean(effects.values()) if None not in effects.values() else None,
+        "final_day_cohorts": final_day_cohorts(final, sex),
         "stimulus_selection_exclusion": selection_exclusion(
             cells, sex, SELECTION_EXCLUSION if drops is None else drops, repeats),
         **uncertainty(cells, sex, repeats),
