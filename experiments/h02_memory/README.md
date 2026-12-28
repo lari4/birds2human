@@ -31,7 +31,30 @@ The song change is −1.9 points and the distance-call change is +4.3. We resamp
 
 ## Limits and next step
 
-The original analysis excluded a different female in each modality for stimulus-selection errors. We could not verify the two IDs. Our primary calculation includes all 20 listeners. Across the 90 possible ordered exclusions the mean ranges from −4.2 to +5.1 points. The delayed test includes just two listeners.
+The original analysis excluded a different female in each modality for stimulus-selection errors. Our primary calculation includes all 20 listeners. Across the 90 possible ordered exclusions the mean ranges from −4.2 to +5.1 points. The delayed test includes just two listeners. The two females, reconstructed on 2026-12-28, are listed below. That row does not replace the 20-listener result.
+
+## Original exclusions
+
+Added 2026-12-28. Yu et al., Materials and Methods, Subjects:
+
+> One female subject was excluded from the song memory test analysis due to errors in stimulus selection. A different female subject was excluded from the DC memory test analysis for the same reason, resulting in n = 19 for both the song and DC analysis.
+
+The sentence names neither bird. At the pinned commit, `notebooks/Generate Paper Figures.ipynb` does not name them either. The figure code keeps every subject who has rows with `Condition` `None` in `SovsSo_8v8_d2` or in `DCvsDC_6v6_d2`. Those cohorts have 19 subjects each. `XXXBla0054F` is the only listener missing from the song test. `XXXOra0039F` is the only listener missing from the distance-call test. Both are female, one for each modality. The IDs are therefore inferred from absence. The data do not show the stimulus-selection error itself, and the supplementary PDF was not read.
+
+The target of the check was written down before the odds ratios were calculated. It was Fig. 1D: song OR 15.5 (95% CI 9.9 to 24.4), distance-call OR 8.4 (95% CI 5.6 to 12.9), 19 of 19 song subjects and 18 of 19 distance-call subjects significant. The notebook's own summary on these cohorts is song 15.54 [9.88, 24.43] and distance calls 8.44 [5.55, 12.85], with 19 of 19 and 18 of 19 significant. Those are the figures printed in the saved notebook, and they round to the paper's. `final_day_cohorts` in [reference.json](reference.json) holds the cohorts, the absent listeners and these figures.
+
+The check departs from what was written down in two ways. First, the odds-ratio formula. The written target adds 0.5 only when a table has a zero cell, as the docstring in the authors' `code/stats.py` describes. Their code adds 0.5 to every cell of every table, and the figures above follow the code. None of the 38 tables has a zero cell, so the formula as written applies no correction. It gives song 16.94 [10.50, 27.33] and distance calls 8.60 [5.63, 13.14], and five of the six printed numbers do not match. The change was made after the target was written. It does not affect the two IDs, which come from the cohort rule alone. Second, with the authors' formula one endpoint still fails: the unrounded upper end for distance calls is 12.845, which rounds to 12.8, while the paper prints 12.9, the one-decimal form of the notebook's 12.85. The target was saved to a scratch file five seconds before `TrialData.csv` was downloaded. Both times come from one machine and nobody else saw the order. Dropping `XXXOra0039F` from the song cohort as well leaves 18 birds and a song OR of 14.8, which is not 15.5.
+
+`XXXBla0054F` still has earlier song trials in the file, and `XXXOra0039F` still has earlier distance-call trials. The learning-curve cells in the notebook filter on the whole ladder, so those trials would still enter that curve. Fig. 1D does not use them. Other odd sets were not used to choose this pair. `XXXOra0039F` has three `SovsSo_4v4` trials, both vocalizers nonrewarded, and she stays in the song cohort of 19. `WhiWhi2526M` has 15 song vocalizers on `SovsSo_8v8_d1` and stays in it.
+
+The sensitivity row drops `XXXBla0054F` from songs only and `XXXOra0039F` from distance calls only. It removes 14 analyzed song trials and 10 analyzed distance-call trials, leaving 413 of the 437. Effects below are percentage points. The listener interval resamples all 20 listeners with replacement, seed 20261225, 10,000 draws, then applies the two drops. All 10,000 draws stayed populated. The percentile indices are the same as in the primary interval.
+
+| | Song | Distance call | Equal weight |
+| --- | ---: | ---: | ---: |
+| 20 listeners | −1.9 | +4.3 | +1.2 |
+| Reconstructed exclusion | +0.5 | +7.3 | +3.9 |
+
+The exclusion interval is −24.5 to +31.2 points. It still covers both signs. The 90-pair range above is unchanged. `stimulus_selection_exclusion` in [reference.json](reference.json) holds the proportions.
 
 These histories were selected retrospectively. Listener resampling does not account for variation across vocalizers or training schedules. An extension could match all first encounters with new renditions on prior exposure count and stage, then hold out entire vocalizers. Reusing these trials would remain exploratory.
 
