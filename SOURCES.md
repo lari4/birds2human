@@ -46,6 +46,8 @@ Limits and open checks for S08:
 
 These are leads for specific checks. No full dataset listed below is bundled or treated as a completed independent test. [Dryad reuse terms](https://datadryad.org/help/guides/reuse) describe CC0. File downloads can require sign-in. Review permissions and cite the exact record version before reuse.
 
+The search on 2026-12-28 is written up in [docs/SOURCE_SEARCH_2026-12.md](docs/SOURCE_SEARCH_2026-12.md). S15–S18 are the leads it accepted. No file from those records was read.
+
 | ID | Resource | What to verify first |
 | --- | --- | --- |
 | S02 | D'Amelio et al., [Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.4g8b7) | H01. Link both trials, female familiarity categories, latency and nonresponses. |
@@ -58,6 +60,10 @@ These are leads for specific checks. No full dataset listed below is bundled or 
 | S12 | [Hawai‘i soundscapes](https://zenodo.org/records/7078499) | H05 extension. Some annotations can combine calls less than 0.5 s apart. |
 | S13 | [Southwestern Amazon soundscapes](https://zenodo.org/records/7079124) | H05 extension. A five-second grouping rule complicates comparison with S08 and S12. |
 | S14 | Suzuki et al., [Mendeley Data](https://data.mendeley.com/datasets/r7v96zf5pp/1) | H04 background. Check the stimuli shared across order treatments. CC BY 4.0. |
+| S15 | Ramesh et al., [Western Ghats soundscapes](https://doi.org/10.5281/zenodo.16881041) | H05. Time-frequency boxes, with `annotation.csv` separate from the audio. Count sites and box durations before any plan. Zenodo licence id `cc-by-4.0`. |
+| S16 | Cañas et al., [El Silencio](https://doi.org/10.5281/zenodo.17064353) | H05, below S15. Seven sites. The record says "~15k" boxes. Whether the frequency columns are call edges is not established. Zenodo licence id `cc-by-4.0`. |
+| S17 | Ręk and Magrath, [Scientific Reports](https://doi.org/10.1038/s41598-023-43508-w) | H04. Six timing treatments from one speaker. Open Dataset S1 and check the stimulus key before any plan. The article licence URL is `https://creativecommons.org/licenses/by/4.0`. |
+| S18 | Kumar et al., [Figshare v1](https://doi.org/10.6084/m9.figshare.31989753.v1), [paper](https://doi.org/10.1371/journal.pbio.3003805) | H04 graded species richness, not call order. The information-flow workbook was not opened. Figshare reuse terms are unstated. |
 
 ## Use log
 
@@ -72,6 +78,8 @@ These are leads for specific checks. No full dataset listed below is bundled or 
 2026-12-27 · B04 used S06 version 1 (Figshare record 18007046, Toshitaka Suzuki and Yui Matsumoto), the files `merge_binary.txt` and `merge_proportion.txt` as pinned by A04, to score each of the 16 call sets as withheld. Columns read: `caller_ID`, `trt`, `date`, `call_source`, `2m` and `wing`. `flock_size` and `shrike` enter no model. The article's Supplementary Fig. 1 was used to check the totals per treatment. The R scripts were not run. No file, no row and no outcome of a named set is in Git.
 
 2026-12-27 · A05 used S10 (Maris Basha, Yuhang Wang, Xiaoran Chen, Longbiao Cheng, Luca Yapura, Anja T. Zai, Mathieu Salzmann and Richard Hahnloser; CC BY 4.0) to audit clocks, pose and call coverage for H07. Pinned: `songbirdini/v33da` at revision `d8c4d256864474d1d58810c25ac9c9c4b01d8db2`, `songbirdini/v33da_pp` at `bfbd233f0e83a1dbb7159f0b830f2e3bda16c3d7`, and the 100-event sample of `marisbasha/v33da` at commit `119b59088cba9b4b873a081152d7bb8bacb21f65` (`v33da_sample.parquet`, 856,145 bytes, SHA-256 `03a76b19abae68dc4d17b7c1da73ea067ce908ca2681aa5c5b9dc750caab08f3`). Columns read from 66 shards over HTTP: `id`, `experiment`, `date`, `video_stem`, `bird_name`, `bird_color`, `vocalizer_idx`, `n_frames`, `keypoints_3d`, `audio_path`, `video_path`, the four `event_*` columns, `context_pad_sec` and the `overlap_*` columns. `keypoints_3d` was reduced to validity per frame and slot. Audio, accelerometer, 2D keypoints and radio columns were not read. Rows of juvExpBP02 were dropped as each table was read. From the sample, WAV headers and MP4 containers of 67 events. The shards are pinned by revision; their SHA-256 was not recomputed. The preprint, both cards, the metadata files and the code listing were read for how frames, pose and events were made. For S11 only the Zenodo record and its file names were read.
+
+2026-12-28 · A literature and repository search for published datasets that could carry H03–H07, recorded as S15–S18. Services queried: Europe PMC, OpenAlex, Crossref, DataCite, Zenodo, Figshare, and the DOI handle API. No dataset file, audio, video or archive was downloaded or read. The queries, the rejected records and the checks still to do are in [docs/SOURCE_SEARCH_2026-12.md](docs/SOURCE_SEARCH_2026-12.md). No row was added to the recording register.
 
 Add date, study IDs, versions, original researchers and exact use here with each new analysis. List the units each run read in the [recording register](tools/recording-register.md).
 
