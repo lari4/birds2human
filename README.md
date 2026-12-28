@@ -86,7 +86,7 @@ These are retrospective analyses of published results. The [literature notes](LI
 
 Species A stops singing while C continues. Does B start more readily if C sings outside B's frequency range? Even a strong effect might mean that people annotating the recording can finally hear B.
 
-The question is [H05 · the dawn chorus](theories/current/h05.md). The [coverage audit on MABI](experiments/h05_mabi_coverage/), run A02, counted matched events without scoring a response and found too few: 2 of 24 sites hold five potential pairs in both band conditions. Its frozen stop rule excludes planning a behavioral test of H05 on that dataset. To pick up work, go to the row marked "Start here" in the [experiment log](LOG.md), currently H06. MABI is the development park. ACAD stays sealed for confirmation.
+The question is [H05 · the dawn chorus](theories/current/h05.md). The [coverage audit on MABI](experiments/h05_mabi_coverage/), run A02, counted matched events without scoring a response and found too few: 2 of 24 sites hold five potential pairs in both band conditions. Its frozen stop rule excludes planning a behavioral test of H05 on that dataset. To pick up work, go to the paragraph marked "Start here" under the open tracks in the [experiment log](LOG.md). MABI is the development park. ACAD stays sealed for confirmation.
 
 Other open directions include [call order in Japanese tits](theories/current/h04.md), [timing in a repeated noise experiment](theories/current/h06.md) and [head turns before the next zebra finch call](theories/current/h07.md).
 
