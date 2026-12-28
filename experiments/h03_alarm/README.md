@@ -17,3 +17,42 @@ Fit on 84 Japanese tit trials and score the fixed probabilities on 93 coal tit t
 Some training cells contain zero successes. Adding half a success and half a failure to each original training cell produces 0.1211 for the combination model. An additive logistic model of call and movement fitted with the same smoothing scores 0.1197. See [the full output](reference.json).
 
 **Interpretation.** Movement helps this retrospective forecast. There is little indication that a special interaction is needed on the log-odds scale. Location changes with motion, the studies share a research lineage and only seven conditions occur in both. The scores do not establish a mental image or a translation. See [H03](../../theories/current/h03.md) for a more decisive comparison.
+
+## Published counts 2026-12-28
+
+The 28 cells below were compared with the papers after the counts had been written down from the sources. Japanese tit approaches and trial counts are the fractions in the S04 results text. Coal tit trial counts are the sample sizes printed under the bars in S05 Fig. 2. Coal tit approaches are the bar heights in that figure: each height is within 0.13 percentage points of one integer count, and at least 5 points from the next. The file calls the swinging movement `shrub`. S04 describes that movement as swinging from a low shrub, and S05 Fig. 2 labels it "Swinging on a shrub". No count was changed. This check adds no evidence.
+
+| Cell | Repository | Found | Where | Match |
+| --- | --- | --- | --- | --- |
+| Japanese tit, trunk, snake, approaches | 11 | 11 | S04 results text | yes |
+| Japanese tit, trunk, snake, trials | 12 | 12 | S04 results text | yes |
+| Coal tit, trunk, snake, approaches | 10 | 10 | S05 Fig. 2 bar height | yes |
+| Coal tit, trunk, snake, trials | 13 | 13 | S05 Fig. 2 label | yes |
+| Japanese tit, trunk, general, approaches | 1 | 1 | S04 results text | yes |
+| Japanese tit, trunk, general, trials | 12 | 12 | S04 results text | yes |
+| Coal tit, trunk, general, approaches | 2 | 2 | S05 Fig. 2 bar height | yes |
+| Coal tit, trunk, general, trials | 18 | 18 | S05 Fig. 2 label | yes |
+| Japanese tit, trunk, recruitment, approaches | 2 | 2 | S04 results text | yes |
+| Japanese tit, trunk, recruitment, trials | 12 | 12 | S04 results text | yes |
+| Coal tit, trunk, recruitment, approaches | 2 | 2 | S05 Fig. 2 bar height | yes |
+| Coal tit, trunk, recruitment, trials | 13 | 13 | S05 Fig. 2 label | yes |
+| Japanese tit, ground, snake, approaches | 10 | 10 | S04 results text | yes |
+| Japanese tit, ground, snake, trials | 12 | 12 | S04 results text | yes |
+| Coal tit, ground, snake, approaches | 7 | 7 | S05 Fig. 2 bar height | yes |
+| Coal tit, ground, snake, trials | 13 | 13 | S05 Fig. 2 label | yes |
+| Japanese tit, ground, general, approaches | 0 | 0 | S04 results text | yes |
+| Japanese tit, ground, general, trials | 12 | 12 | S04 results text | yes |
+| Coal tit, ground, general, approaches | 1 | 1 | S05 Fig. 2 bar height | yes |
+| Coal tit, ground, general, trials | 12 | 12 | S05 Fig. 2 label | yes |
+| Japanese tit, shrub, snake, approaches | 1 | 1 | S04 results text | yes |
+| Japanese tit, shrub, snake, trials | 12 | 12 | S04 results text | yes |
+| Coal tit, shrub, snake, approaches | 0 | 0 | S05 Fig. 2 bar height | yes |
+| Coal tit, shrub, snake, trials | 12 | 12 | S05 Fig. 2 label | yes |
+| Japanese tit, shrub, general, approaches | 0 | 0 | S04 results text | yes |
+| Japanese tit, shrub, general, trials | 12 | 12 | S04 results text | yes |
+| Coal tit, shrub, general, approaches | 0 | 0 | S05 Fig. 2 bar height | yes |
+| Coal tit, shrub, general, trials | 12 | 12 | S05 Fig. 2 label | yes |
+
+S04 Fig. 3 states 12 trials in each treatment. S05 Supplement Table S1 fits snake versus general alarm calls and trunk versus ground, and states n = 56, which is the sum of those four coal tit denominators (13 + 18 + 13 + 12).
+
+Recruitment with the stick on the ground, and recruitment with the stick swinging, are not in the file. S04 did not run them: Experiment 2 was two call types by two movements, and the results text gives 0/12 where a tested cell had no approaches. S05 Fig. 2 has the same seven cells and draws the tested zeros on the axis. The S05 methods page was not read, so that paper's own sentence on the two missing cells was not checked. The Mendeley zip was not downloaded. Fig. 2 and Table S1 do not name a stimulus recording, a site, or a flock.
