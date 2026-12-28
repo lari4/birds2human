@@ -20,7 +20,7 @@ Some training cells contain zero successes. Adding half a success and half a fai
 
 ## Published counts 2026-12-28
 
-The 28 cells below were compared with the papers after the counts had been written down from the sources. Japanese tit approaches and trial counts are the fractions in the S04 results text. Coal tit trial counts are the sample sizes printed under the bars in S05 Fig. 2. Coal tit approaches are the bar heights in that figure: each height is within 0.14 percentage points of one integer count, and at least 5 points from the next. The file calls the swinging movement `shrub`. S04 describes that movement as swinging from a low shrub, and S05 Fig. 2 labels it "Swinging on a shrub". No count was changed. This check adds no evidence.
+The 28 cells below were compared with the papers after the counts had been written down from the sources. The task text the checker worked from already gave the two totals and the coal tit trial counts, so only the approach count of each cell was written down without knowing the value in the file. Japanese tit approaches and trial counts are the fractions in the S04 results text. Coal tit trial counts are the sample sizes printed under the bars in S05 Fig. 2. Coal tit approaches are the bar heights in that figure: each height is within 0.14 percentage points of one integer count, and at least 5 points from the next. The file calls the swinging movement `shrub`. S04 describes that movement as swinging from a low shrub, and S05 Fig. 2 labels it "Swinging on a shrub". No count was changed. This check adds no evidence.
 
 | Cell | Repository | Found | Where | Match |
 | --- | --- | --- | --- | --- |
