@@ -18,6 +18,10 @@ TYPES = ("SO", "DC")
 CLASSES = ("Nonrewarded", "Rewarded")
 INITIAL = re.compile(r"SovsSo_(1v1|4v4|8v8_d[12])|DCvsDC_(1v1|4v4|6v6_d[12])")
 RENDITION = re.compile(r"^(So|DC)_Stim_(\d+)_")
+# Yu et al., Subjects: one female left out of the song analysis and a different
+# female left out of the distance-call analysis. These are the only listeners
+# absent from SovsSo_8v8_d2 and DCvsDC_6v6_d2 (Condition "None") respectively.
+SELECTION_EXCLUSION = {"SO": "XXXBla0054F", "DC": "XXXOra0039F"}
 
 
 def load_trials(path):
@@ -58,7 +62,8 @@ def uncertainty(cells, sex, repeats):
     estimates.sort()
     n = len(estimates)
 
-    # The paper excluded one *different* female per modality. IDs are uncertain.
+    # Every ordered pair of females, one dropped from songs and the other from
+    # distance calls. The pair reconstructed from the final-day cohorts is separate.
     females = [s for s in listeners if sex[s] == "F"]
     sensitivity = []
     for omitted in permutations(females, 2):
@@ -80,7 +85,65 @@ def uncertainty(cells, sex, repeats):
     }
 
 
-def audit(rows, repeats=10_000):
+def selection_exclusion(cells, sex, drops, repeats):
+    """Drop one listener from songs and another from distance calls.
+
+    The primary effect is unchanged. ``applied`` is false when either ID is
+    absent, which is the case for invented rows that do not use these birds.
+    The interval resamples the same listener list as the primary bootstrap,
+    then applies the two drops. It uses its own generator so the primary
+    interval does not depend on this row.
+    """
+    missing = [drops[kind] for kind in TYPES if drops[kind] not in sex]
+    block = {
+        "song_subject": drops["SO"],
+        "distance_call_subject": drops["DC"],
+        "applied": not missing,
+        "trials_removed": None,
+        "effects": None,
+        "equal_weight_effect": None,
+        "listener_bootstrap": None,
+    }
+    if missing:
+        return block
+    effects = {}
+    removed = {}
+    for kind in TYPES:
+        drop = drops[kind]
+        listeners = [s for s in sorted(sex) if s != drop]
+        effects[kind] = effect(cells, listeners, kind)
+        removed[kind] = sum(
+            values[0] for (listener, call_type, _, _), values in cells.items()
+            if listener == drop and call_type == kind
+        )
+    block["trials_removed"] = removed
+    block["effects"] = effects
+    if None not in effects.values():
+        block["equal_weight_effect"] = mean(effects.values())
+
+    listeners = sorted(sex)
+    rng = Random(SEED)
+    estimates = []
+    for _ in range(repeats):
+        batch = rng.choices(listeners, k=len(listeners))
+        pair = []
+        for kind in TYPES:
+            kept = [s for s in batch if s != drops[kind]]
+            pair.append(effect(cells, kept, kind))
+        if None not in pair:
+            estimates.append(mean(pair))
+    estimates.sort()
+    n = len(estimates)
+    block["listener_bootstrap"] = {
+        "seed": SEED,
+        "draws": repeats,
+        "valid": n,
+        "interval_95": [estimates[int(q * n)] for q in (0.025, 0.975)] if n else None,
+    }
+    return block
+
+
+def audit(rows, repeats=10_000, drops=None):
     panels = defaultdict(list)
     conditions, sex = {}, {}
     trial_counts = Counter()
@@ -159,6 +222,8 @@ def audit(rows, repeats=10_000):
         "cells": table,
         "effects": effects,
         "equal_weight_effect": mean(effects.values()) if None not in effects.values() else None,
+        "stimulus_selection_exclusion": selection_exclusion(
+            cells, sex, SELECTION_EXCLUSION if drops is None else drops, repeats),
         **uncertainty(cells, sex, repeats),
     }
 

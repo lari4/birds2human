@@ -99,6 +99,29 @@
     "5": 348
   },
   "short_panels": 0,
+  "stimulus_selection_exclusion": {
+    "applied": true,
+    "distance_call_subject": "XXXOra0039F",
+    "effects": {
+      "DC": 0.0730085188289522,
+      "SO": 0.004693138839480332
+    },
+    "equal_weight_effect": 0.03885082883421627,
+    "listener_bootstrap": {
+      "draws": 10000,
+      "interval_95": [
+        -0.24467645358449958,
+        0.311534489294498
+      ],
+      "seed": 20261225,
+      "valid": 10000
+    },
+    "song_subject": "XXXBla0054F",
+    "trials_removed": {
+      "DC": 10,
+      "SO": 14
+    }
+  },
   "trials": 129153,
   "trials_by_type": {
     "DC": 68541,

@@ -69,6 +69,45 @@ class MemoryTest(unittest.TestCase):
         self.assertEqual(result["listener_bootstrap"]["interval_95"], [0.5, 0.5])
         self.assertEqual(result["female_exclusions"], {"valid": 2, "range": [0.5, 0.5]})
 
+    def test_stimulus_selection_exclusion_is_per_modality(self):
+        """Invented listeners. Dropping one bird from songs leaves her distance calls in."""
+        def blocks(subject, interrupt_song, interrupt_dc):
+            rows = []
+            for kind, interrupt_kind in (("SO", interrupt_song), ("DC", interrupt_dc)):
+                for label in ("Rewarded", "Nonrewarded"):
+                    for distinct in (4, 5):
+                        hit = interrupt_kind and label == "Nonrewarded" and distinct == 5
+                        rows += [
+                            dict(row, Subject=subject)
+                            for row in panel(label + str(distinct) + subject, kind, label, distinct, hit)
+                        ]
+            return rows
+
+        rows = (
+            blocks("S", True, True)
+            + blocks("D", False, True)
+            + blocks("K", False, False)
+        )
+        primary = audit(rows, repeats=0)
+        self.assertFalse(primary["stimulus_selection_exclusion"]["applied"])
+        self.assertIsNone(primary["stimulus_selection_exclusion"]["equal_weight_effect"])
+        self.assertEqual(primary["effects"], {"SO": 1 / 3, "DC": 2 / 3})
+        self.assertEqual(primary["equal_weight_effect"], 0.5)
+
+        excluded = audit(rows, repeats=0, drops={"SO": "S", "DC": "D"})
+        block = excluded["stimulus_selection_exclusion"]
+        self.assertTrue(block["applied"])
+        self.assertEqual(block["song_subject"], "S")
+        self.assertEqual(block["distance_call_subject"], "D")
+        self.assertEqual(block["trials_removed"], {"SO": 4, "DC": 4})
+        self.assertEqual(block["effects"], {"SO": 0.0, "DC": 0.5})
+        self.assertEqual(block["equal_weight_effect"], 0.25)
+        self.assertEqual(block["listener_bootstrap"]["valid"], 0)
+        self.assertIsNone(block["listener_bootstrap"]["interval_95"])
+        # The 20-listener-style average stays the primary result.
+        self.assertEqual(excluded["effects"], primary["effects"])
+        self.assertEqual(excluded["equal_weight_effect"], primary["equal_weight_effect"])
+
     def test_class_change_raises(self):
         rows = panel()
         rows[-1]["Stimulus Class"] = "Nonrewarded"
