@@ -289,5 +289,5 @@ pair, the band and the verdict are the same.
 - MABI boxes have now been inspected. Any later test on MABI is exploratory.
 
 Next step under the frozen rule: none for H05 on S08. The first field study
-moves to H06. The row marked "Start here" in the [log](../../LOG.md) says
-where to begin.
+moves to H06. The paragraph marked "Start here" in the [log](../../LOG.md)
+says where to begin.
