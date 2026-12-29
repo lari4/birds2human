@@ -2,6 +2,8 @@
 
 Search for published datasets that could carry the open questions. This note records what was found in landing pages, metadata APIs, record descriptions and open-access article text. No dataset file, audio, video or archive was downloaded or read. No row was added to the [recording register](../tools/recording-register.md). Accepted leads are S15–S18 in [SOURCES.md](../SOURCES.md).
 
+Checked again on 2026-12-29, by a second reader with separate requests: the Zenodo record fields and file lists for S15 and S16, the Crossref entries for S17 and S18, the Figshare record for S18, and the design sentences quoted for S17 and S18 from the Europe PMC full text. All matched this note. The rejected records were not fetched a second time.
+
 S01–S14 were already listed and are not proposed again. S08 stays closed for a behavioural test of H05 by the frozen stop rule in [A02](../experiments/h05_mabi_coverage/README.md). S07, S12 and S13 stay the other H05 leads. S10 and S11 stay the H07 leads; [A05](../experiments/h07_sync/README.md) says what they lack. S06 and S14 stay the H04 leads; [B04](../experiments/h04_transfer/README.md) has already read every S06 outcome. S09 stays the H06 lead.
 
 ## What would beat the last failures
