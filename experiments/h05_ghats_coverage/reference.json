@@ -1,0 +1,922 @@
+{
+ "annotation_header": [
+  "Filename",
+  "Start Time (s)",
+  "End Time (s)",
+  "Low Freq (Hz)",
+  "High Freq (Hz)",
+  "Species eBird Code"
+ ],
+ "attrition": {
+  "clipped_at_300s": 0,
+  "duplicate": 22,
+  "excluding_rows_empty_label": 0,
+  "excluding_rows_end_not_after_start": 761,
+  "excluding_rows_high_not_above_low": 3,
+  "excluding_rows_missing_or_non_numeric_bounds": 0,
+  "excluding_rows_negative_or_non_finite_bounds": 0,
+  "excluding_rows_start_at_or_after_300s": 0,
+  "excluding_rows_wrong_field_count": 0,
+  "kept_boxes": 25510,
+  "kept_recordings": 1038,
+  "label_normalized": 0,
+  "malformed_recordings": 77,
+  "recordings_seen": 1115,
+  "rows": 30324,
+  "rows_in_malformed_recordings": 4792
+ },
+ "filename_extensions": {".flac": 1038},
+ "frequency_unit": "hz",
+ "inputs": {
+  "annotation.csv": {
+   "bytes": 1900854,
+   "md5": "182546495037a4d4fe4c88323a15c32b",
+   "sha256": "32b69e28270bad267ac35af6f11e2cb41c464677e5277b7f8790b5d517e1845b"
+  },
+  "species.csv": {
+   "bytes": 5499,
+   "md5": "36ee4fc9fea4c32dc11be987d7b6c030",
+   "sha256": "88384c9a4bda39a10e1d73ac526c865e684946c00e9c47c1cde0a459fd4ea5db"
+  }
+ },
+ "max_duration_s": "300",
+ "project_verdicts": {"anamalai": "thin", "palani": "thin"},
+ "projects": {
+  "anamalai": {
+   "b_bands": {
+    "crbsun2": {"band_hz": ["4505", "8074"], "isolated_boxes": 888},
+    "grewar3": {"band_hz": ["3524", "8029"], "isolated_boxes": 298},
+    "inbrob1": {"band_hz": ["4907", "5843"], "isolated_boxes": 200},
+    "indwhe1": {"band_hz": ["3122", "4371"], "isolated_boxes": 252},
+    "insbab1": {"band_hz": ["669", "1382"], "isolated_boxes": 353},
+    "lblwar1": {"band_hz": ["3524", "6252"], "isolated_boxes": 658},
+    "mawthr1": {"band_hz": ["5263", "5754"], "isolated_boxes": 1072},
+    "sohmyn1": {"band_hz": ["2319", "5174"], "isolated_boxes": 449},
+    "vehpar1": {"band_hz": ["5843", "8297"], "isolated_boxes": 216},
+    "whcbar1": {"band_hz": ["883", "1472"], "isolated_boxes": 1432}
+   },
+   "candidates": [
+    {"boxes": 1171, "recordings": 97, "species": "mawthr1"},
+    {"boxes": 1583, "recordings": 55, "species": "whcbar1"},
+    {"boxes": 457, "recordings": 51, "species": "sohmyn1"},
+    {"boxes": 237, "recordings": 51, "species": "vehpar1"},
+    {"boxes": 389, "recordings": 42, "species": "insbab1"},
+    {"boxes": 674, "recordings": 41, "species": "lblwar1"},
+    {"boxes": 273, "recordings": 39, "species": "indwhe1"},
+    {"boxes": 975, "recordings": 38, "species": "crbsun2"},
+    {"boxes": 212, "recordings": 37, "species": "inbrob1"},
+    {"boxes": 303, "recordings": 32, "species": "grewar3"}
+   ],
+   "controls": {
+    "band_above_nyquist": {"eligible_ends": 0, "potential_pairs": 0},
+    "clip_boundary_10s": {
+     "a_bouts_in_margins": 227,
+     "a_bouts_in_margins_on_10s": 6,
+     "a_bouts_in_margins_within_0_1s": 13,
+     "artifact_exact_10s": false,
+     "artifact_within_0_1s": false,
+     "eligible_ends_on_10s": {"in_band": 0, "none": 6, "out_of_band": 0},
+     "eligible_ends_on_10s_share": {"in_band": null, "out_of_band": 0.0},
+     "eligible_ends_within_0_1s": {"in_band": 0, "none": 13, "out_of_band": 0},
+     "eligible_ends_within_0_1s_share": {"in_band": null, "out_of_band": 0.0}
+    },
+    "long_boxes_over_5s": {
+     "c_box_over_5s": {"in_band": 0, "out_of_band": 0},
+     "c_box_over_5s_share": {"in_band": null, "out_of_band": 0.0},
+     "project_boxes_over_5s": 105,
+     "project_kept_boxes": 15245,
+     "project_share_over_5s": 0.0069,
+     "threshold_s": "5",
+     "unreadable_200ms": false
+    },
+    "third_species_shifted_120s": {
+     "coupled": true,
+     "eligible_change": {"in_band": null, "out_of_band": -0.429},
+     "eligible_ends": {"in_band": 0, "none": 209, "out_of_band": 8},
+     "potential_pairs": {"in_band": 0, "none": 69, "out_of_band": 0}
+    }
+   },
+   "grid": [
+    ["mawthr1", "whcbar1", 0, 0, 0, 0, 0, 0],
+    ["mawthr1", "sohmyn1", 0, 0, 0, 0, 0, 0],
+    ["mawthr1", "vehpar1", 0, 0, 0, 0, 0, 0],
+    ["mawthr1", "insbab1", 0, 0, 0, 0, 0, 0],
+    ["mawthr1", "lblwar1", 0, 0, 0, 0, 0, 0],
+    ["mawthr1", "indwhe1", 0, 0, 0, 0, 0, 0],
+    ["mawthr1", "crbsun2", 0, 0, 0, 0, 0, 0],
+    ["mawthr1", "inbrob1", 0, 0, 0, 1, 0, 24],
+    ["mawthr1", "grewar3", 0, 0, 0, 0, 0, 0],
+    ["whcbar1", "mawthr1", 0, 0, 0, 0, 0, 0],
+    ["whcbar1", "sohmyn1", 0, 0, 0, 0, 0, 0],
+    ["whcbar1", "vehpar1", 0, 0, 0, 0, 0, 0],
+    ["whcbar1", "insbab1", 0, 0, 0, 2, 0, 11],
+    ["whcbar1", "lblwar1", 0, 0, 0, 0, 0, 0],
+    ["whcbar1", "indwhe1", 0, 0, 0, 0, 0, 0],
+    ["whcbar1", "crbsun2", 0, 0, 0, 0, 0, 0],
+    ["whcbar1", "inbrob1", 0, 0, 0, 0, 0, 0],
+    ["whcbar1", "grewar3", 0, 0, 0, 0, 0, 0],
+    ["sohmyn1", "mawthr1", 0, 0, 0, 0, 1, 2],
+    ["sohmyn1", "whcbar1", 0, 0, 0, 0, 0, 0],
+    ["sohmyn1", "vehpar1", 0, 0, 0, 0, 0, 0],
+    ["sohmyn1", "insbab1", 0, 0, 0, 0, 0, 0],
+    ["sohmyn1", "lblwar1", 0, 0, 0, 0, 1, 3],
+    ["sohmyn1", "indwhe1", 0, 0, 0, 0, 0, 4],
+    ["sohmyn1", "crbsun2", 0, 0, 0, 0, 0, 0],
+    ["sohmyn1", "inbrob1", 0, 0, 0, 0, 1, 3],
+    ["sohmyn1", "grewar3", 0, 0, 0, 0, 0, 2],
+    ["vehpar1", "mawthr1", 0, 0, 0, 0, 0, 2],
+    ["vehpar1", "whcbar1", 0, 0, 0, 0, 0, 0],
+    ["vehpar1", "sohmyn1", 0, 0, 0, 0, 0, 0],
+    ["vehpar1", "insbab1", 0, 0, 0, 0, 0, 0],
+    ["vehpar1", "lblwar1", 0, 0, 0, 0, 0, 0],
+    ["vehpar1", "indwhe1", 0, 0, 0, 0, 0, 0],
+    ["vehpar1", "crbsun2", 0, 0, 0, 0, 0, 2],
+    ["vehpar1", "inbrob1", 0, 0, 0, 0, 0, 1],
+    ["vehpar1", "grewar3", 0, 0, 0, 0, 0, 2],
+    ["insbab1", "mawthr1", 0, 0, 0, 0, 0, 0],
+    ["insbab1", "whcbar1", 0, 0, 0, 0, 0, 12],
+    ["insbab1", "sohmyn1", 0, 0, 0, 0, 0, 0],
+    ["insbab1", "vehpar1", 0, 0, 0, 0, 0, 0],
+    ["insbab1", "lblwar1", 0, 0, 0, 0, 0, 0],
+    ["insbab1", "indwhe1", 0, 0, 0, 0, 0, 0],
+    ["insbab1", "crbsun2", 0, 0, 0, 0, 0, 0],
+    ["insbab1", "inbrob1", 0, 0, 0, 0, 0, 0],
+    ["insbab1", "grewar3", 0, 0, 0, 0, 0, 0],
+    ["lblwar1", "mawthr1", 0, 0, 0, 1, 4, 4],
+    ["lblwar1", "whcbar1", 0, 0, 0, 0, 0, 0],
+    ["lblwar1", "sohmyn1", 0, 0, 0, 1, 1, 3],
+    ["lblwar1", "vehpar1", 0, 0, 0, 0, 0, 2],
+    ["lblwar1", "insbab1", 0, 0, 0, 0, 0, 0],
+    ["lblwar1", "indwhe1", 0, 0, 0, 1, 1, 4],
+    ["lblwar1", "crbsun2", 0, 0, 0, 0, 0, 0],
+    ["lblwar1", "inbrob1", 0, 0, 0, 1, 4, 3],
+    ["lblwar1", "grewar3", 0, 0, 0, 0, 0, 1],
+    ["indwhe1", "mawthr1", 0, 0, 0, 0, 0, 1],
+    ["indwhe1", "whcbar1", 0, 0, 0, 0, 0, 0],
+    ["indwhe1", "sohmyn1", 0, 0, 0, 0, 0, 7],
+    ["indwhe1", "vehpar1", 0, 0, 0, 0, 0, 0],
+    ["indwhe1", "insbab1", 0, 0, 0, 0, 0, 0],
+    ["indwhe1", "lblwar1", 0, 0, 0, 0, 0, 4],
+    ["indwhe1", "crbsun2", 0, 0, 0, 0, 0, 0],
+    ["indwhe1", "inbrob1", 0, 0, 0, 0, 0, 1],
+    ["indwhe1", "grewar3", 0, 0, 0, 0, 0, 0],
+    ["crbsun2", "mawthr1", 0, 0, 0, 2, 0, 15],
+    ["crbsun2", "whcbar1", 0, 0, 0, 0, 0, 0],
+    ["crbsun2", "sohmyn1", 0, 0, 0, 0, 0, 1],
+    ["crbsun2", "vehpar1", 0, 0, 0, 2, 0, 15],
+    ["crbsun2", "insbab1", 0, 0, 0, 0, 0, 0],
+    ["crbsun2", "lblwar1", 0, 0, 0, 2, 0, 10],
+    ["crbsun2", "indwhe1", 0, 0, 0, 0, 0, 1],
+    ["crbsun2", "inbrob1", 0, 0, 0, 3, 0, 16],
+    ["crbsun2", "grewar3", 0, 0, 0, 3, 0, 14],
+    ["inbrob1", "mawthr1", 0, 0, 0, 1, 0, 2],
+    ["inbrob1", "whcbar1", 0, 0, 0, 0, 0, 0],
+    ["inbrob1", "sohmyn1", 0, 0, 0, 0, 0, 0],
+    ["inbrob1", "vehpar1", 0, 0, 0, 0, 0, 0],
+    ["inbrob1", "insbab1", 0, 0, 0, 0, 0, 0],
+    ["inbrob1", "lblwar1", 0, 0, 0, 0, 0, 0],
+    ["inbrob1", "indwhe1", 0, 0, 0, 0, 0, 0],
+    ["inbrob1", "crbsun2", 0, 0, 0, 0, 0, 0],
+    ["inbrob1", "grewar3", 0, 0, 0, 0, 0, 0],
+    ["grewar3", "mawthr1", 0, 0, 1, 0, 3, 0],
+    ["grewar3", "whcbar1", 0, 0, 0, 0, 0, 0],
+    ["grewar3", "sohmyn1", 0, 0, 1, 0, 3, 0],
+    ["grewar3", "vehpar1", 0, 0, 1, 0, 3, 0],
+    ["grewar3", "insbab1", 0, 0, 0, 0, 0, 0],
+    ["grewar3", "lblwar1", 0, 0, 1, 0, 3, 0],
+    ["grewar3", "indwhe1", 0, 0, 0, 0, 1, 0],
+    ["grewar3", "crbsun2", 0, 0, 1, 0, 3, 0],
+    ["grewar3", "inbrob1", 0, 0, 1, 0, 3, 0]
+   ],
+   "grid_columns": [
+    "a",
+    "b",
+    "supporting_sites",
+    "sites_with_both_bands",
+    "pairs_in_band",
+    "pairs_out_of_band",
+    "eligible_in_band",
+    "eligible_out_of_band"
+   ],
+   "leave_one_site_out": {"pairs_in_band": [0, 0], "pairs_out_of_band": [1, 3], "supporting_sites": [0, 0]},
+   "observed": {
+    "bird_labels": 108,
+    "box_duration_s": {
+     "count": 15245,
+     "max": "10.000",
+     "median": "0.500",
+     "min": "0.100",
+     "p25": "0.300",
+     "p75": "0.900",
+     "p90": "1.500",
+     "p95": "2.100"
+    },
+    "boxes_above_16khz": 0,
+    "days": 59,
+    "kept_boxes": 15245,
+    "kept_boxes_over_10s": 0,
+    "kept_boxes_over_2s": 796,
+    "kept_boxes_over_5s": 105,
+    "kept_boxes_over_5s_share": 0.0069,
+    "kept_boxes_over_5s_top_label": ["grtdro1", 13],
+    "kept_boxes_without_species_list_label": 0,
+    "kept_recordings": 755,
+    "labels": 108,
+    "labels_missing_from_species_list": [],
+    "latest_box_end_s": "240.0",
+    "recording_max_end_s": {
+     "count": 755,
+     "max": "240.000",
+     "median": "186.600",
+     "min": "3.300",
+     "p25": "116.100",
+     "p75": "232.250",
+     "p90": "239.200",
+     "p95": "239.700"
+    },
+    "recordings_empty_in_usable_span": 0,
+    "recordings_with_box_past_240s": 0,
+    "same_label_boxes_overlapping": 55,
+    "same_label_gaps_at_least_2s": 6827,
+    "same_label_gaps_under_2s": 7136,
+    "same_label_nonneg_gap_s": {
+     "count": 13963,
+     "max": "189.800",
+     "median": "1.900",
+     "min": "0.000",
+     "p25": "0.800",
+     "p75": "3.900",
+     "p90": "8.200",
+     "p95": "14.200"
+    },
+    "same_label_pairs": 14018,
+    "site_days": 272,
+    "sites": 44
+   },
+   "primary": {
+    "a": "crbsun2",
+    "b": "grewar3",
+    "b_band_hz": ["3524", "8029"],
+    "both_bands": {
+     "eligible": {"days": 0, "site_days": 0, "sites": 0},
+     "paired": {"days": 0, "site_days": 0, "sites": 0}
+    },
+    "eligible_ends": {"in_band": 0, "none": 206, "out_of_band": 14},
+    "eligible_units": {
+     "in_band": {"days": 0, "site_days": 0, "sites": 0},
+     "none": {"days": 19, "site_days": 24, "sites": 15},
+     "out_of_band": {"days": 6, "site_days": 7, "sites": 6}
+    },
+    "files": 755,
+    "input_units": {"days": 59, "site_days": 272, "sites": 44},
+    "paired_units": {
+     "in_band": {"days": 0, "site_days": 0, "sites": 0},
+     "none": {"days": 14, "site_days": 16, "sites": 12},
+     "out_of_band": {"days": 3, "site_days": 3, "sites": 2}
+    },
+    "per_site": [
+     {
+      "days": 5,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 10,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "002"
+     },
+     {
+      "days": 6,
+      "eligible_ends": {"in_band": 0, "none": 40, "out_of_band": 3},
+      "files": 26,
+      "potential_pairs": {"in_band": 0, "none": 11, "out_of_band": 2},
+      "site": "003"
+     },
+     {
+      "days": 7,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 15,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "004"
+     },
+     {
+      "days": 5,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 13,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "005"
+     },
+     {
+      "days": 5,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 12,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "006"
+     },
+     {
+      "days": 5,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 15,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "007"
+     },
+     {
+      "days": 6,
+      "eligible_ends": {"in_band": 0, "none": 10, "out_of_band": 0},
+      "files": 13,
+      "potential_pairs": {"in_band": 0, "none": 3, "out_of_band": 0},
+      "site": "008"
+     },
+     {
+      "days": 10,
+      "eligible_ends": {"in_band": 0, "none": 8, "out_of_band": 0},
+      "files": 22,
+      "potential_pairs": {"in_band": 0, "none": 2, "out_of_band": 0},
+      "site": "009"
+     },
+     {
+      "days": 8,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 18,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "010"
+     },
+     {
+      "days": 4,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 10,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "011"
+     },
+     {
+      "days": 8,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 15,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "012"
+     },
+     {
+      "days": 5,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 13,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "013"
+     },
+     {
+      "days": 8,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 16,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "014"
+     },
+     {
+      "days": 6,
+      "eligible_ends": {"in_band": 0, "none": 1, "out_of_band": 0},
+      "files": 22,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "015"
+     },
+     {
+      "days": 6,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 9,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "016"
+     },
+     {
+      "days": 7,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 25,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "017"
+     },
+     {
+      "days": 5,
+      "eligible_ends": {"in_band": 0, "none": 20, "out_of_band": 4},
+      "files": 23,
+      "potential_pairs": {"in_band": 0, "none": 6, "out_of_band": 0},
+      "site": "018"
+     },
+     {
+      "days": 9,
+      "eligible_ends": {"in_band": 0, "none": 6, "out_of_band": 2},
+      "files": 32,
+      "potential_pairs": {"in_band": 0, "none": 1, "out_of_band": 0},
+      "site": "019"
+     },
+     {
+      "days": 4,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 15,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "020"
+     },
+     {
+      "days": 3,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 7,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "021"
+     },
+     {
+      "days": 8,
+      "eligible_ends": {"in_band": 0, "none": 10, "out_of_band": 1},
+      "files": 23,
+      "potential_pairs": {"in_band": 0, "none": 4, "out_of_band": 0},
+      "site": "022"
+     },
+     {
+      "days": 5,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 12,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "023"
+     },
+     {
+      "days": 5,
+      "eligible_ends": {"in_band": 0, "none": 7, "out_of_band": 3},
+      "files": 14,
+      "potential_pairs": {"in_band": 0, "none": 2, "out_of_band": 1},
+      "site": "024"
+     },
+     {
+      "days": 5,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 14,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "025"
+     },
+     {
+      "days": 5,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 17,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "026"
+     },
+     {
+      "days": 7,
+      "eligible_ends": {"in_band": 0, "none": 23, "out_of_band": 0},
+      "files": 20,
+      "potential_pairs": {"in_band": 0, "none": 9, "out_of_band": 0},
+      "site": "027"
+     },
+     {
+      "days": 8,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 19,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "028"
+     },
+     {
+      "days": 6,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 22,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "029"
+     },
+     {
+      "days": 5,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 11,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "030"
+     },
+     {
+      "days": 6,
+      "eligible_ends": {"in_band": 0, "none": 2, "out_of_band": 0},
+      "files": 21,
+      "potential_pairs": {"in_band": 0, "none": 1, "out_of_band": 0},
+      "site": "031"
+     },
+     {
+      "days": 6,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 16,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "032"
+     },
+     {
+      "days": 7,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 21,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "033"
+     },
+     {
+      "days": 6,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 24,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "034"
+     },
+     {
+      "days": 6,
+      "eligible_ends": {"in_band": 0, "none": 53, "out_of_band": 0},
+      "files": 18,
+      "potential_pairs": {"in_band": 0, "none": 17, "out_of_band": 0},
+      "site": "035"
+     },
+     {
+      "days": 6,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 19,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "036"
+     },
+     {
+      "days": 7,
+      "eligible_ends": {"in_band": 0, "none": 13, "out_of_band": 0},
+      "files": 18,
+      "potential_pairs": {"in_band": 0, "none": 7, "out_of_band": 0},
+      "site": "037"
+     },
+     {
+      "days": 5,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 16,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "038"
+     },
+     {
+      "days": 5,
+      "eligible_ends": {"in_band": 0, "none": 11, "out_of_band": 0},
+      "files": 15,
+      "potential_pairs": {"in_band": 0, "none": 4, "out_of_band": 0},
+      "site": "039"
+     },
+     {
+      "days": 7,
+      "eligible_ends": {"in_band": 0, "none": 1, "out_of_band": 0},
+      "files": 18,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "040"
+     },
+     {
+      "days": 6,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 7,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "041"
+     },
+     {
+      "days": 8,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 21,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "042"
+     },
+     {
+      "days": 5,
+      "eligible_ends": {"in_band": 0, "none": 1, "out_of_band": 1},
+      "files": 16,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "043"
+     },
+     {
+      "days": 10,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 31,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "044"
+     },
+     {
+      "days": 6,
+      "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "files": 11,
+      "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+      "site": "045"
+     }
+    ],
+    "potential_pairs": {"in_band": 0, "none": 67, "out_of_band": 3},
+    "project": "anamalai"
+   },
+   "primary_funnel": {
+    "a_bouts": 232,
+    "cover_half_of_b_band": 229,
+    "dropped_partial_overlap": 2,
+    "dropped_several_other_boxes": 2,
+    "inside_recording_margins": 224,
+    "no_b_in_last_2s": 224,
+    "none": 206,
+    "out_of_band": 14
+   },
+   "primary_summary": {
+    "eligible_ends": {"in_band": 0, "none": 206, "out_of_band": 14},
+    "largest_site_share": {"in_band": null, "out_of_band": 0.667},
+    "potential_pairs": {"in_band": 0, "none": 67, "out_of_band": 3},
+    "sites_with_both_bands": 0,
+    "supporting_sites": 0
+   },
+   "verdict": "thin",
+   "without_largest_site": {
+    "both_bands": {
+     "eligible": {"days": 0, "site_days": 0, "sites": 0},
+     "paired": {"days": 0, "site_days": 0, "sites": 0}
+    },
+    "eligible_ends": {"in_band": 0, "none": 166, "out_of_band": 11},
+    "eligible_units": {
+     "in_band": {"days": 0, "site_days": 0, "sites": 0},
+     "none": {"days": 17, "site_days": 20, "sites": 14},
+     "out_of_band": {"days": 4, "site_days": 5, "sites": 5}
+    },
+    "largest_site_share": {"in_band": null, "out_of_band": 1.0},
+    "paired_units": {
+     "in_band": {"days": 0, "site_days": 0, "sites": 0},
+     "none": {"days": 12, "site_days": 13, "sites": 11},
+     "out_of_band": {"days": 1, "site_days": 1, "sites": 1}
+    },
+    "potential_pairs": {"in_band": 0, "none": 56, "out_of_band": 1},
+    "site": "003",
+    "sites_with_both_bands": 0,
+    "supporting_sites": 0
+   }
+  },
+  "palani": {
+   "b_bands": {
+    "barfly1": {"band_hz": ["3797", "7433"], "isolated_boxes": 630},
+    "grejun2": {"band_hz": ["822", "1768"], "isolated_boxes": 108},
+    "grewar3": {"band_hz": ["3416", "8030"], "isolated_boxes": 274},
+    "gyhcaf1": {"band_hz": ["2966", "4866"], "isolated_boxes": 3780},
+    "insbab1": {"band_hz": ["602", "1233"], "isolated_boxes": 158},
+    "kerlau2": {"band_hz": ["1165", "2389"], "isolated_boxes": 213},
+    "lblwar1": {"band_hz": ["3500", "6241"], "isolated_boxes": 292},
+    "rewbul": {"band_hz": ["1965", "4188"], "isolated_boxes": 3231},
+    "sqtbul1": {"band_hz": ["2205", "5370"], "isolated_boxes": 188},
+    "whbsho3": {"band_hz": ["2130", "7259"], "isolated_boxes": 52}
+   },
+   "candidates": [
+    {"boxes": 4262, "recordings": 141, "species": "gyhcaf1"},
+    {"boxes": 3515, "recordings": 136, "species": "rewbul"},
+    {"boxes": 696, "recordings": 85, "species": "barfly1"},
+    {"boxes": 285, "recordings": 63, "species": "kerlau2"},
+    {"boxes": 298, "recordings": 31, "species": "lblwar1"},
+    {"boxes": 373, "recordings": 19, "species": "grewar3"},
+    {"boxes": 164, "recordings": 15, "species": "grejun2"},
+    {"boxes": 210, "recordings": 13, "species": "insbab1"},
+    {"boxes": 54, "recordings": 13, "species": "whbsho3"},
+    {"boxes": 203, "recordings": 11, "species": "sqtbul1"}
+   ],
+   "controls": {
+    "band_above_nyquist": {"eligible_ends": 0, "potential_pairs": 0},
+    "clip_boundary_10s": {
+     "a_bouts_in_margins": 2423,
+     "a_bouts_in_margins_on_10s": 20,
+     "a_bouts_in_margins_within_0_1s": 66,
+     "artifact_exact_10s": false,
+     "artifact_within_0_1s": false,
+     "eligible_ends_on_10s": {"in_band": 0, "none": 12, "out_of_band": 0},
+     "eligible_ends_on_10s_share": {"in_band": 0.0, "out_of_band": 0.0},
+     "eligible_ends_within_0_1s": {"in_band": 1, "none": 39, "out_of_band": 1},
+     "eligible_ends_within_0_1s_share": {"in_band": 0.0526, "out_of_band": 0.0179}
+    },
+    "long_boxes_over_5s": {
+     "c_box_over_5s": {"in_band": 0, "out_of_band": 0},
+     "c_box_over_5s_share": {"in_band": 0.0, "out_of_band": 0.0},
+     "project_boxes_over_5s": 6,
+     "project_kept_boxes": 10265,
+     "project_share_over_5s": 0.0006,
+     "threshold_s": "5",
+     "unreadable_200ms": false
+    },
+    "third_species_shifted_120s": {
+     "coupled": true,
+     "eligible_change": {"in_band": 1.0, "out_of_band": 0.143},
+     "eligible_ends": {"in_band": 38, "none": 1221, "out_of_band": 64},
+     "potential_pairs": {"in_band": 1, "none": 220, "out_of_band": 8}
+    }
+   },
+   "grid": [
+    ["gyhcaf1", "rewbul", 0, 0, 0, 2, 2, 39],
+    ["gyhcaf1", "barfly1", 0, 0, 0, 1, 2, 27],
+    ["gyhcaf1", "kerlau2", 0, 0, 0, 0, 0, 0],
+    ["gyhcaf1", "lblwar1", 0, 1, 1, 2, 19, 56],
+    ["gyhcaf1", "grewar3", 0, 0, 0, 1, 4, 24],
+    ["gyhcaf1", "grejun2", 0, 0, 0, 0, 0, 0],
+    ["gyhcaf1", "insbab1", 0, 0, 0, 0, 0, 0],
+    ["gyhcaf1", "whbsho3", 0, 0, 0, 0, 8, 16],
+    ["gyhcaf1", "sqtbul1", 0, 0, 0, 2, 10, 44],
+    ["rewbul", "gyhcaf1", 0, 0, 0, 0, 0, 2],
+    ["rewbul", "barfly1", 0, 0, 0, 0, 0, 0],
+    ["rewbul", "kerlau2", 0, 0, 0, 4, 0, 53],
+    ["rewbul", "lblwar1", 0, 0, 0, 0, 1, 1],
+    ["rewbul", "grewar3", 0, 0, 0, 0, 0, 0],
+    ["rewbul", "grejun2", 0, 0, 0, 0, 0, 4],
+    ["rewbul", "insbab1", 0, 0, 0, 0, 0, 0],
+    ["rewbul", "whbsho3", 0, 0, 0, 0, 1, 1],
+    ["rewbul", "sqtbul1", 0, 0, 0, 0, 12, 3],
+    ["barfly1", "gyhcaf1", 0, 0, 0, 0, 1, 2],
+    ["barfly1", "rewbul", 0, 0, 0, 0, 0, 0],
+    ["barfly1", "kerlau2", 0, 0, 0, 0, 0, 0],
+    ["barfly1", "lblwar1", 0, 0, 0, 0, 5, 11],
+    ["barfly1", "grewar3", 0, 0, 0, 0, 2, 12],
+    ["barfly1", "grejun2", 0, 0, 0, 0, 0, 0],
+    ["barfly1", "insbab1", 0, 0, 0, 0, 0, 0],
+    ["barfly1", "whbsho3", 0, 0, 0, 0, 3, 6],
+    ["barfly1", "sqtbul1", 0, 0, 0, 0, 2, 4],
+    ["kerlau2", "gyhcaf1", 0, 0, 0, 0, 0, 0],
+    ["kerlau2", "rewbul", 0, 0, 0, 0, 0, 0],
+    ["kerlau2", "barfly1", 0, 0, 0, 0, 0, 0],
+    ["kerlau2", "lblwar1", 0, 0, 0, 0, 0, 0],
+    ["kerlau2", "grewar3", 0, 0, 0, 0, 0, 0],
+    ["kerlau2", "grejun2", 0, 0, 0, 1, 0, 14],
+    ["kerlau2", "insbab1", 0, 0, 0, 0, 0, 1],
+    ["kerlau2", "whbsho3", 0, 0, 0, 0, 0, 0],
+    ["kerlau2", "sqtbul1", 0, 0, 0, 0, 0, 0],
+    ["lblwar1", "gyhcaf1", 0, 0, 0, 0, 2, 0],
+    ["lblwar1", "rewbul", 0, 0, 0, 0, 0, 0],
+    ["lblwar1", "barfly1", 0, 0, 0, 0, 1, 0],
+    ["lblwar1", "kerlau2", 0, 0, 0, 0, 0, 0],
+    ["lblwar1", "grewar3", 0, 0, 0, 0, 0, 0],
+    ["lblwar1", "grejun2", 0, 0, 0, 0, 0, 0],
+    ["lblwar1", "insbab1", 0, 0, 0, 0, 0, 0],
+    ["lblwar1", "whbsho3", 0, 0, 0, 0, 2, 0],
+    ["lblwar1", "sqtbul1", 0, 0, 0, 0, 2, 0],
+    ["grewar3", "gyhcaf1", 0, 0, 0, 0, 0, 1],
+    ["grewar3", "rewbul", 0, 0, 0, 0, 0, 0],
+    ["grewar3", "barfly1", 0, 0, 0, 1, 0, 10],
+    ["grewar3", "kerlau2", 0, 0, 0, 0, 0, 0],
+    ["grewar3", "lblwar1", 0, 0, 0, 0, 2, 10],
+    ["grewar3", "grejun2", 0, 0, 0, 0, 0, 0],
+    ["grewar3", "insbab1", 0, 0, 0, 0, 0, 0],
+    ["grewar3", "whbsho3", 0, 0, 0, 0, 1, 1],
+    ["grewar3", "sqtbul1", 0, 0, 0, 0, 3, 0],
+    ["grejun2", "gyhcaf1", 0, 0, 0, 0, 0, 0],
+    ["grejun2", "rewbul", 0, 0, 0, 0, 0, 0],
+    ["grejun2", "barfly1", 0, 0, 0, 0, 0, 0],
+    ["grejun2", "kerlau2", 0, 0, 0, 0, 0, 4],
+    ["grejun2", "lblwar1", 0, 0, 0, 0, 0, 0],
+    ["grejun2", "grewar3", 0, 0, 0, 0, 0, 0],
+    ["grejun2", "insbab1", 0, 0, 0, 0, 0, 16],
+    ["grejun2", "whbsho3", 0, 0, 0, 0, 0, 0],
+    ["grejun2", "sqtbul1", 0, 0, 0, 0, 0, 0],
+    ["insbab1", "gyhcaf1", 0, 0, 0, 0, 0, 0],
+    ["insbab1", "rewbul", 0, 0, 0, 0, 0, 0],
+    ["insbab1", "barfly1", 0, 0, 0, 0, 0, 0],
+    ["insbab1", "kerlau2", 0, 0, 0, 0, 0, 2],
+    ["insbab1", "lblwar1", 0, 0, 0, 0, 0, 0],
+    ["insbab1", "grewar3", 0, 0, 0, 0, 0, 0],
+    ["insbab1", "grejun2", 0, 0, 0, 0, 0, 3],
+    ["insbab1", "whbsho3", 0, 0, 0, 0, 0, 0],
+    ["insbab1", "sqtbul1", 0, 0, 0, 0, 0, 0],
+    ["whbsho3", "gyhcaf1", 0, 0, 0, 0, 0, 0],
+    ["whbsho3", "rewbul", 0, 0, 0, 0, 1, 0],
+    ["whbsho3", "barfly1", 0, 0, 0, 0, 0, 0],
+    ["whbsho3", "kerlau2", 0, 0, 0, 0, 0, 0],
+    ["whbsho3", "lblwar1", 0, 0, 0, 0, 0, 0],
+    ["whbsho3", "grewar3", 0, 0, 0, 0, 0, 0],
+    ["whbsho3", "grejun2", 0, 0, 0, 0, 0, 0],
+    ["whbsho3", "insbab1", 0, 0, 0, 0, 0, 0],
+    ["whbsho3", "sqtbul1", 0, 0, 0, 0, 0, 0],
+    ["sqtbul1", "gyhcaf1", 0, 0, 0, 0, 0, 1],
+    ["sqtbul1", "rewbul", 0, 0, 0, 0, 0, 0],
+    ["sqtbul1", "barfly1", 0, 0, 0, 0, 0, 1],
+    ["sqtbul1", "kerlau2", 0, 0, 0, 0, 0, 0],
+    ["sqtbul1", "lblwar1", 0, 0, 0, 0, 0, 2],
+    ["sqtbul1", "grewar3", 0, 0, 0, 0, 0, 0],
+    ["sqtbul1", "grejun2", 0, 0, 0, 0, 0, 0],
+    ["sqtbul1", "insbab1", 0, 0, 0, 0, 0, 0],
+    ["sqtbul1", "whbsho3", 0, 0, 0, 0, 0, 0]
+   ],
+   "grid_columns": [
+    "a",
+    "b",
+    "supporting_sites",
+    "sites_with_both_bands",
+    "pairs_in_band",
+    "pairs_out_of_band",
+    "eligible_in_band",
+    "eligible_out_of_band"
+   ],
+   "leave_one_site_out": {"pairs_in_band": [0, 0], "pairs_out_of_band": [0, 0], "supporting_sites": [0, 0]},
+   "observed": {
+    "bird_labels": 14,
+    "box_duration_s": {
+     "count": 10265,
+     "max": "12.000",
+     "median": "0.800",
+     "min": "0.100",
+     "p25": "0.700",
+     "p75": "1.000",
+     "p90": "1.200",
+     "p95": "1.700"
+    },
+    "boxes_above_16khz": 0,
+    "days": 7,
+    "exceeds_11_arus": false,
+    "kept_boxes": 10265,
+    "kept_boxes_over_10s": 3,
+    "kept_boxes_over_2s": 210,
+    "kept_boxes_over_5s": 6,
+    "kept_boxes_over_5s_share": 0.0006,
+    "kept_boxes_over_5s_top_label": ["????", 4],
+    "kept_boxes_without_species_list_label": 20,
+    "kept_recordings": 283,
+    "labels": 15,
+    "labels_missing_from_species_list": ["????"],
+    "latest_box_end_s": "300.0",
+    "recording_max_end_s": {
+     "count": 283,
+     "max": "300.000",
+     "median": "281.100",
+     "min": "2.400",
+     "p25": "197.300",
+     "p75": "297.800",
+     "p90": "299.100",
+     "p95": "299.700"
+    },
+    "recordings_empty_in_usable_span": 0,
+    "recordings_with_box_past_240s": 181,
+    "same_label_boxes_overlapping": 43,
+    "same_label_gaps_at_least_2s": 6422,
+    "same_label_gaps_under_2s": 3250,
+    "same_label_nonneg_gap_s": {
+     "count": 9672,
+     "max": "265.100",
+     "median": "3.000",
+     "min": "0.000",
+     "p25": "1.500",
+     "p75": "5.700",
+     "p90": "11.900",
+     "p95": "21.000"
+    },
+    "same_label_pairs": 9715,
+    "site_days": 7,
+    "sites": 1
+   },
+   "primary": {
+    "a": "gyhcaf1",
+    "b": "lblwar1",
+    "b_band_hz": ["3500", "6241"],
+    "both_bands": {
+     "eligible": {"days": 4, "site_days": 4, "sites": 1},
+     "paired": {"days": 1, "site_days": 1, "sites": 1}
+    },
+    "eligible_ends": {"in_band": 19, "none": 1261, "out_of_band": 56},
+    "eligible_units": {
+     "in_band": {"days": 4, "site_days": 4, "sites": 1},
+     "none": {"days": 7, "site_days": 7, "sites": 1},
+     "out_of_band": {"days": 5, "site_days": 5, "sites": 1}
+    },
+    "files": 283,
+    "input_units": {"days": 7, "site_days": 7, "sites": 1},
+    "paired_units": {
+     "in_band": {"days": 1, "site_days": 1, "sites": 1},
+     "none": {"days": 5, "site_days": 5, "sites": 1},
+     "out_of_band": {"days": 2, "site_days": 2, "sites": 1}
+    },
+    "per_site": [
+     {
+      "days": 7,
+      "eligible_ends": {"in_band": 19, "none": 1261, "out_of_band": 56},
+      "files": 283,
+      "potential_pairs": {"in_band": 1, "none": 228, "out_of_band": 2},
+      "site": "001"
+     }
+    ],
+    "potential_pairs": {"in_band": 1, "none": 228, "out_of_band": 2},
+    "project": "palani"
+   },
+   "primary_funnel": {
+    "a_bouts": 2463,
+    "cover_half_of_b_band": 1378,
+    "dropped_partial_overlap": 10,
+    "dropped_several_other_boxes": 3,
+    "in_band": 19,
+    "inside_recording_margins": 1350,
+    "no_b_in_last_2s": 1349,
+    "none": 1261,
+    "out_of_band": 56
+   },
+   "primary_summary": {
+    "eligible_ends": {"in_band": 19, "none": 1261, "out_of_band": 56},
+    "largest_site_share": {"in_band": 1.0, "out_of_band": 1.0},
+    "potential_pairs": {"in_band": 1, "none": 228, "out_of_band": 2},
+    "sites_with_both_bands": 1,
+    "supporting_sites": 0
+   },
+   "verdict": "thin",
+   "without_largest_site": {
+    "both_bands": {
+     "eligible": {"days": 0, "site_days": 0, "sites": 0},
+     "paired": {"days": 0, "site_days": 0, "sites": 0}
+    },
+    "eligible_ends": {"in_band": 0, "none": 0, "out_of_band": 0},
+    "eligible_units": {
+     "in_band": {"days": 0, "site_days": 0, "sites": 0},
+     "none": {"days": 0, "site_days": 0, "sites": 0},
+     "out_of_band": {"days": 0, "site_days": 0, "sites": 0}
+    },
+    "largest_site_share": {"in_band": null, "out_of_band": null},
+    "paired_units": {
+     "in_band": {"days": 0, "site_days": 0, "sites": 0},
+     "none": {"days": 0, "site_days": 0, "sites": 0},
+     "out_of_band": {"days": 0, "site_days": 0, "sites": 0}
+    },
+    "potential_pairs": {"in_band": 0, "none": 0, "out_of_band": 0},
+    "site": "001",
+    "sites_with_both_bands": 0,
+    "supporting_sites": 0
+   }
+  }
+ },
+ "source": "S15 Zenodo 16881041 Western Ghats",
+ "species_header": ["Species eBird Code", "Scientific Name", "Common Name"],
+ "usable_span_s": "240"
+}

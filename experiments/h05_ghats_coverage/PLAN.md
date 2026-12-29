@@ -326,3 +326,5 @@ committed. Later changes go under "After scoring".
   of this plan will be cited in the stage 2 report.
 
 ## After scoring
+
+2026-12-29 · Verdicts: thin for anamalai and thin for palani. The report and results are in [README.md](README.md), run with the frozen code in `4d16bdd`.
