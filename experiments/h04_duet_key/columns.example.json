@@ -1,0 +1,55 @@
+{
+  "file": {
+    "name": "invented_example.xlsx",
+    "bytes": 12345,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "trial_sheet": "Trials",
+  "columns": {
+    "pair_code": "design",
+    "trial_date": "design",
+    "park": "design",
+    "timing_treatment": "design",
+    "lag_variant": "design",
+    "lead_sex": "design",
+    "lead_motif": "design",
+    "exemplar_source": "design",
+    "speaker_distance_m": "observed covariate",
+    "male_initiations": "outcome",
+    "female_initiations": "outcome",
+    "pair_duets": "outcome"
+  },
+  "roles": {
+    "unit_key": "pair_code",
+    "treatment": "timing_treatment",
+    "variant": "lag_variant",
+    "source_ids": ["exemplar_source"],
+    "starting_sex": "lead_sex",
+    "starting_note": "lead_motif",
+    "date": "trial_date",
+    "site": "park",
+    "territory": null
+  },
+  "treatment_map": {
+    "control": "regular_normal",
+    "slow": "regular_slow",
+    "offset": "regular_offset",
+    "one_irreg": "single_irregular",
+    "both_irreg": "both_irregular",
+    "overlap": "fully_irregular"
+  },
+  "variant_map": {
+    "regular_offset": {
+      "closer_start": "closer_initiated",
+      "further_start": "further_initiated"
+    },
+    "single_irregular": {
+      "initiator_reg": "initiator_regular",
+      "responder_reg": "responder_regular"
+    },
+    "both_irregular": {
+      "no_lag": "without_lag",
+      "with_lag": "with_lag"
+    }
+  }
+}
