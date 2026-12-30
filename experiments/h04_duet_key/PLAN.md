@@ -318,3 +318,5 @@ Columns sorted from these names and the Methods, in [columns.json](columns.json)
 There is no column for a variant, a source recording, a starting sex or note, a date, a site or a territory. `treatment_map` is null because no treatment label has been seen.
 
 What follows from the layout alone: 288 data rows is not 144, so condition 2 of the frozen rule fails and the verdict of pass 2 will be no-go whatever the design columns hold. The plan named this case in advance ("two rows per pair for male and female initiations") and says to record it and write a separate plan before going further. Pass 2 is still run, for the design counts. The rule is not changed.
+
+2026-12-30 · Verdict: **no-go** under the frozen rule (conditions 2, 3, 5 and 7 failed on 288 data rows, two per pair; post hoc pair-level check also shows `pair` is a running number `1..144` in row order, failing condition 5). See [README.md](README.md).

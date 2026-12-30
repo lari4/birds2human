@@ -771,3 +771,155 @@ class ReviewerAddedTests(unittest.TestCase):
                 report = inventory.run_audit(raw, "invented.xlsx", make_config(raw))
                 self.assertEqual(report["design_counts"]["source_sharing"]["independent_groups"], groups)
                 self.assertEqual(report["verdict"]["verdict"], expected)
+
+
+class PostHocTwoRowsPerPairTests(unittest.TestCase):
+    """Tests for experiments/h04_duet_key/post_hoc.py on invented two-rows-per-pair workbooks."""
+
+    def _build_two_row_workbook(
+        self,
+        *,
+        layout="repeated_blocks",
+        pair_label_fn=lambda i: i,
+        outcome_val=SENTINEL_NUM,
+        inconsistent_pair=None,
+    ):
+        header = ["treatment", "pair", "sex", "duet/pair", "song/individual"]
+        raw_labels = [raw for raw, _, _ in RAW_TREATMENTS]
+        pairs = []
+        idx = 0
+        for trt in raw_labels:
+            for _ in range(24):
+                idx += 1
+                pairs.append((trt, pair_label_fn(idx)))
+
+        sheet_rows = [header]
+        if layout == "repeated_blocks":
+            for sex in ("male", "female"):
+                for p_idx, (trt, pid) in enumerate(pairs, 1):
+                    row_trt = "other_trt" if (inconsistent_pair == p_idx and sex == "female") else trt
+                    duet_cell = outcome_val if sex == "male" else None
+                    sheet_rows.append([row_trt, pid, sex, duet_cell, outcome_val])
+        elif layout == "contiguous":
+            for p_idx, (trt, pid) in enumerate(pairs, 1):
+                sheet_rows.append([trt, pid, "male", outcome_val, outcome_val])
+                row_trt = "other_trt" if inconsistent_pair == p_idx else trt
+                sheet_rows.append([row_trt, pid, "female", None, outcome_val])
+        else:
+            raise ValueError(layout)
+
+        raw = build_xlsx([("DatasetS1", sheet_rows)])
+        cfg = {
+            "file": {
+                "name": "invented_two_rows.xlsx",
+                "bytes": len(raw),
+                "sha256": hashlib.sha256(raw).hexdigest(),
+            },
+            "trial_sheet": "DatasetS1",
+            "columns": {
+                "treatment": "design",
+                "pair": "design",
+                "sex": "design",
+                "duet/pair": "outcome",
+                "song/individual": "outcome",
+            },
+            "roles": {
+                "unit_key": "pair",
+                "treatment": "treatment",
+                "variant": None,
+                "source_ids": [],
+                "starting_sex": None,
+                "starting_note": None,
+                "date": None,
+                "site": None,
+                "territory": None,
+            },
+            "treatment_map": None,
+            "variant_map": None,
+        }
+        return raw, cfg
+
+    def test_post_hoc_two_rows_per_pair_and_sentinel_exclusion(self):
+        from experiments.h04_duet_key import post_hoc
+
+        for label, sentinel in (("numeric", SENTINEL_NUM), ("text", SENTINEL_TEXT)):
+            with self.subTest(label):
+                raw, cfg = self._build_two_row_workbook(
+                    layout="repeated_blocks",
+                    outcome_val=sentinel,
+                )
+                with mock.patch.object(
+                    inventory, "_read_design_rows", wraps=inventory._read_design_rows
+                ) as spy:
+                    report = post_hoc.run_post_hoc(raw, "invented_two_rows.xlsx", cfg)
+                self.assertEqual(spy.call_count, 1)
+
+                self.assertTrue(report["post_hoc"])
+                self.assertTrue(report["added_after_verdict"])
+                self.assertEqual(report["frozen_verdict"], "no_go")
+                self.assertEqual(report["rows"], 288)
+
+                ps = report["pair_summary"]
+                self.assertEqual(ps["distinct_pairs"], 144)
+                self.assertEqual(ps["rows_per_pair"]["distribution"], {"2": 144})
+                self.assertTrue(ps["rows_per_pair"]["all_pairs_have_two_rows"])
+                self.assertEqual(ps["sex_values_per_pair"]["sex_set_counts"], {"female,male": 144})
+                self.assertTrue(ps["treatment_constant_within_pair"])
+                self.assertTrue(ps["pair_identifiers"]["exact_integers_1_to_N"])
+                self.assertTrue(ps["pair_identifiers"]["first_appearance_order_is_1_to_N"])
+                self.assertTrue(ps["pair_identifiers"]["first_appearance_is_running_number"])
+                self.assertTrue(ps["pair_identifiers"]["repeated_1_to_N_blocks"])
+                self.assertFalse(ps["pair_identifiers"]["contiguous_1_to_N"])
+                self.assertEqual(ps["pair_identifiers"]["row_order_pattern"], "repeated_1_to_N_blocks")
+                self.assertEqual(len(ps["pairs_per_raw_treatment"]), 6)
+                self.assertTrue(all(v == 24 for v in ps["pairs_per_raw_treatment"].values()))
+                for counts in ps["rows_per_treatment_by_sex"].values():
+                    self.assertEqual(counts, {"female": 24, "male": 24})
+
+                conds = report["pair_unit_conditions_3_to_7"]
+                self.assertTrue(conds["descriptive_only"])
+                self.assertTrue(conds["condition_3_treatments"]["matches_six_of_24_pairs"])
+                self.assertEqual(conds["condition_4_split_treatment_variants"]["status"], "not_identifiable")
+                self.assertEqual(conds["condition_5_unit_key"]["status"], "running_number_only")
+                self.assertEqual(conds["condition_6_source_recordings"]["status"], "not_checkable")
+
+                dumped = inventory.dump(report)
+                self.assertNotIn(str(sentinel), dumped)
+
+                with tempfile.TemporaryDirectory() as tmp:
+                    wb_path = Path(tmp, "book.xlsx")
+                    cfg_path = Path(tmp, "columns.json")
+                    wb_path.write_bytes(raw)
+                    cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
+                    out, err = io.StringIO(), io.StringIO()
+                    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                        post_hoc.main([str(wb_path), "--columns", str(cfg_path)])
+                    self.assertEqual(err.getvalue(), "")
+                    self.assertNotIn(str(sentinel), out.getvalue())
+
+    def test_post_hoc_contiguous_non_running_and_inconsistent_treatment(self):
+        from experiments.h04_duet_key import post_hoc
+
+        raw, cfg = self._build_two_row_workbook(
+            layout="contiguous",
+            pair_label_fn=lambda i: f"TERR_{(i * 7) % 997:03d}_{i:03d}",
+            inconsistent_pair=5,
+        )
+        report = post_hoc.run_post_hoc(raw, "invented_two_rows.xlsx", cfg)
+        ps = report["pair_summary"]
+        self.assertFalse(ps["treatment_constant_within_pair"])
+        self.assertEqual(len(ps["pairs_with_inconsistent_treatment"]), 1)
+        self.assertFalse(ps["pair_identifiers"]["exact_integers_1_to_N"])
+        self.assertFalse(ps["pair_identifiers"]["first_appearance_is_running_number"])
+        self.assertEqual(
+            report["pair_unit_conditions_3_to_7"]["condition_5_unit_key"]["status"],
+            "non_running_pair_keys",
+        )
+
+    def test_post_hoc_refuses_file_mismatch(self):
+        from experiments.h04_duet_key import post_hoc
+
+        raw, cfg = self._build_two_row_workbook()
+        cfg["file"]["sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "file mismatch"):
+            post_hoc.run_post_hoc(raw, "invented_two_rows.xlsx", cfg)

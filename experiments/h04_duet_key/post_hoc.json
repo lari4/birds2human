@@ -1,0 +1,127 @@
+{
+  "added_after_verdict": true,
+  "doi": "10.1038/s41598-023-43508-w",
+  "file": {
+    "bytes": 16919,
+    "name": "41598_2023_43508_MOESM1_ESM.xlsx",
+    "sha256": "5fa2b0d6edf00bcf722523b9346757669e4f7217c81b283ccb29013865cd07d0"
+  },
+  "frozen_verdict": "no_go",
+  "note": "Post hoc summary of design columns only, added after the frozen no_go verdict. Descriptive only; the frozen verdict stays.",
+  "pair_summary": {
+    "distinct_pairs": 144,
+    "empty_pair_rows": 0,
+    "pair_identifiers": {
+      "contiguous_1_to_N": false,
+      "exact_integers_1_to_N": true,
+      "first_appearance_is_running_number": true,
+      "first_appearance_order_is_1_to_N": true,
+      "in_1_to_N_order_within_sex": {
+        "female": true,
+        "male": true
+      },
+      "repeated_1_to_N_blocks": true,
+      "row_order_pattern": "repeated_1_to_N_blocks"
+    },
+    "pairs_per_raw_treatment": {
+      "Both irregular": 24,
+      "Control": 24,
+      "Fully irregular": 24,
+      "Offset": 24,
+      "Single caller irregular": 24,
+      "Slow tempo": 24
+    },
+    "pairs_with_inconsistent_treatment": [],
+    "rows_per_pair": {
+      "all_pairs_have_two_rows": true,
+      "distribution": {
+        "2": 144
+      },
+      "max": 2,
+      "min": 2
+    },
+    "rows_per_treatment_by_sex": {
+      "Both irregular": {
+        "female": 24,
+        "male": 24
+      },
+      "Control": {
+        "female": 24,
+        "male": 24
+      },
+      "Fully irregular": {
+        "female": 24,
+        "male": 24
+      },
+      "Offset": {
+        "female": 24,
+        "male": 24
+      },
+      "Single caller irregular": {
+        "female": 24,
+        "male": 24
+      },
+      "Slow tempo": {
+        "female": 24,
+        "male": 24
+      }
+    },
+    "sex_values_per_pair": {
+      "distinct_sex_sets": [
+        [
+          "female",
+          "male"
+        ]
+      ],
+      "empty_sex_rows": 0,
+      "sex_multiset_counts": {
+        "female,male": 144
+      },
+      "sex_set_counts": {
+        "female,male": 144
+      }
+    },
+    "treatment_constant_within_pair": true
+  },
+  "pair_unit_conditions_3_to_7": {
+    "condition_3_treatments": {
+      "distinct_raw_labels": 6,
+      "matches_nine_split_layout": false,
+      "matches_six_of_24_pairs": true,
+      "pairs_per_raw_label": {
+        "Both irregular": 24,
+        "Control": 24,
+        "Fully irregular": 24,
+        "Offset": 24,
+        "Single caller irregular": 24,
+        "Slow tempo": 24
+      },
+      "summary": "6 raw labels of 24 pairs each, constant within pair; mapping to the six Methods treatments still rests on label names and the article"
+    },
+    "condition_4_split_treatment_variants": {
+      "status": "not_identifiable",
+      "summary": "no variant column (not_identifiable; does not fail condition 4 under the plan)"
+    },
+    "condition_5_unit_key": {
+      "status": "running_number_only",
+      "summary": "pair identifiers are 1..144 in row order (repeated_1_to_N_blocks); running number only, which fails condition 5 under the plan"
+    },
+    "condition_6_source_recordings": {
+      "status": "not_checkable",
+      "summary": "no source-recording column (not_checkable; unique exemplars rest on the Methods)"
+    },
+    "condition_7_methods_consistency": {
+      "date_column": null,
+      "site_column": null,
+      "starting_note_column": null,
+      "starting_sex_column": null,
+      "summary": "condition 5 at pair level is running_number_only; no starting_sex, starting_note or date column in the workbook to check against the Methods",
+      "territory_column": null
+    },
+    "descriptive_only": true
+  },
+  "post_hoc": true,
+  "rows": 288,
+  "source": "S17",
+  "trial_sheet": "DatasetS1"
+}
