@@ -304,3 +304,17 @@ This plan stays as committed. Later changes go under "After the audit".
   cited in the eventual README report.
 
 ## After the audit
+
+2026-12-30 · Before pass 2. The frozen plan and script are `7319b13`, committed and pushed at 10:11 UTC. The workbook was downloaded at 10:12 UTC from the link on the article page, without sign-in: 16,919 bytes, SHA-256 `5fa2b0d6edf00bcf722523b9346757669e4f7217c81b283ccb29013865cd07d0`. The article page states CC BY 4.0 for the article and for material included in it "unless indicated otherwise in a credit line"; the supplementary file carries no separate licence line.
+
+The headers pass printed one sheet, `DatasetS1`, with 289 non-empty rows and five columns: `treatment` (text), `pair` (numeric), `sex` (text), `duet/pair` (numeric, 144 of 288 data cells empty) and `song/individual` (numeric). No documentation sheet. No value of any data row was printed or read.
+
+Columns sorted from these names and the Methods, in [columns.json](columns.json):
+
+- `treatment`, `pair`: design, with the roles treatment and unit key.
+- `sex`: design, with no role. The sheet has two rows per pair and the Methods analyse song initiations of paired males and females, so the column most likely names the responding bird. It is not given the role of the sex that starts the playback, because a 12 and 12 check on it would test something else.
+- `duet/pair`, `song/individual`: outcome.
+
+There is no column for a variant, a source recording, a starting sex or note, a date, a site or a territory. `treatment_map` is null because no treatment label has been seen.
+
+What follows from the layout alone: 288 data rows is not 144, so condition 2 of the frozen rule fails and the verdict of pass 2 will be no-go whatever the design columns hold. The plan named this case in advance ("two rows per pair for male and female initiations") and says to record it and write a separate plan before going further. Pass 2 is still run, for the design counts. The rule is not changed.
