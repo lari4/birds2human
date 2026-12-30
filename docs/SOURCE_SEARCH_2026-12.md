@@ -172,6 +172,8 @@ S17 and S18 are per-trial tables, so outcomes probably sit beside the key. Not s
 
 ### Order
 
+Done since this search: [A07](../experiments/h05_ghats_coverage/README.md) opened S15 on 2026-12-29 and counted both projects as thin, with 0 supporting sites in each. Do not plan a behavioral test of H05 on S15. Item 1 is kept as written before that count.
+
 1. S15 `annotation.csv` only. Not the audio, not `recording_location.txt`, not `description.pdf`. Count site ids, measure box durations, and judge whether low and high are call edges. A missing row can be silence, a missed call or an excluded call. Name any sites to be held back first, since a later test on inspected sites is exploratory. Do not score a response. This is the one H05 check worth doing before any new plan.
 2. S17 `41598_2023_43508_MOESM1_ESM.xlsx` only, by the procedure above. It is the closest match to call timing in H04. Confirm one row per pair, the treatment code and a source-recording id. Do not start a plan on S17 until that key is checked.
 
