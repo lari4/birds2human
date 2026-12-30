@@ -6,6 +6,8 @@ Checked again on 2026-12-29, by a second reader with separate requests: the Zeno
 
 S01–S14 were already listed and are not proposed again. S08 stays closed for a behavioural test of H05 by the frozen stop rule in [A02](../experiments/h05_mabi_coverage/README.md). S07, S12 and S13 stay the other H05 leads. S10 and S11 stay the H07 leads; [A05](../experiments/h07_sync/README.md) says what they lack. S06 and S14 stay the H04 leads; [B04](../experiments/h04_transfer/README.md) has already read every S06 outcome. S09 stays the H06 lead.
 
+Update, 2026-12-30: by their record descriptions S12 has four sites and S13 seven, under the 8 supporting sites of the A02 rule, so neither can carry a test of H05 alone. S07 stays an open lead: its description gives no site count. See the [source requirements](H05_SOURCE_REQUIREMENTS.md).
+
 ## What would beat the last failures
 
 H05. A02 on DatasetMABI found 24 sites and 24 dates. The best pair still left only 19 out-of-band potential pairs, eight sites with a pair in both band conditions, and two sites with five in each. The stop rule reads thin.
