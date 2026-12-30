@@ -1,0 +1,110 @@
+{
+  "post_hoc": true,
+  "recount": {
+    "rows": 30324,
+    "recordings": 1115,
+    "malformed_rows_by_cause": {
+      "end_not_after_start": 761,
+      "high_not_above_low": 3
+    },
+    "zero_length_rows": 761,
+    "malformed_recordings": 77,
+    "rows_in_malformed_recordings": 4792,
+    "duplicate_boxes": 22,
+    "kept_recordings": 1038,
+    "kept_boxes": 25510,
+    "projects": {
+      "anamalai": {
+        "kept_recordings": 755,
+        "kept_boxes": 15245,
+        "kept_boxes_over_5s": 105,
+        "sites": 44,
+        "days": 59,
+        "site_days": 272,
+        "latest_box_end_s": "240.0",
+        "top_ten_labels": [
+          "mawthr1",
+          "whcbar1",
+          "sohmyn1",
+          "vehpar1",
+          "insbab1",
+          "lblwar1",
+          "indwhe1",
+          "crbsun2",
+          "inbrob1",
+          "grewar3"
+        ],
+        "excluded_recordings": 76,
+        "excluded_rows": 4673,
+        "excluded_rows_share": 0.2346,
+        "sites_with_an_excluded_recording": 26
+      },
+      "palani": {
+        "kept_recordings": 283,
+        "kept_boxes": 10265,
+        "kept_boxes_over_5s": 6,
+        "sites": 1,
+        "days": 7,
+        "site_days": 7,
+        "latest_box_end_s": "300.0",
+        "top_ten_labels": [
+          "gyhcaf1",
+          "rewbul",
+          "barfly1",
+          "kerlau2",
+          "lblwar1",
+          "grewar3",
+          "grejun2",
+          "insbab1",
+          "whbsho3",
+          "sqtbul1"
+        ],
+        "excluded_recordings": 1,
+        "excluded_rows": 119,
+        "excluded_rows_share": 0.0114,
+        "sites_with_an_excluded_recording": 1
+      }
+    }
+  },
+  "sensitivity": {
+    "rows_dropped": 763,
+    "projects": {
+      "anamalai": {
+        "kept_recordings": 831,
+        "kept_boxes": 19156,
+        "sites": 44,
+        "pairs_audited": 90,
+        "most_supporting_sites": 0,
+        "most_sites_with_pairs_in_both_bands": 0,
+        "most_pairs_in_band": 1,
+        "most_pairs_out_of_band": 3,
+        "primary": [
+          "grewar3",
+          "crbsun2"
+        ],
+        "primary_supporting_sites": 0,
+        "primary_pairs_in_band": 1,
+        "primary_pairs_out_of_band": 1,
+        "verdict": "thin"
+      },
+      "palani": {
+        "kept_recordings": 284,
+        "kept_boxes": 10383,
+        "sites": 1,
+        "pairs_audited": 90,
+        "most_supporting_sites": 0,
+        "most_sites_with_pairs_in_both_bands": 1,
+        "most_pairs_in_band": 1,
+        "most_pairs_out_of_band": 5,
+        "primary": [
+          "gyhcaf1",
+          "lblwar1"
+        ],
+        "primary_supporting_sites": 0,
+        "primary_pairs_in_band": 1,
+        "primary_pairs_out_of_band": 2,
+        "verdict": "thin"
+      }
+    }
+  }
+}
