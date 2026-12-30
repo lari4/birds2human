@@ -13,6 +13,7 @@ from unittest.mock import patch
 
 from experiments.h05_chorus import audit as chorus
 from experiments.h05_ghats_coverage import coverage as ghats
+from experiments.h05_ghats_coverage import post_hoc
 from experiments.h05_mabi_coverage import coverage as mabi_coverage
 
 ANN_HEADER = "Filename,Start Time (s),End Time (s),Low Freq (kHz),High Freq (kHz),Species eBird Code"
@@ -138,7 +139,7 @@ class FilenameAndAuditabilityTests(unittest.TestCase):
         self.assertEqual(rep["project_verdicts"]["palani"], "not auditable")
         self.assertIn("duplicate_site_timestamp", rep["projects"]["palani"]["not_auditable_reasons"])
 
-        # Consistent letter suffix pattern (01A, 01B) is accepted.
+        # Suffix letters (01A, 01B) are accepted. The plan would stop here: README, Deviations.
         alnum = make_annotations([
             (wgh(1, "01A", "20181201", "070000"), EXAMPLE_KHZ),
             (wgh(2, "01B", "20181202", "070000"), EXAMPLE_KHZ),
@@ -520,6 +521,106 @@ class DuplicateMalformedAndStopRuleTests(unittest.TestCase):
         self.assertEqual(decide(just_over), "marginal")
         for heavy in (site(251, 250), site(250, 251)):
             self.assertEqual(decide(rest + [site(55, 55), heavy]), "marginal")
+
+
+class ProjectVerdictTests(unittest.TestCase):
+    """The verdict and the primary pair as run_project returns them, on invented boxes."""
+
+    @staticmethod
+    def project(recordings_per_site):
+        boxes = khz_to_boxes(EXAMPLE_KHZ)  # one pair in each band condition
+        return {f"{site:03d}_{i}": (f"{site:03d}", f"202006{1 + i % 30:02d}", boxes)
+                for site, n in enumerate(recordings_per_site, 1) for i in range(n)}
+
+    def test_run_project_reaches_every_verdict(self):
+        for recordings_per_site, verdict in (
+            ([15] * 7, "thin"),              # 105 pairs, 7 supporting sites
+            ([13] * 8, "marginal"),          # 104 pairs, 8 supporting sites
+            ([34] * 13, "adequate"),         # 408 pairs on 12 sites without the largest
+            ([37] * 12, "marginal"),         # 444 pairs, but 11 sites without the largest
+            ([34] * 12 + [140], "marginal"), # 408 on 12 without it, but it holds 140 of 548
+        ):
+            with self.subTest(sites=recordings_per_site):
+                report = ghats.run_project(
+                    self.project(recordings_per_site), {"spa", "spb"}, "anamalai")
+                self.assertEqual((report["primary"]["a"], report["primary"]["b"]), ("spa", "spb"))
+                total = sum(recordings_per_site)
+                self.assertEqual(report["primary_summary"]["potential_pairs"],
+                                 {"in_band": total, "out_of_band": total, "none": total})
+                self.assertEqual(report["verdict"], verdict)
+
+    def test_run_project_selects_the_primary_pair_by_the_frozen_order(self):
+        # The layout of the A02 test, with one tie made harder: each sort key decides once.
+        rows = khz_to_boxes(EXAMPLE_KHZ[:15])
+        inside, both, bare = rows[:8], rows[:13], rows[12:]  # pairs: in, in and out, none
+
+        def recording(block, a, b, shift):
+            names = {"spa": a, "spb": b, "spc": "CCCC"}
+            boxes = [(names[sp], s, e, lo + shift, hi + shift) for sp, s, e, lo, hi in block]
+            boxes += [(b, Decimal(100 + 3 * i), Decimal(101 + 3 * i),
+                       Decimal(2000 + shift), Decimal(3000 + shift)) for i in range(5)]
+            return boxes + [("CCCC", Decimal(235), Decimal(236), Decimal(500), Decimal(900))]
+
+        layout = [
+            ("AAAA", "BBBB", 0, {"001": [both] * 5 + [inside] * 4, "002": [both]}),
+            ("DDDD", "EEEE", 3000, {"003": [both] * 7, "004": [both] + [bare] * 13}),
+            ("GGGG", "HHHH", 6000, {"005": [both] * 12}),
+            ("JJJJ", "KKKK", 9000, {"006": [both] * 4, "007": [both] * 4, "008": [both] * 4}),
+            # In more recordings than DDDD, so it comes first in the grid and only the code decides.
+            ("MMMM", "EEEE", 3000, {"009": [both] * 7, "010": [both] + [bare] * 14}),
+        ]
+        files = {}
+        for a, b, shift, sites in layout:
+            for site, blocks in sites.items():
+                for i, block in enumerate(blocks):
+                    files[f"r{len(files):03d}"] = (
+                        site, f"202006{10 + i}", recording(block, a, b, shift))
+        birds = {code for a, b, *_ in layout for code in (a, b)} | {"CCCC"}
+        report = ghats.run_project(files, birds, "anamalai")
+        # Columns: supporting sites, sites with both bands, pairs in band, pairs out of band.
+        grid = {(row[0], row[1]): row[2:6] for row in report["grid"]}
+        self.assertEqual(grid["DDDD", "EEEE"], [1, 2, 8, 8])
+        self.assertEqual(grid["JJJJ", "KKKK"], [0, 3, 12, 12])  # loses on supporting sites
+        self.assertEqual(grid["GGGG", "HHHH"], [1, 1, 12, 12])  # then on sites with both bands
+        self.assertEqual(grid["AAAA", "BBBB"], [1, 2, 10, 6])   # then on the smaller pair total
+        self.assertEqual(grid["MMMM", "EEEE"], [1, 2, 8, 8])    # then on codes
+        self.assertEqual((report["primary"]["a"], report["primary"]["b"]), ("DDDD", "EEEE"))
+        self.assertEqual(report["verdict"], "thin")
+        # 004 holds the most pairs once `none` is counted. Only the two band conditions rank.
+        reduced = report["without_largest_site"]
+        self.assertEqual(reduced["site"], "003")
+        self.assertEqual(reduced["potential_pairs"], {"in_band": 1, "out_of_band": 1, "none": 13})
+
+
+class PostHocTests(unittest.TestCase):
+    def test_malformed_rows_are_counted_and_only_they_are_dropped(self):
+        header = ANN_HEADER.replace("kHz", "Hz")
+        hertz = [(sp, s, e, str(int(Decimal(lo) * 1000)), str(int(Decimal(hi) * 1000)))
+                 for sp, s, e, lo, hi in EXAMPLE_KHZ + tuple(isolated_b())]
+        text = make_annotations([
+            (wgh(1, "001", "20200601"), hertz + hertz[:1]),                      # one duplicate
+            (wgh(2, "002", "20200602"), hertz + [("spa", "50", "50", "1500", "3000")]),
+            (wgh(3, "001", "20181201"), hertz + [("spa", "50", "51", "3000", "1500")]),
+        ], header)
+        n = len(hertz)
+        count = post_hoc.recount(text)
+        self.assertEqual(
+            [count[k] for k in ("rows", "recordings", "malformed_recordings", "zero_length_rows",
+                                "rows_in_malformed_recordings", "duplicate_boxes", "kept_boxes")],
+            [3 * n + 3, 3, 2, 1, 2 * n + 2, 1, n])
+        self.assertEqual(count["malformed_rows_by_cause"],
+                         {"end_not_after_start": 1, "high_not_above_low": 1})
+        anamalai = count["projects"]["anamalai"]
+        self.assertEqual((anamalai["kept_recordings"], anamalai["excluded_recordings"],
+                          anamalai["excluded_rows"]), (1, 1, n + 1))
+        self.assertEqual(count["projects"]["palani"]["excluded_recordings"], 1)
+
+        rerun = post_hoc.sensitivity(text, make_species("spa", "spb"))
+        self.assertEqual(rerun["rows_dropped"], 2)
+        self.assertEqual(rerun["projects"]["anamalai"]["kept_recordings"], 2)
+        self.assertEqual(rerun["projects"]["anamalai"]["kept_boxes"], 2 * n)
+        self.assertEqual(rerun["projects"]["palani"]["kept_recordings"], 1)
+        self.assertEqual(rerun["projects"]["anamalai"]["verdict"], "thin")
 
 
 class NoPostAnchorLeakageTests(unittest.TestCase):

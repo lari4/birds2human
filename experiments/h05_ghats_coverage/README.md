@@ -8,13 +8,15 @@ in [PLAN.md](PLAN.md), **no** for both projects:
 - **Anamalai (`anamalai`): thin.** Across 44 sites (`002`–`045`), 59 days and
   755 kept recordings, 0 of 90 candidate species pairs have even one site with
   a potential pair in both band conditions (and 0 pairs have positive potential
-  pairs in both conditions). The alphabetical tie-break selects `crbsun2` and
+  pairs in both conditions). Eligible endings do occur in both conditions for 7
+  pairs; none of them keeps a matched control in both. The alphabetical tie-break selects `crbsun2` and
   `grewar3`, with **0** supporting sites, **0** `in_band` pairs and **3**
   `out_of_band` pairs.
 - **Palani (`palani`): thin.** All 283 kept recordings carry a single site
   token (`001`) across 7 days. Across 90 candidate pairs, only `gyhcaf1` and
-  `lblwar1` has both band conditions on any site, with **0** supporting sites,
-  **1** `in_band` pair and **2** `out_of_band` pairs.
+  `lblwar1` have potential pairs in both band conditions on any site, with **0**
+  supporting sites, **1** `in_band` pair and **2** `out_of_band` pairs. Eligible
+  endings occur in both conditions for 16 pairs, all on site `001`.
 
 Both verdicts trigger the frozen stop rule: **"Do not plan a behavioral test of
 H05 on this S15 project."**
@@ -45,6 +47,7 @@ refuses to run if any other file sits in the directory.
 python3 -I experiments/h05_ghats_coverage/coverage.py PATH_TO_S15_FILES
 python3 scripts/reproduce.py --s15-dir PATH_TO_S15_FILES
 python3 -m unittest discover -s tests -p test_ghats_coverage.py -v
+python3 -I experiments/h05_ghats_coverage/post_hoc.py PATH_TO_S15_FILES
 ```
 
 The first command prints [reference.json](reference.json) (confirmed
@@ -269,9 +272,11 @@ endings, 93.5% of the 1,349)**, **56 `out_of_band`** and **19 `in_band`**.
 
 What each control does and does not show:
 
-1. **Leave one site out.** Shows the **thin** verdict does not depend on any
-   single site in either project. Does not address whether pooling across other
-   unpublished sites would change coverage.
+1. **Leave one site out.** Gives the range of the counts for the primary pair
+   without each site. It is no evidence that the verdict is robust: with the
+   pair fixed, dropping a site can only lower the counts, so it can never lift
+   a **thin** verdict. Palani has one site, so its only run holds no data. Does
+   not address whether other, unpublished sites would change coverage.
 2. **Band above Nyquist.** Shows no annotated box extends above the 16 kHz
    Nyquist limit of the 32 kHz audio and the matcher returns zero when B's band
    is shifted out of range. Does not verify whether frequency edges match true
@@ -353,18 +358,42 @@ free frequency band.
 
 ## Deviations from the plan
 
-None in the frozen run. The two checks in the next section were added after
-the report and are not part of the plan.
+The frozen script differs from the frozen plan in three rules. A review found
+them on 2026-12-30, after the run. None is reached by the pinned files, so no
+count, flag or verdict changes. The script and the plan stay as frozen.
+
+- **Site tokens.** The plan stops the audit when two site tokens share a numeric
+  value. The script also compares the suffix letter, so it accepts `01A` and
+  `01B` as two sites, and a test records that. S15 has bare digits only, `001` to
+  `045`, all with different values.
+- **Shift control.** The plan flags `coupled` when `4 * |after - before| > before`
+  for either band. The script, through the A02 function, skips a band with no
+  eligible ending before the shift. Anamalai has such a band, `in_band`, and it
+  stays at 0 after the shift, so the plan's rule gives no flag there either. Both
+  projects are flagged on another band.
+- **Unit in the header.** The plan stops the audit unless the header and the
+  values agree on one unit. The script reads the table as hertz when either
+  frequency column says so, even if the other says kilohertz. Both S15 columns
+  say hertz.
+
+The checks in the next section were added after the report and are not part of
+the plan.
 
 ## Checks after the report
 
 Done on 2026-12-29 by the reviewer, after the verdicts above were written.
 They read `annotation.csv` outside the frozen script, so they are post hoc.
 They count rows and opportunities only. No B start at or after an anchor was
-read.
+scored, plotted or tabulated. Ranking the candidates and fixing B's band use
+every kept box, later B boxes included, here as in the frozen run.
 
-**Recount with separate code.** A script that shares nothing with
-`coverage.py` recounted the table: 30,324 rows, 1,115 recordings, 761 rows with
+The code is [post_hoc.py](post_hoc.py) and its output
+[post_hoc.json](post_hoc.json). Both were added on 2026-12-30: the first version
+of this section gave the numbers without the code. The script was tidied from
+the one used on 2026-12-29 and returns every number below.
+
+**Recount with separate code.** `recount` shares only the MD5 check with
+`coverage.py`. It counted the table again: 30,324 rows, 1,115 recordings, 761 rows with
 `end <= start`, 3 with `high <= low`, 77 malformed recordings holding 4,792
 rows, 22 duplicates, 1,038 kept recordings and 25,510 kept boxes. Per project
 it gave the same recordings, boxes, sites, days, site-days, latest box end and
