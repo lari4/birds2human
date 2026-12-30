@@ -1,4 +1,4 @@
-"""Verify the bundled studies offline. Downloads and local S06, S08, S10 and S15 files are opt-in."""
+"""Verify the bundled studies offline. Downloads and local S06, S08, S10, S15 and S17 files are opt-in."""
 
 import argparse
 import hashlib
@@ -64,6 +64,9 @@ def main():
                         help="Also recount H05 coverage from local S15 Western Ghats files. Never downloads")
     parser.add_argument("--s06-dir", type=Path,
                         help="Also rescore the H04 held-out sets from local S06 tables. Never downloads")
+    parser.add_argument("--s17-file", type=Path,
+                        help="Also rerun the A08 S17 unit-key audit on a local workbook. "
+                             "Keep its original file name, which the report records. Never downloads")
     parser.add_argument("--s10-extract", type=Path,
                         help="Also rerun the H07 audit on a folder written by "
                              "experiments/h07_sync/extract.py. Never downloads")
@@ -86,6 +89,16 @@ def main():
         else:
             print("Optional H04 held-out sets require --s06-dir PATH. "
                   "See experiments/h04_transfer/README.md.")
+        if args.s17_file:
+            verify(
+                "h04_duet_key",
+                "inventory.py",
+                ["audit", args.s17_file, "--columns", ROOT / "experiments/h04_duet_key/columns.json"],
+                flags=["-I"],
+            )
+        else:
+            print("Optional H04 S17 unit-key audit requires --s17-file PATH. "
+                  "See experiments/h04_duet_key/README.md.")
         if args.s10_extract:
             verify("h07_sync", "audit.py", [args.s10_extract], flags=["-I"])
         else:

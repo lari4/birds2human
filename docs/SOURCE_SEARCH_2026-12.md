@@ -179,6 +179,8 @@ Done since this search: [A07](../experiments/h05_ghats_coverage/README.md) opene
 1. S15 `annotation.csv` only. Not the audio, not `recording_location.txt`, not `description.pdf`. Count site ids, measure box durations, and judge whether low and high are call edges. A missing row can be silence, a missed call or an excluded call. Name any sites to be held back first, since a later test on inspected sites is exploratory. Do not score a response. This is the one H05 check worth doing before any new plan.
 2. S17 `41598_2023_43508_MOESM1_ESM.xlsx` only, by the procedure above. It is the closest match to call timing in H04. Confirm one row per pair, the treatment code and a source-recording id. Do not start a plan on S17 until that key is checked.
 
+   Done since this search: [A08](../experiments/h04_duet_key/README.md) opened `41598_2023_43508_MOESM1_ESM.xlsx` on 2026-12-30 (design columns only; outcomes unread) and returned **no-go** under its frozen rule. `DatasetS1` has 288 data rows (two per pair, one per sex) across six treatments of 24 pairs, running pair numbers `1..144` in row order, and no variant, source-recording, date or site column. Item 2 is kept as written before that audit.
+
 S16 and S18 are background and have no place in this order. S16 has too few sites for the A02 rule. S18 does not vary order, delay or source separation. If a plan ever needs its workbook, use the same procedure. Its reuse terms are unstated, so do not copy the file into Git.
 
 ## Rejected, and why
@@ -252,5 +254,6 @@ Zhou, Radford and Magrath. "To flee or wait and see? Response of incubating whit
 - **Site bar.** The first version compared site counts with MABI's 24. It now uses the A02 thresholds. S16 moved from second H05 lead to background, and Sierra Nevada is rejected for its missing site key instead of its count.
 - **Outcome exposure.** The first version said not to score outcomes while checking S17 and S18. It now says how to leave them unread.
 - **S17.** One playback per pair was listed as not established, and the supplementary workbook as not seen. Both are in the full text. S17 now comes before S18.
+- **S17 variants (added 2026-12-30).** The Methods give the single-caller-irregular treatment two variants of 12 pairs each (three split treatments in total, not two); the S17 summary above omits that split.
 - **S18.** The owl files were called the raw material of the graded exemplars, and the gaps of the graded playback were missed. S18 moved to background.
 - **Smaller readings.** What a missing box means in S15, the state of C in H05, the cause of MABI's scarcity, the reason against WABAD, which papers were read in full, and two gaps from issue #8 that were not searched.
