@@ -65,7 +65,8 @@ def main():
     parser.add_argument("--s06-dir", type=Path,
                         help="Also rescore the H04 held-out sets from local S06 tables. Never downloads")
     parser.add_argument("--s17-file", type=Path,
-                        help="Also rerun the A08 S17 unit-key audit on a local workbook. Never downloads")
+                        help="Also rerun the A08 S17 unit-key audit on a local workbook. "
+                             "Keep its original file name, which the report records. Never downloads")
     parser.add_argument("--s10-extract", type=Path,
                         help="Also rerun the H07 audit on a folder written by "
                              "experiments/h07_sync/extract.py. Never downloads")

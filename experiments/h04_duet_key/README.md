@@ -17,7 +17,7 @@ frozen conditions fail:
 - **Condition 7 (`methods_consistency`).** Fails because conditions 2, 3 and 5
   fail.
 
-This is a count over design columns of real trials. No outcome value was read,
+This is a count over design columns of real trials. No outcome value was kept,
 displayed, counted by treatment or summarized, and no model was fitted. It makes
 no claim about birds.
 
@@ -62,7 +62,11 @@ python3 -m unittest discover -s tests -p test_duet_key.py -v
 
 The first command prints [reference.json](reference.json). `-I` keeps Python
 from importing anything beside the data. Both scripts stop if the file byte size
-or SHA-256 differs from [columns.json](columns.json).
+or SHA-256 differs from [columns.json](columns.json). Keep the original file
+name: both reports record it, so a renamed copy passes the checksum and still
+shows a difference in the two `diff` commands and in
+`python3 scripts/reproduce.py --s17-file PATH_TO_S17_WORKBOOK`, which compares
+the audit with [reference.json](reference.json).
 
 ## Source, terms and what was read
 
@@ -83,13 +87,19 @@ design columns.
 
 **What was read.** From the article (PMC10543378): Abstract, Materials and
 Methods, data availability statement and supplementary file listing. From the
-workbook, via the frozen script only: sheet names, header row, per-column cell
-types, values of the design columns `treatment`, `pair` and `sex`, and empty-cell
-counts of the two outcome columns.
+workbook: sheet names, header row, per-column cell types, values of the design
+columns `treatment`, `pair` and `sex`, and empty-cell counts of the two outcome
+columns. Three tools opened it: the frozen [inventory.py](inventory.py), the
+later [post_hoc.py](post_hoc.py) through the frozen reader, and a spreadsheet
+library in the reviewer's recount, asked only for the three design columns (see
+[Checks after the verdict](#checks-after-the-verdict)).
 
 **What was not read.** Results, Discussion, figures and tables of the article;
 the supplementary PDF (`41598_2023_43508_MOESM2_ESM.pdf`, not downloaded); any
-cell value of `duet/pair` or `song/individual`.
+cell value of `duet/pair` or `song/individual`. For these two columns "not read"
+means that no value was kept, printed or summarized. The frozen reader does
+parse every cell of the sheet in memory, outcome cells included, to find its
+type and whether it is empty, and then discards the value.
 
 ## Inventory and design counts
 
@@ -151,6 +161,10 @@ which sex started the playback.
 
 **No-go.** The frozen rule stops here.
 
+`source_sharing.independent_groups` is 288 in [reference.json](reference.json)
+because the script counts every row as its own group when there is no source
+column. It is not a count of independent units, which is at most the 144 pairs.
+
 ## Checks after the verdict
 
 Added on 2026-12-30 after the frozen verdict was recorded. The script
@@ -162,7 +176,7 @@ descriptive only; the frozen verdict stays **no-go**.
 
 Pair-level structure of the 288 rows:
 
-- **Distinct pairs:** 144, with 0 empty `pair` cells.
+- **Distinct `pair` values:** 144, with 0 empty `pair` cells.
 - **Rows per pair:** every one of the 144 pairs has exactly 2 rows (`min = 2`,
   `max = 2`).
 - **Sex per pair:** every one of the 144 pairs has one `female` row and one
@@ -220,6 +234,10 @@ None in the frozen run. `inventory.py`, `columns.json` and the existing text of
 The post hoc script ([post_hoc.py](post_hoc.py)) and its output
 ([post_hoc.json](post_hoc.json)) are an addition after the verdict, labelled as
 post hoc and kept separate from the frozen audit.
+
+A review of the pull request on 2026-12-30 led to corrections in this report and
+to two more test cases, an unbalanced starting note and a blank source ID. The
+scripts, `columns.json` and both JSON outputs did not change.
 
 ## Limits
 

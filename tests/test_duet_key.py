@@ -579,6 +579,25 @@ class ConditionFailureTests(unittest.TestCase):
         )
         self.assertEqual(len(report2["design_counts"]["source_sharing"]["multi_row_groups"]), 1)
 
+    def test_blank_source_id_is_no_go(self):
+        # A row without a source must not count as an independent unit.
+        header = HEADER + ["female_source"]
+        for blank_col in ("exemplar_source", "female_source"):
+            with self.subTest(blank=blank_col):
+                rows = make_clean_rows()
+                for i, row in enumerate(rows, 1):
+                    row["female_source"] = f"FSRC_{i:03d}"
+                rows[0][blank_col] = None
+                raw = build_xlsx([("Trials", rows_to_sheet(rows, header))])
+                cfg = make_config(raw)
+                cfg["columns"]["female_source"] = "design"
+                cfg["roles"]["source_ids"] = ["exemplar_source", "female_source"]
+                report = inventory.run_audit(raw, "invented.xlsx", cfg)
+                self.assertEqual(report["verdict"]["verdict"], "no_go")
+                self.assertFalse(report["verdict"]["go"])
+                self.assertFalse(report["checks"]["source_recordings"])
+                self.assertEqual(report["design_counts"]["source_sharing"]["status"], "missing_source_ids")
+
     def test_methods_consistency_catches_sex_note_and_date_contradictions(self):
         # Unbalanced starting sex inside one treatment.
         rows = make_clean_rows()
@@ -587,6 +606,14 @@ class ConditionFailureTests(unittest.TestCase):
         report = inventory.run_audit(raw, "invented.xlsx", make_config(raw))
         self.assertFalse(report["verdict"]["go"])
         self.assertFalse(report["checks"]["methods_consistency"])
+
+        # Unbalanced starting note inside one treatment.
+        rows_note = make_clean_rows()
+        rows_note[0]["lead_motif"] = "M3"
+        raw_note = build_xlsx([("Trials", rows_to_sheet(rows_note))])
+        report_note = inventory.run_audit(raw_note, "invented.xlsx", make_config(raw_note))
+        self.assertFalse(report_note["verdict"]["go"])
+        self.assertFalse(report_note["checks"]["methods_consistency"])
 
         # Date outside Oct-Nov 2019 (Excel serial for 2020-05-01 = 43952).
         rows_date = make_clean_rows()
@@ -738,10 +765,6 @@ class SentinelAndSecurityTests(unittest.TestCase):
         report = inventory.run_audit(raw, "shifted.xlsx", make_config(raw))
         self.assertTrue(report["verdict"]["go"])
         self.assertEqual(report["design_counts"]["rows"], 144)
-
-
-if __name__ == "__main__":
-    unittest.main()
 
 
 class ReviewerAddedTests(unittest.TestCase):
@@ -923,3 +946,7 @@ class PostHocTwoRowsPerPairTests(unittest.TestCase):
         cfg["file"]["sha256"] = "0" * 64
         with self.assertRaisesRegex(ValueError, "file mismatch"):
             post_hoc.run_post_hoc(raw, "invented_two_rows.xlsx", cfg)
+
+
+if __name__ == "__main__":
+    unittest.main()
