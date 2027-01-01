@@ -1,0 +1,65 @@
+{
+  "counts": {
+    "by_extension": {
+      ".tar": 6,
+      ".txt": 1
+    },
+    "by_folder": {
+      "wav_files_playback": 7
+    },
+    "directories": 1,
+    "file_bytes": 21425293,
+    "files": 7,
+    "members": 8,
+    "other": 0
+  },
+  "file": {
+    "bytes": 21430784,
+    "md5": "b4b48f2ce97c7b6976094f124f6b812d",
+    "name": "wav_files_playback.tar",
+    "sha256": "8241003d05b68aef89c8d3ca1f9b32079084a1eb85511f62e55797e8c7b253d3"
+  },
+  "members": [
+    {
+      "bytes": 0,
+      "path": "wav_files_playback",
+      "type": "directory"
+    },
+    {
+      "bytes": 11897856,
+      "path": "wav_files_playback/couple1.tar",
+      "type": "file"
+    },
+    {
+      "bytes": 1927168,
+      "path": "wav_files_playback/couple11.tar",
+      "type": "file"
+    },
+    {
+      "bytes": 1980416,
+      "path": "wav_files_playback/couple2.tar",
+      "type": "file"
+    },
+    {
+      "bytes": 1915904,
+      "path": "wav_files_playback/couple5.tar",
+      "type": "file"
+    },
+    {
+      "bytes": 1852928,
+      "path": "wav_files_playback/couple8.tar",
+      "type": "file"
+    },
+    {
+      "bytes": 1850880,
+      "path": "wav_files_playback/couple9.tar",
+      "type": "file"
+    },
+    {
+      "bytes": 141,
+      "path": "wav_files_playback/help.txt",
+      "type": "file"
+    }
+  ],
+  "run": "A10"
+}

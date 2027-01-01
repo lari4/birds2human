@@ -176,7 +176,8 @@ The tables do not list unanswered playback calls. Each series had 300.
   0.2933, on 63, 37 and 104 answers. He does not put her first in `trial2`
   either.
 - **Cheapest next observation.** The member names of
-  `wav_files_playback.tar`, which nobody has listed. If they name the source
+  `wav_files_playback.tar`, which nobody had listed when this was written
+  ([A10](../h01_stimulus_names/) has since listed them). If they name the source
   females, the same tables can show whether a female's calls are answered fast
   by males who are not her mate.
 

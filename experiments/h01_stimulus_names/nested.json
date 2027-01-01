@@ -1,0 +1,3618 @@
+{
+  "archives": {
+    "wav_files_playback/couple1.tar": {
+      "by_extension": {
+        ".bin": 3,
+        ".bmp": 1,
+        ".csv": 27,
+        ".daf": 3,
+        ".dat": 3,
+        ".db": 6,
+        ".dbmpio": 3,
+        ".png": 14,
+        ".txt": 3,
+        ".wav": 121,
+        ".xls": 18,
+        ".zip": 3
+      },
+      "files": 205,
+      "members": [
+        {
+          "bytes": 0,
+          "path": "female1",
+          "type": "directory"
+        },
+        {
+          "bytes": 0,
+          "path": "female1/f_mal5",
+          "type": "directory"
+        },
+        {
+          "bytes": 531806,
+          "path": "female1/f_mal5/1_000000_101010 (2).wav",
+          "type": "file"
+        },
+        {
+          "bytes": 531806,
+          "path": "female1/f_mal5/1_000000_101010.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9216,
+          "path": "female1/f_mal5/Thumbs.db",
+          "type": "file"
+        },
+        {
+          "bytes": 4949,
+          "path": "female1/f_mal5/call_parameters.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 21957,
+          "path": "female1/f_mal5/cluster_0.png",
+          "type": "file"
+        },
+        {
+          "bytes": 21174,
+          "path": "female1/f_mal5/cluster_1.png",
+          "type": "file"
+        },
+        {
+          "bytes": 27943,
+          "path": "female1/f_mal5/cluster_2.png",
+          "type": "file"
+        },
+        {
+          "bytes": 21920,
+          "path": "female1/f_mal5/cluster_3.png",
+          "type": "file"
+        },
+        {
+          "bytes": 113115,
+          "path": "female1/f_mal5/cluster_4.png",
+          "type": "file"
+        },
+        {
+          "bytes": 21816,
+          "path": "female1/f_mal5/cluster_6.png",
+          "type": "file"
+        },
+        {
+          "bytes": 19756,
+          "path": "female1/f_mal5/cluster_8.png",
+          "type": "file"
+        },
+        {
+          "bytes": 0,
+          "path": "female1/f_mal5/cluswav",
+          "type": "directory"
+        },
+        {
+          "bytes": 4383,
+          "path": "female1/f_mal5/cluswav/call_parameter_fam.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 523,
+          "path": "female1/f_mal5/cluswav/distance.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 41064,
+          "path": "female1/f_mal5/cluswav/distance.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 19968,
+          "path": "female1/f_mal5/cluswav/distance.xls",
+          "type": "file"
+        },
+        {
+          "bytes": 505,
+          "path": "female1/f_mal5/cluswav/hat.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 24342,
+          "path": "female1/f_mal5/cluswav/hat.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 19968,
+          "path": "female1/f_mal5/cluswav/hat.xls",
+          "type": "file"
+        },
+        {
+          "bytes": 519,
+          "path": "female1/f_mal5/cluswav/kackle.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 29276,
+          "path": "female1/f_mal5/cluswav/kackle.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 19968,
+          "path": "female1/f_mal5/cluswav/kackle.xls",
+          "type": "file"
+        },
+        {
+          "bytes": 2841,
+          "path": "female1/f_mal5/cluswav/song.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 275598,
+          "path": "female1/f_mal5/cluswav/song.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 26112,
+          "path": "female1/f_mal5/cluswav/song.xls",
+          "type": "file"
+        },
+        {
+          "bytes": 520,
+          "path": "female1/f_mal5/cluswav/stack.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 26808,
+          "path": "female1/f_mal5/cluswav/stack.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 19968,
+          "path": "female1/f_mal5/cluswav/stack.xls",
+          "type": "file"
+        },
+        {
+          "bytes": 510,
+          "path": "female1/f_mal5/cluswav/tet.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 28744,
+          "path": "female1/f_mal5/cluswav/tet.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 19968,
+          "path": "female1/f_mal5/cluswav/tet.xls",
+          "type": "file"
+        },
+        {
+          "bytes": 9216,
+          "path": "female1/f_mal5/f_mal5_001.dbmpio",
+          "type": "file"
+        },
+        {
+          "bytes": 455716,
+          "path": "female1/f_mal5/f_mal5_001.zip",
+          "type": "file"
+        },
+        {
+          "bytes": 386,
+          "path": "female1/f_mal5/f_mal5_Content__001.txt",
+          "type": "file"
+        },
+        {
+          "bytes": 3277,
+          "path": "female1/f_mal5/female1_f_mal5.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 471704,
+          "path": "female1/f_mal5/images.db",
+          "type": "file"
+        },
+        {
+          "bytes": 0,
+          "path": "female1/f_mal5/original_files",
+          "type": "directory"
+        },
+        {
+          "bytes": 14812,
+          "path": "female1/f_mal5/original_files/f_mal5_distance_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13948,
+          "path": "female1/f_mal5/original_files/f_mal5_distance_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13986,
+          "path": "female1/f_mal5/original_files/f_mal5_distance_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7780,
+          "path": "female1/f_mal5/original_files/f_mal5_hat_11.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8608,
+          "path": "female1/f_mal5/original_files/f_mal5_hat_25.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7912,
+          "path": "female1/f_mal5/original_files/f_mal5_hat_6.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10714,
+          "path": "female1/f_mal5/original_files/f_mal5_kackle_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9552,
+          "path": "female1/f_mal5/original_files/f_mal5_kackle_18.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10016,
+          "path": "female1/f_mal5/original_files/f_mal5_kackle_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 101776,
+          "path": "female1/f_mal5/original_files/f_mal5_song_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 97862,
+          "path": "female1/f_mal5/original_files/f_mal5_song_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 95372,
+          "path": "female1/f_mal5/original_files/f_mal5_song_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8646,
+          "path": "female1/f_mal5/original_files/f_mal5_stack_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8580,
+          "path": "female1/f_mal5/original_files/f_mal5_stack_6.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8744,
+          "path": "female1/f_mal5/original_files/f_mal5_stack_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8140,
+          "path": "female1/f_mal5/original_files/f_mal5_tet_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8956,
+          "path": "female1/f_mal5/original_files/f_mal5_tet_A.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8948,
+          "path": "female1/f_mal5/original_files/f_mal5_tet_G.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 35,
+          "path": "female1/f_mal5/saveresult.bin",
+          "type": "file"
+        },
+        {
+          "bytes": 8680,
+          "path": "female1/f_mal5/spectra.daf",
+          "type": "file"
+        },
+        {
+          "bytes": 73080,
+          "path": "female1/f_mal5/spectra.dat",
+          "type": "file"
+        },
+        {
+          "bytes": 0,
+          "path": "female1/m_mal1",
+          "type": "directory"
+        },
+        {
+          "bytes": 409186,
+          "path": "female1/m_mal1/1_000000_101010.wav.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 3584,
+          "path": "female1/m_mal1/Thumbs.db",
+          "type": "file"
+        },
+        {
+          "bytes": 4377,
+          "path": "female1/m_mal1/call_parameters.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 0,
+          "path": "female1/m_mal1/cluswav",
+          "type": "directory"
+        },
+        {
+          "bytes": 3639,
+          "path": "female1/m_mal1/cluswav/call_parameters_mate.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 517,
+          "path": "female1/m_mal1/cluswav/distance.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 51442,
+          "path": "female1/m_mal1/cluswav/distance.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 19968,
+          "path": "female1/m_mal1/cluswav/distance.xls",
+          "type": "file"
+        },
+        {
+          "bytes": 502,
+          "path": "female1/m_mal1/cluswav/hat.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 24866,
+          "path": "female1/m_mal1/cluswav/hat.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 19968,
+          "path": "female1/m_mal1/cluswav/hat.xls",
+          "type": "file"
+        },
+        {
+          "bytes": 503,
+          "path": "female1/m_mal1/cluswav/kackle.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 25752,
+          "path": "female1/m_mal1/cluswav/kackle.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 19968,
+          "path": "female1/m_mal1/cluswav/kackle.xls",
+          "type": "file"
+        },
+        {
+          "bytes": 2148,
+          "path": "female1/m_mal1/cluswav/song.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 232910,
+          "path": "female1/m_mal1/cluswav/song.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 24576,
+          "path": "female1/m_mal1/cluswav/song.xls",
+          "type": "file"
+        },
+        {
+          "bytes": 506,
+          "path": "female1/m_mal1/cluswav/stack.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 29092,
+          "path": "female1/m_mal1/cluswav/stack.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 19968,
+          "path": "female1/m_mal1/cluswav/stack.xls",
+          "type": "file"
+        },
+        {
+          "bytes": 498,
+          "path": "female1/m_mal1/cluswav/tet.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 22232,
+          "path": "female1/m_mal1/cluswav/tet.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 19968,
+          "path": "female1/m_mal1/cluswav/tet.xls",
+          "type": "file"
+        },
+        {
+          "bytes": 3177,
+          "path": "female1/m_mal1/female1_m_mal1.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 427136,
+          "path": "female1/m_mal1/images.db",
+          "type": "file"
+        },
+        {
+          "bytes": 9216,
+          "path": "female1/m_mal1/m_mal1_001.dbmpio",
+          "type": "file"
+        },
+        {
+          "bytes": 412498,
+          "path": "female1/m_mal1/m_mal1_001.zip",
+          "type": "file"
+        },
+        {
+          "bytes": 397,
+          "path": "female1/m_mal1/m_mal1_Content__001.txt",
+          "type": "file"
+        },
+        {
+          "bytes": 0,
+          "path": "female1/m_mal1/original_files",
+          "type": "directory"
+        },
+        {
+          "bytes": 17352,
+          "path": "female1/m_mal1/original_files/m_mal1_distance_272.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 19350,
+          "path": "female1/m_mal1/original_files/m_mal1_distance_347.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 16792,
+          "path": "female1/m_mal1/original_files/m_mal1_distance_85.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9286,
+          "path": "female1/m_mal1/original_files/m_mal1_hat_1006.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9786,
+          "path": "female1/m_mal1/original_files/m_mal1_hat_1011.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9072,
+          "path": "female1/m_mal1/original_files/m_mal1_hat_1018.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7190,
+          "path": "female1/m_mal1/original_files/m_mal1_kackle_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8058,
+          "path": "female1/m_mal1/original_files/m_mal1_kackle_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9116,
+          "path": "female1/m_mal1/original_files/m_mal1_kackle_6.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 84798,
+          "path": "female1/m_mal1/original_files/m_mal1_song_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 86040,
+          "path": "female1/m_mal1/original_files/m_mal1_song_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 73116,
+          "path": "female1/m_mal1/original_files/m_mal1_song_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8494,
+          "path": "female1/m_mal1/original_files/m_mal1_stack_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9364,
+          "path": "female1/m_mal1/original_files/m_mal1_stack_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10608,
+          "path": "female1/m_mal1/original_files/m_mal1_stack_6.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7252,
+          "path": "female1/m_mal1/original_files/m_mal1_tet_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8434,
+          "path": "female1/m_mal1/original_files/m_mal1_tet_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7004,
+          "path": "female1/m_mal1/original_files/m_mal1_tet_7.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 32,
+          "path": "female1/m_mal1/saveresult.bin",
+          "type": "file"
+        },
+        {
+          "bytes": 7936,
+          "path": "female1/m_mal1/spectra.daf",
+          "type": "file"
+        },
+        {
+          "bytes": 66816,
+          "path": "female1/m_mal1/spectra.dat",
+          "type": "file"
+        },
+        {
+          "bytes": 0,
+          "path": "female1/uf_mal11",
+          "type": "directory"
+        },
+        {
+          "bytes": 431378,
+          "path": "female1/uf_mal11/1_000000_101010.wav.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7680,
+          "path": "female1/uf_mal11/Thumbs.db",
+          "type": "file"
+        },
+        {
+          "bytes": 4731,
+          "path": "female1/uf_mal11/call_parameters.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 18909,
+          "path": "female1/uf_mal11/cluster_0.png",
+          "type": "file"
+        },
+        {
+          "bytes": 16491,
+          "path": "female1/uf_mal11/cluster_1.png",
+          "type": "file"
+        },
+        {
+          "bytes": 40238,
+          "path": "female1/uf_mal11/cluster_2.png",
+          "type": "file"
+        },
+        {
+          "bytes": 18722,
+          "path": "female1/uf_mal11/cluster_3.png",
+          "type": "file"
+        },
+        {
+          "bytes": 90285,
+          "path": "female1/uf_mal11/cluster_4.png",
+          "type": "file"
+        },
+        {
+          "bytes": 21696,
+          "path": "female1/uf_mal11/cluster_6.png",
+          "type": "file"
+        },
+        {
+          "bytes": 17887,
+          "path": "female1/uf_mal11/cluster_8.png",
+          "type": "file"
+        },
+        {
+          "bytes": 0,
+          "path": "female1/uf_mal11/cluswav",
+          "type": "directory"
+        },
+        {
+          "bytes": 4258,
+          "path": "female1/uf_mal11/cluswav/call_parameters_unfamiliar.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 533,
+          "path": "female1/uf_mal11/cluswav/distance.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 105656,
+          "path": "female1/uf_mal11/cluswav/distance.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 19968,
+          "path": "female1/uf_mal11/cluswav/distance.xls",
+          "type": "file"
+        },
+        {
+          "bytes": 513,
+          "path": "female1/uf_mal11/cluswav/hat.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 22934,
+          "path": "female1/uf_mal11/cluswav/hat.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 19968,
+          "path": "female1/uf_mal11/cluswav/hat.xls",
+          "type": "file"
+        },
+        {
+          "bytes": 522,
+          "path": "female1/uf_mal11/cluswav/kackle.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 31562,
+          "path": "female1/uf_mal11/cluswav/kackle.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 19968,
+          "path": "female1/uf_mal11/cluswav/kackle.xls",
+          "type": "file"
+        },
+        {
+          "bytes": 2682,
+          "path": "female1/uf_mal11/cluswav/song.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 218340,
+          "path": "female1/uf_mal11/cluswav/song.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 31744,
+          "path": "female1/uf_mal11/cluswav/song.xls",
+          "type": "file"
+        },
+        {
+          "bytes": 525,
+          "path": "female1/uf_mal11/cluswav/stack.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 21698,
+          "path": "female1/uf_mal11/cluswav/stack.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 19968,
+          "path": "female1/uf_mal11/cluswav/stack.xls",
+          "type": "file"
+        },
+        {
+          "bytes": 518,
+          "path": "female1/uf_mal11/cluswav/tet.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 25928,
+          "path": "female1/uf_mal11/cluswav/tet.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 19968,
+          "path": "female1/uf_mal11/cluswav/tet.xls",
+          "type": "file"
+        },
+        {
+          "bytes": 3306,
+          "path": "female1/uf_mal11/female1_uf_mal11.csv",
+          "type": "file"
+        },
+        {
+          "bytes": 477256,
+          "path": "female1/uf_mal11/images.db",
+          "type": "file"
+        },
+        {
+          "bytes": 0,
+          "path": "female1/uf_mal11/original_files",
+          "type": "directory"
+        },
+        {
+          "bytes": 36564,
+          "path": "female1/uf_mal11/original_files/uf_mal11_distance_108.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 35472,
+          "path": "female1/uf_mal11/original_files/uf_mal11_distance_88.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 35404,
+          "path": "female1/uf_mal11/original_files/uf_mal11_distance_97.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 6754,
+          "path": "female1/uf_mal11/original_files/uf_mal11_hat_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7132,
+          "path": "female1/uf_mal11/original_files/uf_mal11_hat_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7116,
+          "path": "female1/uf_mal11/original_files/uf_mal11_hat_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10380,
+          "path": "female1/uf_mal11/original_files/uf_mal11_kackle_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11630,
+          "path": "female1/uf_mal11/original_files/uf_mal11_kackle_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9610,
+          "path": "female1/uf_mal11/original_files/uf_mal11_kackle_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 66578,
+          "path": "female1/uf_mal11/original_files/uf_mal11_song_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 83886,
+          "path": "female1/uf_mal11/original_files/uf_mal11_song_6.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 66194,
+          "path": "female1/uf_mal11/original_files/uf_mal11_song_9.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7832,
+          "path": "female1/uf_mal11/original_files/uf_mal11_stack_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 6870,
+          "path": "female1/uf_mal11/original_files/uf_mal11_stack_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8506,
+          "path": "female1/uf_mal11/original_files/uf_mal11_stack_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7422,
+          "path": "female1/uf_mal11/original_files/uf_mal11_tet_20.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7304,
+          "path": "female1/uf_mal11/original_files/uf_mal11_tet_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8650,
+          "path": "female1/uf_mal11/original_files/uf_mal11_tet_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 2870454,
+          "path": "female1/uf_mal11/result.bmp",
+          "type": "file"
+        },
+        {
+          "bytes": 33,
+          "path": "female1/uf_mal11/saveresult.bin",
+          "type": "file"
+        },
+        {
+          "bytes": 8184,
+          "path": "female1/uf_mal11/spectra.daf",
+          "type": "file"
+        },
+        {
+          "bytes": 68904,
+          "path": "female1/uf_mal11/spectra.dat",
+          "type": "file"
+        },
+        {
+          "bytes": 9216,
+          "path": "female1/uf_mal11/uf_mal11_001.dbmpio",
+          "type": "file"
+        },
+        {
+          "bytes": 434748,
+          "path": "female1/uf_mal11/uf_mal11_001.zip",
+          "type": "file"
+        },
+        {
+          "bytes": 424,
+          "path": "female1/uf_mal11/uf_mal11_Content__001.txt",
+          "type": "file"
+        },
+        {
+          "bytes": 0,
+          "path": "male1",
+          "type": "directory"
+        },
+        {
+          "bytes": 32282,
+          "path": "male1/f_fem5_distance_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 33760,
+          "path": "male1/f_fem5_distance_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 26418,
+          "path": "male1/f_fem5_distance_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9514,
+          "path": "male1/f_fem5_hat_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9048,
+          "path": "male1/f_fem5_hat_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8238,
+          "path": "male1/f_fem5_hat_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10780,
+          "path": "male1/f_fem5_kackle_17.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10148,
+          "path": "male1/f_fem5_kackle_21.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10744,
+          "path": "male1/f_fem5_kackle_A.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12032,
+          "path": "male1/f_fem5_stack_C.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12218,
+          "path": "male1/f_fem5_stack_F.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12828,
+          "path": "male1/f_fem5_stack_G.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8574,
+          "path": "male1/f_fem5_tet_10.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9070,
+          "path": "male1/f_fem5_tet_19.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8720,
+          "path": "male1/f_fem5_tet_9.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 24514,
+          "path": "male1/m_fem1_distance_1a.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 24968,
+          "path": "male1/m_fem1_distance_2a.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 24850,
+          "path": "male1/m_fem1_distance_331.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9142,
+          "path": "male1/m_fem1_hat_736.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9466,
+          "path": "male1/m_fem1_hat_742.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9690,
+          "path": "male1/m_fem1_hat_743.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7782,
+          "path": "male1/m_fem1_kackle_762.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8518,
+          "path": "male1/m_fem1_kackle_763.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8988,
+          "path": "male1/m_fem1_kackle_772.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13226,
+          "path": "male1/m_fem1_stack_10.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10948,
+          "path": "male1/m_fem1_stack_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10980,
+          "path": "male1/m_fem1_stack_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 5438,
+          "path": "male1/m_fem1_tet_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 6122,
+          "path": "male1/m_fem1_tet_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 6726,
+          "path": "male1/m_fem1_tet_9.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 25340,
+          "path": "male1/uf_fem11_distance_11.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 32430,
+          "path": "male1/uf_fem11_distance_13.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 20474,
+          "path": "male1/uf_fem11_distance_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11486,
+          "path": "male1/uf_fem11_stack_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11966,
+          "path": "male1/uf_fem11_stack_10.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11678,
+          "path": "male1/uf_fem11_stack_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 6870,
+          "path": "male1/uf_fem11_tet_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8168,
+          "path": "male1/uf_fem11_tet_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7688,
+          "path": "male1/uf_fem11_tet_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8632,
+          "path": "male1/uf_fem9_hat_17.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8788,
+          "path": "male1/uf_fem9_hat_18.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7248,
+          "path": "male1/uf_fem9_hat_22.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11792,
+          "path": "male1/uf_fem9_kackle_A.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11116,
+          "path": "male1/uf_fem9_kackle_B.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11392,
+          "path": "male1/uf_fem9_kackle_C.wav",
+          "type": "file"
+        }
+      ],
+      "other": 0
+    },
+    "wav_files_playback/couple11.tar": {
+      "by_extension": {
+        ".dbmpio": 1,
+        ".wav": 96
+      },
+      "files": 97,
+      "members": [
+        {
+          "bytes": 0,
+          "path": "female11",
+          "type": "directory"
+        },
+        {
+          "bytes": 14336,
+          "path": "female11/f11_pb_calls_001.dbmpio",
+          "type": "file"
+        },
+        {
+          "bytes": 25522,
+          "path": "female11/f_mal8_distance_10.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 27044,
+          "path": "female11/f_mal8_distance_7.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 33100,
+          "path": "female11/f_mal8_distance_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7364,
+          "path": "female11/f_mal8_hat_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8382,
+          "path": "female11/f_mal8_hat_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7502,
+          "path": "female11/f_mal8_hat_7.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13288,
+          "path": "female11/f_mal8_kackle_10.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12852,
+          "path": "female11/f_mal8_kackle_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10910,
+          "path": "female11/f_mal8_kackle_9.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 55758,
+          "path": "female11/f_mal8_song_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 57688,
+          "path": "female11/f_mal8_song_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 69468,
+          "path": "female11/f_mal8_song_9.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13878,
+          "path": "female11/f_mal8_stack_10.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13754,
+          "path": "female11/f_mal8_stack_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13546,
+          "path": "female11/f_mal8_stack_7.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9836,
+          "path": "female11/f_mal8_tet_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9314,
+          "path": "female11/f_mal8_tet_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8844,
+          "path": "female11/f_mal8_tet_9.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 36564,
+          "path": "female11/m_mal11_distance_108.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 35472,
+          "path": "female11/m_mal11_distance_88.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 35404,
+          "path": "female11/m_mal11_distance_97.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 6754,
+          "path": "female11/m_mal11_hat_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7132,
+          "path": "female11/m_mal11_hat_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7116,
+          "path": "female11/m_mal11_hat_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10380,
+          "path": "female11/m_mal11_kackle_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11630,
+          "path": "female11/m_mal11_kackle_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9610,
+          "path": "female11/m_mal11_kackle_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 66578,
+          "path": "female11/m_mal11_song_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 83886,
+          "path": "female11/m_mal11_song_6.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 66194,
+          "path": "female11/m_mal11_song_9.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7832,
+          "path": "female11/m_mal11_stack_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 6870,
+          "path": "female11/m_mal11_stack_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8506,
+          "path": "female11/m_mal11_stack_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7422,
+          "path": "female11/m_mal11_tet_20.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7304,
+          "path": "female11/m_mal11_tet_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8650,
+          "path": "female11/m_mal11_tet_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 18030,
+          "path": "female11/uf_mal2_distance_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 16214,
+          "path": "female11/uf_mal2_distance_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 15786,
+          "path": "female11/uf_mal2_distance_7.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9268,
+          "path": "female11/uf_mal2_hat_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 6220,
+          "path": "female11/uf_mal2_hat_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 6642,
+          "path": "female11/uf_mal2_hat_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 126198,
+          "path": "female11/uf_mal2_song_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 88828,
+          "path": "female11/uf_mal2_song_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 104308,
+          "path": "female11/uf_mal2_song_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9138,
+          "path": "female11/uf_mal2_stack_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12562,
+          "path": "female11/uf_mal2_stack_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9920,
+          "path": "female11/uf_mal2_stack_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 6302,
+          "path": "female11/uf_mal2_tet_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 5774,
+          "path": "female11/uf_mal2_tet_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 4780,
+          "path": "female11/uf_mal2_tet_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10714,
+          "path": "female11/uf_mal5_kackle_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9552,
+          "path": "female11/uf_mal5_kackle_18.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10016,
+          "path": "female11/uf_mal5_kackle_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 0,
+          "path": "male11",
+          "type": "directory"
+        },
+        {
+          "bytes": 23924,
+          "path": "male11/f_fem8_distance_3398.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 21764,
+          "path": "male11/f_fem8_distance_3449.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 23534,
+          "path": "male11/f_fem8_distance_3451.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11254,
+          "path": "male11/f_fem8_hat_3633.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10148,
+          "path": "male11/f_fem8_hat_3635.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11504,
+          "path": "male11/f_fem8_hat_3636.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10344,
+          "path": "male11/f_fem8_kackle_3615.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10760,
+          "path": "male11/f_fem8_kackle_3621.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10092,
+          "path": "male11/f_fem8_kackle_3630.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13154,
+          "path": "male11/f_fem8_stack_1122.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13170,
+          "path": "male11/f_fem8_stack_1321.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12908,
+          "path": "male11/f_fem8_stack_670.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8962,
+          "path": "male11/f_fem8_tet_15.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9574,
+          "path": "male11/f_fem8_tet_16.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10154,
+          "path": "male11/f_fem8_tet_21.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 25340,
+          "path": "male11/m_fem11_distance_11.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 32430,
+          "path": "male11/m_fem11_distance_13.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 20474,
+          "path": "male11/m_fem11_distance_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7472,
+          "path": "male11/m_fem11_hat_10.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7754,
+          "path": "male11/m_fem11_hat_11.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8042,
+          "path": "male11/m_fem11_hat_12.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11486,
+          "path": "male11/m_fem11_stack_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11966,
+          "path": "male11/m_fem11_stack_10.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11678,
+          "path": "male11/m_fem11_stack_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 6870,
+          "path": "male11/m_fem11_tet_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8168,
+          "path": "male11/m_fem11_tet_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7688,
+          "path": "male11/m_fem11_tet_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 21864,
+          "path": "male11/uf_fem2_distance_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 22594,
+          "path": "male11/uf_fem2_distance_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 19840,
+          "path": "male11/uf_fem2_distance_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8072,
+          "path": "male11/uf_fem2_hat_12.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7900,
+          "path": "male11/uf_fem2_hat_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7864,
+          "path": "male11/uf_fem2_hat_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 15698,
+          "path": "male11/uf_fem2_kackle_10027736_14.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11162,
+          "path": "male11/uf_fem2_kackle_E.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10458,
+          "path": "male11/uf_fem2_kackle_F.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12038,
+          "path": "male11/uf_fem2_stack_13.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11710,
+          "path": "male11/uf_fem2_stack_6.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12034,
+          "path": "male11/uf_fem2_stack_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8714,
+          "path": "male11/uf_fem2_tet_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8056,
+          "path": "male11/uf_fem2_tet_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8124,
+          "path": "male11/uf_fem2_tet_5.wav",
+          "type": "file"
+        }
+      ],
+      "other": 0
+    },
+    "wav_files_playback/couple2.tar": {
+      "by_extension": {
+        ".dbmpio": 2,
+        ".wav": 96
+      },
+      "files": 98,
+      "members": [
+        {
+          "bytes": 0,
+          "path": "female2",
+          "type": "directory"
+        },
+        {
+          "bytes": 13312,
+          "path": "female2/f2_pb_calls_001.dbmpio",
+          "type": "file"
+        },
+        {
+          "bytes": 14812,
+          "path": "female2/f_mal5_distance_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13948,
+          "path": "female2/f_mal5_distance_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13986,
+          "path": "female2/f_mal5_distance_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7780,
+          "path": "female2/f_mal5_hat_11.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8608,
+          "path": "female2/f_mal5_hat_25.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7912,
+          "path": "female2/f_mal5_hat_6.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10714,
+          "path": "female2/f_mal5_kackle_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9552,
+          "path": "female2/f_mal5_kackle_18.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10016,
+          "path": "female2/f_mal5_kackle_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 101776,
+          "path": "female2/f_mal5_song_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 97862,
+          "path": "female2/f_mal5_song_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 95372,
+          "path": "female2/f_mal5_song_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8646,
+          "path": "female2/f_mal5_stack_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8580,
+          "path": "female2/f_mal5_stack_6.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8744,
+          "path": "female2/f_mal5_stack_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8140,
+          "path": "female2/f_mal5_tet_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8956,
+          "path": "female2/f_mal5_tet_A.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8948,
+          "path": "female2/f_mal5_tet_G.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 18030,
+          "path": "female2/m_mal2_distance_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 16214,
+          "path": "female2/m_mal2_distance_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 15786,
+          "path": "female2/m_mal2_distance_7.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9268,
+          "path": "female2/m_mal2_hat_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 6220,
+          "path": "female2/m_mal2_hat_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 6642,
+          "path": "female2/m_mal2_hat_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 126198,
+          "path": "female2/m_mal2_song_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 88828,
+          "path": "female2/m_mal2_song_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 104308,
+          "path": "female2/m_mal2_song_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9138,
+          "path": "female2/m_mal2_stack_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12562,
+          "path": "female2/m_mal2_stack_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9920,
+          "path": "female2/m_mal2_stack_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 6302,
+          "path": "female2/m_mal2_tet_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 5774,
+          "path": "female2/m_mal2_tet_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 4780,
+          "path": "female2/m_mal2_tet_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7364,
+          "path": "female2/uf_mal8_hat_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8382,
+          "path": "female2/uf_mal8_hat_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7502,
+          "path": "female2/uf_mal8_hat_7.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 17688,
+          "path": "female2/uf_mal9_distance_3472.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 21130,
+          "path": "female2/uf_mal9_distance_3482.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 19356,
+          "path": "female2/uf_mal9_distance_3553.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11094,
+          "path": "female2/uf_mal9_kackle_12.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9420,
+          "path": "female2/uf_mal9_kackle_22.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9784,
+          "path": "female2/uf_mal9_kackle_27.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 74622,
+          "path": "female2/uf_mal9_song_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 74886,
+          "path": "female2/uf_mal9_song_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 73558,
+          "path": "female2/uf_mal9_song_6.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8314,
+          "path": "female2/uf_mal9_stack_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8162,
+          "path": "female2/uf_mal9_stack_6.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8088,
+          "path": "female2/uf_mal9_stack_7.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 6964,
+          "path": "female2/uf_mal9_tet_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7066,
+          "path": "female2/uf_mal9_tet_11.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 5990,
+          "path": "female2/uf_mal9_tet_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 0,
+          "path": "male2",
+          "type": "directory"
+        },
+        {
+          "bytes": 32282,
+          "path": "male2/f_fem5_distance_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 33760,
+          "path": "male2/f_fem5_distance_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 26418,
+          "path": "male2/f_fem5_distance_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9514,
+          "path": "male2/f_fem5_hat_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9048,
+          "path": "male2/f_fem5_hat_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8238,
+          "path": "male2/f_fem5_hat_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10780,
+          "path": "male2/f_fem5_kackle_17.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10148,
+          "path": "male2/f_fem5_kackle_21.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10744,
+          "path": "male2/f_fem5_kackle_A.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12032,
+          "path": "male2/f_fem5_stack_C.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12218,
+          "path": "male2/f_fem5_stack_F.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12828,
+          "path": "male2/f_fem5_stack_G.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8574,
+          "path": "male2/f_fem5_tet_10.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9070,
+          "path": "male2/f_fem5_tet_19.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8720,
+          "path": "male2/f_fem5_tet_9.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12288,
+          "path": "male2/m2_pb_calls_001.dbmpio",
+          "type": "file"
+        },
+        {
+          "bytes": 21864,
+          "path": "male2/m_fem2_distance_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 22594,
+          "path": "male2/m_fem2_distance_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 19840,
+          "path": "male2/m_fem2_distance_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8072,
+          "path": "male2/m_fem2_hat_12.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7900,
+          "path": "male2/m_fem2_hat_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7864,
+          "path": "male2/m_fem2_hat_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 15698,
+          "path": "male2/m_fem2_kackle_10027736_14.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11162,
+          "path": "male2/m_fem2_kackle_E.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10458,
+          "path": "male2/m_fem2_kackle_F.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12038,
+          "path": "male2/m_fem2_stack_13.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11710,
+          "path": "male2/m_fem2_stack_6.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12034,
+          "path": "male2/m_fem2_stack_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8714,
+          "path": "male2/m_fem2_tet_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8056,
+          "path": "male2/m_fem2_tet_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8124,
+          "path": "male2/m_fem2_tet_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 38794,
+          "path": "male2/uf_fem9_distance_A.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 30046,
+          "path": "male2/uf_fem9_distance_B.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 28846,
+          "path": "male2/uf_fem9_distance_D.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8632,
+          "path": "male2/uf_fem9_hat_17.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8788,
+          "path": "male2/uf_fem9_hat_18.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7248,
+          "path": "male2/uf_fem9_hat_22.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11792,
+          "path": "male2/uf_fem9_kackle_A.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11116,
+          "path": "male2/uf_fem9_kackle_B.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11392,
+          "path": "male2/uf_fem9_kackle_C.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10400,
+          "path": "male2/uf_fem9_stack_A.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10858,
+          "path": "male2/uf_fem9_stack_B.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9892,
+          "path": "male2/uf_fem9_stack_C.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8844,
+          "path": "male2/uf_fem9_tet_D.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8844,
+          "path": "male2/uf_fem9_tet_E.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8920,
+          "path": "male2/uf_fem9_tet_F.wav",
+          "type": "file"
+        }
+      ],
+      "other": 0
+    },
+    "wav_files_playback/couple5.tar": {
+      "by_extension": {
+        ".wav": 99
+      },
+      "files": 99,
+      "members": [
+        {
+          "bytes": 0,
+          "path": "female5",
+          "type": "directory"
+        },
+        {
+          "bytes": 17352,
+          "path": "female5/f_mal1_distance_272.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 19350,
+          "path": "female5/f_mal1_distance_347.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 16792,
+          "path": "female5/f_mal1_distance_85.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9286,
+          "path": "female5/f_mal1_hat_1006.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9786,
+          "path": "female5/f_mal1_hat_1011.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9072,
+          "path": "female5/f_mal1_hat_1018.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7190,
+          "path": "female5/f_mal1_kackle_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8058,
+          "path": "female5/f_mal1_kackle_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9116,
+          "path": "female5/f_mal1_kackle_6.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 84798,
+          "path": "female5/f_mal1_song_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 86040,
+          "path": "female5/f_mal1_song_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 73116,
+          "path": "female5/f_mal1_song_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8494,
+          "path": "female5/f_mal1_stack_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9364,
+          "path": "female5/f_mal1_stack_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10608,
+          "path": "female5/f_mal1_stack_6.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7252,
+          "path": "female5/f_mal1_tet_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8434,
+          "path": "female5/f_mal1_tet_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7004,
+          "path": "female5/f_mal1_tet_7.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 14812,
+          "path": "female5/m_mal5_distance_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13948,
+          "path": "female5/m_mal5_distance_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13986,
+          "path": "female5/m_mal5_distance_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7780,
+          "path": "female5/m_mal5_hat_11.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8608,
+          "path": "female5/m_mal5_hat_25.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7912,
+          "path": "female5/m_mal5_hat_6.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10714,
+          "path": "female5/m_mal5_kackle_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9552,
+          "path": "female5/m_mal5_kackle_18.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10016,
+          "path": "female5/m_mal5_kackle_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 101776,
+          "path": "female5/m_mal5_song_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 97862,
+          "path": "female5/m_mal5_song_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 95372,
+          "path": "female5/m_mal5_song_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8646,
+          "path": "female5/m_mal5_stack_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8580,
+          "path": "female5/m_mal5_stack_6.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8744,
+          "path": "female5/m_mal5_stack_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8140,
+          "path": "female5/m_mal5_tet_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8956,
+          "path": "female5/m_mal5_tet_A.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8948,
+          "path": "female5/m_mal5_tet_G.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 25522,
+          "path": "female5/uf_mal8_distance_10.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 27044,
+          "path": "female5/uf_mal8_distance_7.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 33100,
+          "path": "female5/uf_mal8_distance_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7364,
+          "path": "female5/uf_mal8_hat_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8382,
+          "path": "female5/uf_mal8_hat_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7502,
+          "path": "female5/uf_mal8_hat_7.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13288,
+          "path": "female5/uf_mal8_kackle_10.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12852,
+          "path": "female5/uf_mal8_kackle_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10910,
+          "path": "female5/uf_mal8_kackle_9.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 55758,
+          "path": "female5/uf_mal8_song_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 57688,
+          "path": "female5/uf_mal8_song_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 69468,
+          "path": "female5/uf_mal8_song_9.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13878,
+          "path": "female5/uf_mal8_stack_10.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13754,
+          "path": "female5/uf_mal8_stack_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13546,
+          "path": "female5/uf_mal8_stack_7.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9836,
+          "path": "female5/uf_mal8_tet_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9314,
+          "path": "female5/uf_mal8_tet_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8844,
+          "path": "female5/uf_mal8_tet_9.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 0,
+          "path": "male5",
+          "type": "directory"
+        },
+        {
+          "bytes": 24514,
+          "path": "male5/f_fem1_distance_1a.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 24968,
+          "path": "male5/f_fem1_distance_2a.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 24850,
+          "path": "male5/f_fem1_distance_331.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9142,
+          "path": "male5/f_fem1_hat_736.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9466,
+          "path": "male5/f_fem1_hat_742.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9690,
+          "path": "male5/f_fem1_hat_743.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7782,
+          "path": "male5/f_fem1_kackle_762.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8518,
+          "path": "male5/f_fem1_kackle_763.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8988,
+          "path": "male5/f_fem1_kackle_772.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13226,
+          "path": "male5/f_fem1_stack_10.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10948,
+          "path": "male5/f_fem1_stack_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10980,
+          "path": "male5/f_fem1_stack_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 5438,
+          "path": "male5/f_fem1_tet_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 6122,
+          "path": "male5/f_fem1_tet_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 6726,
+          "path": "male5/f_fem1_tet_9.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 32282,
+          "path": "male5/m_fem5_distance_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 33760,
+          "path": "male5/m_fem5_distance_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 26418,
+          "path": "male5/m_fem5_distance_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9514,
+          "path": "male5/m_fem5_hat_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9048,
+          "path": "male5/m_fem5_hat_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8238,
+          "path": "male5/m_fem5_hat_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10780,
+          "path": "male5/m_fem5_kackle_17.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10148,
+          "path": "male5/m_fem5_kackle_21.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10744,
+          "path": "male5/m_fem5_kackle_A.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12032,
+          "path": "male5/m_fem5_stack_C.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12218,
+          "path": "male5/m_fem5_stack_F.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12828,
+          "path": "male5/m_fem5_stack_G.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8574,
+          "path": "male5/m_fem5_tet_10.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9070,
+          "path": "male5/m_fem5_tet_19.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8720,
+          "path": "male5/m_fem5_tet_9.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 23924,
+          "path": "male5/uf_fem8_distance_3398.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 21764,
+          "path": "male5/uf_fem8_distance_3449.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 23534,
+          "path": "male5/uf_fem8_distance_3451.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11254,
+          "path": "male5/uf_fem8_hat_3633.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10148,
+          "path": "male5/uf_fem8_hat_3635.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11504,
+          "path": "male5/uf_fem8_hat_3636.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10344,
+          "path": "male5/uf_fem8_kackle_3615.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10760,
+          "path": "male5/uf_fem8_kackle_3621.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10092,
+          "path": "male5/uf_fem8_kackle_3630.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13154,
+          "path": "male5/uf_fem8_stack_1122.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13170,
+          "path": "male5/uf_fem8_stack_1321.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12908,
+          "path": "male5/uf_fem8_stack_670.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8962,
+          "path": "male5/uf_fem8_tet_15.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9574,
+          "path": "male5/uf_fem8_tet_16.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10154,
+          "path": "male5/uf_fem8_tet_21.wav",
+          "type": "file"
+        }
+      ],
+      "other": 0
+    },
+    "wav_files_playback/couple8.tar": {
+      "by_extension": {
+        ".dbmpio": 1,
+        ".wav": 96
+      },
+      "files": 97,
+      "members": [
+        {
+          "bytes": 0,
+          "path": "female8",
+          "type": "directory"
+        },
+        {
+          "bytes": 14336,
+          "path": "female8/f8_pb_calls_001.dbmpio",
+          "type": "file"
+        },
+        {
+          "bytes": 36564,
+          "path": "female8/f_mal11_distance_108.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 35472,
+          "path": "female8/f_mal11_distance_88.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 35404,
+          "path": "female8/f_mal11_distance_97.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 6754,
+          "path": "female8/f_mal11_hat_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7132,
+          "path": "female8/f_mal11_hat_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7116,
+          "path": "female8/f_mal11_hat_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10380,
+          "path": "female8/f_mal11_kackle_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11630,
+          "path": "female8/f_mal11_kackle_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9610,
+          "path": "female8/f_mal11_kackle_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 66578,
+          "path": "female8/f_mal11_song_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 83886,
+          "path": "female8/f_mal11_song_6.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 66194,
+          "path": "female8/f_mal11_song_9.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7832,
+          "path": "female8/f_mal11_stack_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 6870,
+          "path": "female8/f_mal11_stack_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8506,
+          "path": "female8/f_mal11_stack_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7422,
+          "path": "female8/f_mal11_tet_20.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7304,
+          "path": "female8/f_mal11_tet_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8650,
+          "path": "female8/f_mal11_tet_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 25522,
+          "path": "female8/m_mal8_distance_10.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 27044,
+          "path": "female8/m_mal8_distance_7.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 33100,
+          "path": "female8/m_mal8_distance_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7364,
+          "path": "female8/m_mal8_hat_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8382,
+          "path": "female8/m_mal8_hat_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7502,
+          "path": "female8/m_mal8_hat_7.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13288,
+          "path": "female8/m_mal8_kackle_10.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12852,
+          "path": "female8/m_mal8_kackle_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10910,
+          "path": "female8/m_mal8_kackle_9.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 55758,
+          "path": "female8/m_mal8_song_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 57688,
+          "path": "female8/m_mal8_song_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 69468,
+          "path": "female8/m_mal8_song_9.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13878,
+          "path": "female8/m_mal8_stack_10.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13754,
+          "path": "female8/m_mal8_stack_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13546,
+          "path": "female8/m_mal8_stack_7.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9836,
+          "path": "female8/m_mal8_tet_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9314,
+          "path": "female8/m_mal8_tet_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8844,
+          "path": "female8/m_mal8_tet_9.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 17352,
+          "path": "female8/uf_mal1_distance_272.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 19350,
+          "path": "female8/uf_mal1_distance_347.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 16792,
+          "path": "female8/uf_mal1_distance_85.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9286,
+          "path": "female8/uf_mal1_hat_1006.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9786,
+          "path": "female8/uf_mal1_hat_1011.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9072,
+          "path": "female8/uf_mal1_hat_1018.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7190,
+          "path": "female8/uf_mal1_kackle_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8058,
+          "path": "female8/uf_mal1_kackle_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9116,
+          "path": "female8/uf_mal1_kackle_6.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 84798,
+          "path": "female8/uf_mal1_song_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 86040,
+          "path": "female8/uf_mal1_song_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 73116,
+          "path": "female8/uf_mal1_song_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8494,
+          "path": "female8/uf_mal1_stack_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9364,
+          "path": "female8/uf_mal1_stack_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10608,
+          "path": "female8/uf_mal1_stack_6.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7252,
+          "path": "female8/uf_mal1_tet_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8434,
+          "path": "female8/uf_mal1_tet_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7004,
+          "path": "female8/uf_mal1_tet_7.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 0,
+          "path": "male8",
+          "type": "directory"
+        },
+        {
+          "bytes": 25340,
+          "path": "male8/f_fem11_distance_11.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 32430,
+          "path": "male8/f_fem11_distance_13.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 20474,
+          "path": "male8/f_fem11_distance_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7472,
+          "path": "male8/f_fem11_hat_10.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7754,
+          "path": "male8/f_fem11_hat_11.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8042,
+          "path": "male8/f_fem11_hat_12.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11486,
+          "path": "male8/f_fem11_stack_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11966,
+          "path": "male8/f_fem11_stack_10.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11678,
+          "path": "male8/f_fem11_stack_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 6870,
+          "path": "male8/f_fem11_tet_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8168,
+          "path": "male8/f_fem11_tet_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7688,
+          "path": "male8/f_fem11_tet_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 23924,
+          "path": "male8/m_fem8_distance_3398.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 21764,
+          "path": "male8/m_fem8_distance_3449.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 23534,
+          "path": "male8/m_fem8_distance_3451.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11254,
+          "path": "male8/m_fem8_hat_3633.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10148,
+          "path": "male8/m_fem8_hat_3635.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11504,
+          "path": "male8/m_fem8_hat_3636.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10344,
+          "path": "male8/m_fem8_kackle_3615.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10760,
+          "path": "male8/m_fem8_kackle_3621.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10092,
+          "path": "male8/m_fem8_kackle_3630.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13154,
+          "path": "male8/m_fem8_stack_1122.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13170,
+          "path": "male8/m_fem8_stack_1321.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12908,
+          "path": "male8/m_fem8_stack_670.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8962,
+          "path": "male8/m_fem8_tet_15.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9574,
+          "path": "male8/m_fem8_tet_16.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10154,
+          "path": "male8/m_fem8_tet_21.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 24514,
+          "path": "male8/uf_fem1_distance_1a.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 24968,
+          "path": "male8/uf_fem1_distance_2a.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 24850,
+          "path": "male8/uf_fem1_distance_331.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9142,
+          "path": "male8/uf_fem1_hat_736.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9466,
+          "path": "male8/uf_fem1_hat_742.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9690,
+          "path": "male8/uf_fem1_hat_743.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7782,
+          "path": "male8/uf_fem1_kackle_762.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8518,
+          "path": "male8/uf_fem1_kackle_763.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8988,
+          "path": "male8/uf_fem1_kackle_772.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13226,
+          "path": "male8/uf_fem1_stack_10.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10948,
+          "path": "male8/uf_fem1_stack_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10980,
+          "path": "male8/uf_fem1_stack_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 5438,
+          "path": "male8/uf_fem1_tet_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 6122,
+          "path": "male8/uf_fem1_tet_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 6726,
+          "path": "male8/uf_fem1_tet_9.wav",
+          "type": "file"
+        }
+      ],
+      "other": 0
+    },
+    "wav_files_playback/couple9.tar": {
+      "by_extension": {
+        ".wav": 90
+      },
+      "files": 90,
+      "members": [
+        {
+          "bytes": 0,
+          "path": "female9",
+          "type": "directory"
+        },
+        {
+          "bytes": 25522,
+          "path": "female9/f_mal8_distance_10.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 27044,
+          "path": "female9/f_mal8_distance_7.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 33100,
+          "path": "female9/f_mal8_distance_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13288,
+          "path": "female9/f_mal8_kackle_10.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12852,
+          "path": "female9/f_mal8_kackle_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10910,
+          "path": "female9/f_mal8_kackle_9.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 55758,
+          "path": "female9/f_mal8_song_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 57688,
+          "path": "female9/f_mal8_song_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 69468,
+          "path": "female9/f_mal8_song_9.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13878,
+          "path": "female9/f_mal8_stack_10.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13754,
+          "path": "female9/f_mal8_stack_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13546,
+          "path": "female9/f_mal8_stack_7.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9836,
+          "path": "female9/f_mal8_tet_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9314,
+          "path": "female9/f_mal8_tet_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8844,
+          "path": "female9/f_mal8_tet_9.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 17688,
+          "path": "female9/m_mal9_distance_3472.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 21130,
+          "path": "female9/m_mal9_distance_3482.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 19356,
+          "path": "female9/m_mal9_distance_3553.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11094,
+          "path": "female9/m_mal9_kackle_12.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9420,
+          "path": "female9/m_mal9_kackle_22.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9784,
+          "path": "female9/m_mal9_kackle_27.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 74622,
+          "path": "female9/m_mal9_song_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 74886,
+          "path": "female9/m_mal9_song_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 73558,
+          "path": "female9/m_mal9_song_6.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8314,
+          "path": "female9/m_mal9_stack_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8162,
+          "path": "female9/m_mal9_stack_6.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8088,
+          "path": "female9/m_mal9_stack_7.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 6964,
+          "path": "female9/m_mal9_tet_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7066,
+          "path": "female9/m_mal9_tet_11.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 5990,
+          "path": "female9/m_mal9_tet_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 14812,
+          "path": "female9/uf_mal5_distance_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13948,
+          "path": "female9/uf_mal5_distance_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13986,
+          "path": "female9/uf_mal5_distance_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10714,
+          "path": "female9/uf_mal5_kackle_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9552,
+          "path": "female9/uf_mal5_kackle_18.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10016,
+          "path": "female9/uf_mal5_kackle_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 101776,
+          "path": "female9/uf_mal5_song_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 97862,
+          "path": "female9/uf_mal5_song_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 95372,
+          "path": "female9/uf_mal5_song_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8646,
+          "path": "female9/uf_mal5_stack_4.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8580,
+          "path": "female9/uf_mal5_stack_6.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8744,
+          "path": "female9/uf_mal5_stack_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8140,
+          "path": "female9/uf_mal5_tet_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8956,
+          "path": "female9/uf_mal5_tet_A.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8948,
+          "path": "female9/uf_mal5_tet_G.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 0,
+          "path": "male9",
+          "type": "directory"
+        },
+        {
+          "bytes": 23924,
+          "path": "male9/f_fem8_distance_3398.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 21764,
+          "path": "male9/f_fem8_distance_3449.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 23534,
+          "path": "male9/f_fem8_distance_3451.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11254,
+          "path": "male9/f_fem8_hat_3633.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10148,
+          "path": "male9/f_fem8_hat_3635.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11504,
+          "path": "male9/f_fem8_hat_3636.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10344,
+          "path": "male9/f_fem8_kackle_3615.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10760,
+          "path": "male9/f_fem8_kackle_3621.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10092,
+          "path": "male9/f_fem8_kackle_3630.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13154,
+          "path": "male9/f_fem8_stack_1122.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 13170,
+          "path": "male9/f_fem8_stack_1321.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12908,
+          "path": "male9/f_fem8_stack_670.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8962,
+          "path": "male9/f_fem8_tet_15.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9574,
+          "path": "male9/f_fem8_tet_16.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10154,
+          "path": "male9/f_fem8_tet_21.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 38794,
+          "path": "male9/m_fem9_distance_A.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 30046,
+          "path": "male9/m_fem9_distance_B.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 28846,
+          "path": "male9/m_fem9_distance_D.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8632,
+          "path": "male9/m_fem9_hat_17.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8788,
+          "path": "male9/m_fem9_hat_18.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 7248,
+          "path": "male9/m_fem9_hat_22.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11792,
+          "path": "male9/m_fem9_kackle_A.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11116,
+          "path": "male9/m_fem9_kackle_B.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 11392,
+          "path": "male9/m_fem9_kackle_C.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10400,
+          "path": "male9/m_fem9_stack_A.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10858,
+          "path": "male9/m_fem9_stack_B.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9892,
+          "path": "male9/m_fem9_stack_C.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8844,
+          "path": "male9/m_fem9_tet_D.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8844,
+          "path": "male9/m_fem9_tet_E.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8920,
+          "path": "male9/m_fem9_tet_F.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 32282,
+          "path": "male9/uf_fem5_distance_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 33760,
+          "path": "male9/uf_fem5_distance_3.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 26418,
+          "path": "male9/uf_fem5_distance_8.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9514,
+          "path": "male9/uf_fem5_hat_1.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9048,
+          "path": "male9/uf_fem5_hat_2.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8238,
+          "path": "male9/uf_fem5_hat_5.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10780,
+          "path": "male9/uf_fem5_kackle_17.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10148,
+          "path": "male9/uf_fem5_kackle_21.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 10744,
+          "path": "male9/uf_fem5_kackle_A.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12032,
+          "path": "male9/uf_fem5_stack_C.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12218,
+          "path": "male9/uf_fem5_stack_F.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 12828,
+          "path": "male9/uf_fem5_stack_G.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8574,
+          "path": "male9/uf_fem5_tet_10.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 9070,
+          "path": "male9/uf_fem5_tet_19.wav",
+          "type": "file"
+        },
+        {
+          "bytes": 8720,
+          "path": "male9/uf_fem5_tet_9.wav",
+          "type": "file"
+        }
+      ],
+      "other": 0
+    }
+  },
+  "file": {
+    "bytes": 21430784,
+    "md5": "b4b48f2ce97c7b6976094f124f6b812d",
+    "name": "wav_files_playback.tar",
+    "sha256": "8241003d05b68aef89c8d3ca1f9b32079084a1eb85511f62e55797e8c7b253d3"
+  },
+  "post_hoc": "headers of nested tars and text of small .txt members",
+  "run": "A10",
+  "text": {
+    "wav_files_playback/help.txt": "file name code:\r\n\r\n\"f_male5_stack_2.wav\"  =  familiarity of the call  _  bird that emmits the call  _  calltype _ idnumber of the call   .wav"
+  }
+}

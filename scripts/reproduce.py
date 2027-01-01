@@ -67,6 +67,10 @@ def main():
     parser.add_argument("--s17-file", type=Path,
                         help="Also rerun the A08 S17 unit-key audit on a local workbook. "
                              "Keep its original file name, which the report records. Never downloads")
+    parser.add_argument("--s02-wav-dir", type=Path,
+                        help="Also relist the A10 member names from a local copy of the S02 playback "
+                             "archive. Reads tar headers, including those of the nested tars, "
+                             "and the text of help.txt. Decodes no audio. Never downloads")
     parser.add_argument("--s02-dir", type=Path,
                         help="Also rerun the A09 table audit and the B05 test on a folder with the four "
                              "S02 table archives. Never downloads")
@@ -78,6 +82,8 @@ def main():
         verify("h03_alarm")
         sample = ROOT / "experiments/h05_chorus/example.csv"
         verify("h05_chorus", "audit.py", [sample, "--a", "A", "--b", "B", "--band", "2000", "3000"])
+        # A10's cross-listener table needs no archive: it is rebuilt from two committed files.
+        verify("h01_stimulus_names", "cross.py", flags=["-I"], reference="cross.json")
         if args.s08_dir:
             # Isolated mode keeps Python from importing anything beside the data.
             verify("h05_mabi_coverage", "coverage.py", [args.s08_dir], flags=["-I"])
@@ -121,6 +127,12 @@ def main():
         else:
             print("Optional H01 S02 table audit and test require --s02-dir PATH. "
                   "See experiments/h01_mate_audit/README.md.")
+        if args.s02_wav_dir:
+            verify("h01_stimulus_names", "names.py", [args.s02_wav_dir], flags=["-I"])
+            verify("h01_stimulus_names", "nested.py", [args.s02_wav_dir], flags=["-I"], reference="nested.json")
+        else:
+            print("Optional H01 S02 playback name listing requires --s02-wav-dir PATH. "
+                  "See experiments/h01_stimulus_names/README.md.")
         if args.s10_extract:
             verify("h07_sync", "audit.py", [args.s10_extract], flags=["-I"])
         else:
