@@ -63,3 +63,10 @@ the commit that adds it. Later notes go under "After the listing".
 **Verdict under the frozen rule: not recovered.** The archive holds one folder with seven files: six nested tars, `couple1.tar`, `couple2.tar`, `couple5.tar`, `couple8.tar`, `couple9.tar` and `couple11.tar`, and `help.txt` (141 bytes). There is no audio member at this level, so conditions 2 and 3 have nothing to parse. The top-level names carry the pair label and nothing about source females.
 
 **Deviation, after the verdict.** The plan read "the tar headers" and did not foresee nested archives. [nested.py](nested.py) goes one level down: it holds each nested tar in memory, lists its headers, and prints the text of `help.txt`. No audio member is extracted, decoded or played. The script is committed before it runs. What it finds is read against the same five conditions, as a post hoc reading that does not replace the verdict.
+
+**After the nested listing.** `nested.py` was committed in `082b504` and then run; output [nested.json](nested.json). `help.txt` states the name code, and the nested names follow it. Read against the five conditions, post hoc and for the male listener folders:
+
+- Condition 2 fails as written: 22 of 598 audio members, all in the `female1` folder of `couple1.tar`, are working files outside the code. It holds for all 264 members of the male folders.
+- Conditions 3, 4 and 5 hold for the six males: every stack file names its source female, each male has one source female per category with his partner as the mate, and every listener, role, source and call type has three files.
+
+The frozen verdict stays **not recovered**. The table this plan described was built anyway by [cross.py](cross.py), as the plan allows only under "key recovered", so it is a second deviation. Two things were added after the table was seen: the rank column, and the comparison with one fixed order of the six females' recordings. Report: [README.md](README.md).
