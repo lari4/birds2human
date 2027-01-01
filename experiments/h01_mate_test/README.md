@@ -23,6 +23,7 @@ Report dated 2027-01-02.
 | Time (UTC) | Event |
 | --- | --- |
 | 2027-01-01 21:37 | A09 downloaded the archives and read design columns only ([audit](../h01_mate_audit/)). |
+| after 21:37 | A09 returned a frozen **no-go** on the trial labels. Its plan said not to plan a per-male ranking on S02 under that audit. The maintainer saw that result and approved this separate plan. |
 | by 21:56:21 | [`02fd13e`](https://github.com/lari4/birds2human/blob/02fd13e2d1611d9383b4c460eef4d27132a1050e/experiments/h01_mate_test/PLAN.md) on GitHub: plan, script and tests. |
 | 21:56:28 | First run on the archives. Output stored unchanged as [reference.json](reference.json). |
 
