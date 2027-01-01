@@ -8,7 +8,7 @@ S01–S14 were already listed and are not proposed again. S08 stays closed for a
 
 Update, 2026-12-30: by their record descriptions S12 has four sites and S13 seven, under the 8 supporting sites of the A02 rule, so neither can carry a test of H05 alone. S07 stays an open lead: its description gives no site count. See the [source requirements](H05_SOURCE_REQUIREMENTS.md).
 
-Update, 2027-01-02: S07 has four recordings, so it cannot reach eight sites either. A [second search for H05](SOURCE_SEARCH_2027-01.md) answers the AVISNet, WABAD, Weldy and microphone-array items left open below.
+Update, 2027-01-02: S07 has four recordings, so it cannot reach eight sites either. A [second search for H05](SOURCE_SEARCH_2027-01.md) answers the AVISNet and microphone-array items left open below and confirms the rejection of Weldy et al. WABAD stays open: its sites per study area, whether `MABI.zip` and `HAK.zip` are the S08 and S12 recordings, and which licence sentence governs.
 
 ## What would beat the last failures
 
