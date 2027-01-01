@@ -147,6 +147,7 @@ class RecordingOrder(unittest.TestCase):
         two = cross.build(listing(), scores(ORDER), simulations=20)["recording_order"]["chance_reference"]
         self.assertEqual(one, two)
         self.assertLess(one["share_with_fit_at_least_as_good"]["fit_trial1_read_trial2"], 0.5)
+        self.assertNotIn("chance_reference", cross.build(listing(), scores(ORDER))["recording_order"])
 
     def test_chance_reference_counts_fits_at_least_as_good(self):
         # Trial 1 follows one order exactly (18 of 18); trial 2 is flipped for two males (16 of 18).
@@ -187,7 +188,6 @@ class RecordingOrder(unittest.TestCase):
         self.assertEqual(stray["audio_members"]["unparsed_named_for_stack_calls"], 1)
         other = cross.build(listing(extra=("female9/sub/cluswav/tet.wav",)), scores(ORDER))
         self.assertEqual(other["conditions_post_hoc"]["3_source_for_every_stack_file"], "pass")
-        self.assertNotIn("chance_reference", cross.build(listing(), scores(ORDER))["recording_order"])
 
 
 class Committed(unittest.TestCase):
