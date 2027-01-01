@@ -1,4 +1,4 @@
-"""Checks for the B05 script on invented rows. Software only: no S02 value is used."""
+"""Checks for the B05 script on invented rows, plus the committed S02 result the report quotes (added after scoring)."""
 
 import hashlib
 import io
@@ -273,6 +273,21 @@ class Files(unittest.TestCase):
         self.assertEqual(reference["trials"]["trial2"]["points"], {"mate": 4.0, "familiar": 1.0, "unfamiliar": 1.0})
         self.assertEqual(reference["both_trials"]["mate_first_in_both"], 4)
         self.assertEqual(reference["latency_check"]["rows_used"], 11659)
+        positions = {t: v["order_control"]["points_by_position_in_block"] for t, v in reference["trials"].items()}
+        self.assertEqual(positions, {"trial1": {"1": 1.0, "2": 2.0, "3": 3.0}, "trial2": {"1": 4.0, "2": 0.0, "3": 2.0}})
+        sums = {t: v["most_answers"]["answer_count_sum"] for t, v in reference["trials"].items()}
+        self.assertEqual(sums, {"trial1": {"mate": 1031, "familiar": 178, "unfamiliar": 414},
+                                "trial2": {"mate": 780, "familiar": 826, "unfamiliar": 727}})
+        stack = {t: sum(sum(row["answers_with_latency"].values()) for row in v["per_male"]) for t, v in reference["trials"].items()}
+        self.assertEqual(stack, {"trial1": 1162, "trial2": 1610})
+        overlap = {t: sum(max(row["answer_count"], key=row["answer_count"].get) in row["first"] for row in v["per_male"])
+                   for t, v in reference["trials"].items()}
+        self.assertEqual(overlap, {"trial1": 5, "trial2": 4})
+        mate_position = {row["id"]: [v["per_male"][i]["played_position"]["mate"] for v in reference["trials"].values()]
+                         for i, row in enumerate(reference["trials"]["trial1"]["per_male"])}
+        self.assertEqual({m: mate_position[m] for m in ("male2", "male8", "male9", "male11")},
+                         {"male2": ["3", "1"], "male8": ["2", "1"], "male9": ["2", "1"], "male11": ["3", "3"]})
+        self.assertAlmostEqual(reference["both_trials"]["exact_tail_vs_one_ninth"], 0.001899, places=6)
         for trial in reference["trials"].values():
             self.assertEqual(sum(trial["points"].values()), trial["males_ranked"])
             self.assertEqual(sum(row["mate_points"] for row in trial["per_male"]), trial["points"]["mate"])
