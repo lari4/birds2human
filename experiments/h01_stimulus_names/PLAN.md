@@ -1,0 +1,59 @@
+# A10 · Do the S02 playback file names identify the source females?
+
+Written on 2027-01-02 before `wav_files_playback.tar` was downloaded. Frozen by
+the commit that adds it. Later notes go under "After the listing".
+
+- **Status and date.** Audit of file names. The outcomes of S02 for male
+  listeners were read in [B05](../h01_mate_test/) and are stored in its
+  `reference.json`. Anything this audit leads to is therefore exploratory.
+  Nobody in this project has listed or opened the playback archive.
+- **Closest result.** B05 left one rival open: one female's recorded calls are
+  answered fast by anyone, or a male knows the recording and not the bird.
+  [A09](../h01_mate_audit/) found no column that names the source female.
+- **Claim and rival.** Question: can each stack-call stimulus be tied to the
+  female that produced it, and to the males that heard it? No claim about
+  birds.
+- **Data.** S02, Dryad `10.5061/dryad.4g8b7` version 1, CC0, read from the
+  open Zenodo copy (record 4952970). One file: `wav_files_playback.tar`,
+  21,430,784 bytes, MD5 `b4b48f2ce97c7b6976094f124f6b812d` in both the Zenodo
+  record and the Dryad file list. Fetched without sign-in into an empty
+  directory outside Git.
+- **What is read.** The tar headers: member path, byte size and type. The
+  archive bytes are hashed to check the pin. No member is extracted. No audio
+  is decoded, played or measured. The archive stays out of Git; member names,
+  sizes and counts go into the report.
+- **Verdict, fixed here.**
+  - **Key recovered** if all of these hold:
+    1. The archive matches the pin.
+    2. One token rule, stated in a sentence, parses every audio member. System
+       files do not count.
+    3. The rule gives a source-bird label for every stack-call file.
+    4. For each of the six male listeners the source female of the mate, the
+       familiar and the unfamiliar series is identified, from the names alone
+       or from the names and the `couple` and `id` columns A09 read.
+    5. The number of files per source bird and call type is constant. The
+       Methods describe three exemplars.
+  - **Sources named, assignment unknown** if 2 and 3 hold and 4 does not.
+  - **Not recovered** otherwise.
+  No guessing: a label that could be a bird or something else counts as not
+  identified. The rule is not changed after the names are seen.
+- **If the key is recovered.** One exploratory table, from the per-male means
+  already stored by B05 and nothing else. For each female who was a stimulus
+  for two or more males: per trial, her role for each listener and whether she
+  was his fastest. The rival "a striking recording" predicts that a female is
+  fastest for her listeners whatever her role. The claim predicts that she is
+  fastest for her mate and not for the others. Counts only, no test: the
+  outcomes were seen before this plan.
+- **If it is not recovered.** Record what the names do carry and stop. The
+  rival stays open on S02.
+- **Failure.** An archive that does not match the pin, is not a plain tar or
+  holds more than 5,000 members stops the audit.
+- **Reproduction.**
+
+  ```sh
+  python3 -I experiments/h01_stimulus_names/names.py PATH_TO_FOLDER
+  ```
+
+  Tests on an invented archive: `python3 -m unittest tests.test_stimulus_names`.
+
+## After the listing
