@@ -209,3 +209,16 @@ Columns sorted from these names, the record's usage notes and the Methods, in [c
 Scope and measure come from the member names and the usage notes: `_tot` is the complete series, `first30` and `last30` the two supplementary analyses. `latency_males_tot.csv` is the one whole-series latency table for males. `ncalls_male_female.csv` is the one whole-series answer-count table and marks the listener's sex in a `sex` column.
 
 Seen in the type counts, before any value: `trial` is text in the latency tables and numeric in `ncalls_male_female.csv`. The fixed label rule maps `1` and `2` to trials A and B. If the two tables do not name call types or birds alike, condition 5 fails; the rule is not changed.
+
+2027-01-01 UTC · After pass 2. The frozen audit returned **no-go**. Condition 3 failed: every table except `ncalls_male_female.csv` and the baseline table writes the trial as `trial1` or `trial2`, and the fixed label set holds `A`, `B`, `1` and `2`. The decisive table `latency_males_tot.csv` therefore mapped no cell, and conditions 4 to 6 were not evaluated. The rule was not changed and the verdict stands. Output: [reference.json](reference.json).
+
+Deviations and additions, all after the verdict:
+
+- **[post_hoc.py](post_hoc.py)** reruns the frozen audit with `trial1` and `trial2` added to the trial labels and nothing else changed. It was committed (`c2bf9da`) before it ran. All six conditions pass: six male IDs, all in both trials, all with three familiarity categories for stack calls in trial 1, trial 2 and both. Silence is an absent latency cell with the series present in the count table (12 male series). Output: [post_hoc.json](post_hoc.json). That `trial1` is the paper's trial A is an assumption.
+- **[silence.py](silence.py)** was written after that. It reads design columns of the two decisive tables and, from `total`, only whether a series count is missing, zero or above zero. Of the 12 male series without latency rows, 7 have a count of zero, 1 a positive count, and 4 neither a count nor a `pb_order`; none is a stack series. Output: [silence.json](silence.json).
+- **`pb_cluster` is not a stimulus key.** The column was given the stimulus role before pass 2. It has 15 values for males, one for each call type and familiarity pair. No column names the source female or the exemplar.
+- **A fault in the plan.** The label sets were fixed from the paper's wording ("trial A", "trial B") without a rule for labels that carry a prefix. A plan for a key audit should map labels by a stated rule, for example "strip a leading `trial`", or list the labels as a condition of their own so that the other conditions are still evaluated.
+- **Female listeners.** Their design columns were read by the same passes and are in the outputs. The plan registered male listeners only; the register lists all twelve birds.
+
+The report is [README.md](README.md).
+

@@ -275,6 +275,80 @@ class MateAudit(unittest.TestCase):
         self.assertEqual(kinds["README.txt"]["documentation"], "Invented note about the files.")
         self.assertNotIn(SENTINEL, audit.dump(fixture.inventory()))
 
+    def test_post_hoc_adds_only_the_two_trial_labels(self):
+        import post_hoc
+        text = latency_rows().replace("\tA\t", "\ttrial1\t").replace("\tB\t", "\ttrial2\t")
+        fixture = self.make(latency=text, first30=False)
+        frozen = fixture.audit()
+        self.assertEqual(frozen["conditions"]["3_key_columns_present"], "fail")
+        self.assertEqual(frozen["verdict"], "no-go")
+        later = post_hoc.run(fixture.dir.name, fixture.config, inputs=fixture.inputs)
+        self.assertEqual(later["reading_post_hoc"], "go")
+        self.assertEqual(later["males_complete_for_stack"]["complete_both"], 6)
+        self.assertNotIn(SENTINEL, audit.dump(later))
+        self.assertNotIn("trial1", audit.TRIAL["A"])
+        other = self.make(latency=latency_rows().replace("\tA\t", "\tfirst\t"), first30=False)
+        self.assertEqual(post_hoc.run(other.dir.name, other.config, inputs=other.inputs)["reading_post_hoc"], "no-go")
+
+    def test_committed_results(self):
+        folder = ROOT / "experiments" / "h01_mate_audit"
+        reference = json.loads((folder / "reference.json").read_text(encoding="utf-8"))
+        self.assertEqual(reference["verdict"], "no-go")
+        self.assertEqual(reference["conditions"]["3_key_columns_present"], "fail")
+        decisive = reference["tables"]["m_f_latencies_data.tar::latency_males_tot.csv"]
+        self.assertEqual(decisive["labels"]["unmapped"], {"trial": ["trial1", "trial2"]})
+        later = json.loads((folder / "post_hoc.json").read_text(encoding="utf-8"))
+        self.assertEqual(later["reading_post_hoc"], "go")
+        self.assertEqual(later["males_complete_for_stack"], {"complete_trial_A": 6, "complete_trial_B": 6, "complete_both": 6})
+        self.assertEqual(later["latency_cells_absent_but_counted"], 12)
+        quiet = json.loads((folder / "silence.json").read_text(encoding="utf-8"))
+        self.assertEqual(quiet["male_series_in_count_table"], 180)
+        self.assertEqual(quiet["with_latency_rows"]["series"], 168)
+        self.assertEqual(quiet["without_latency_rows"]["count_state"],
+                         {"count_missing": 4, "count_positive": 1, "count_zero": 7})
+        self.assertNotIn("stack", quiet["without_latency_rows"]["by_call_type"])
+        self.assertEqual(quiet["pb_cluster"], {"distinct_for_males": 15, "each_is_one_call_type_and_familiarity": True})
+        columns = json.loads((folder / "columns.json").read_text(encoding="utf-8"))
+        self.assertEqual({name: pin["bytes"] for name, pin in columns["files"].items()},
+                         {name: pin["bytes"] for name, pin in audit.INPUTS.items()})
+        for spec in columns["tables"].values():
+            self.assertNotIn("latency", [c for c, kind in spec["columns"].items() if kind == "design"])
+
+    def test_silence_counts_series_states(self):
+        import silence
+        latency = latency_rows().replace("\tA\t", "\ttrial1\t").replace("\tB\t", "\ttrial2\t")
+        fixture = self.make(latency=latency, first30=False)
+        files, problems, archives = audit.load(fixture.dir.name, fixture.inputs)
+        self.assertEqual(problems, [])
+        header = "id,sex,trial,pb_type,familiarity,pb_order,audience,pb_cluster,total"
+        lat = "id,trial,pb_type,familiarity,latency\nmale1,trial1,stack,mate,0.2\nmale1,trial1,stack,mate,0.3\n"
+        counts = "\n".join([
+            header,
+            "male1,m,1,stack,mate,1,x,0,2",
+            "male1,m,1,stack,familiar,2,x,1,0",
+            "male1,m,1,hat,mate,NA,x,2,NA",
+            "male1,m,2,stack,mate,1,y,0,4",
+            "female1,f,1,stack,mate,1,x,0,9",
+        ]) + "\n"
+        fake = {
+            silence.LATENCY[0]: [{"path": silence.LATENCY[1], "data": lat.encode()}],
+            silence.COUNTS[0]: [{"path": silence.COUNTS[1], "data": counts.encode()}],
+        }
+        original = audit.load
+        audit.load = lambda directory, inputs: ({}, [], fake)
+        try:
+            result = silence.run("unused")
+        finally:
+            audit.load = original
+        self.assertEqual(result["male_series_in_count_table"], 4)
+        self.assertEqual(result["with_latency_rows"], {"series": 1, "count_state": {"count_positive": 1}})
+        absent = result["without_latency_rows"]
+        self.assertEqual(absent["count_state"], {"count_missing": 1, "count_positive": 1, "count_zero": 1})
+        self.assertEqual(absent["count_missing_and_order_missing"], 1)
+        self.assertEqual(absent["by_call_type"], {"hat": 1, "stack": 2})
+        self.assertEqual(result["audience"], {"values_per_male_and_trial": [1], "values_per_male": [2]})
+        self.assertNotIn("0.2", audit.dump(result))
+
     def test_pins_are_the_published_ones(self):
         self.assertEqual(sum(pin["bytes"] for pin in audit.INPUTS.values()), 23416832 - 21430784)
         self.assertEqual(audit.MIN_COMPLETE_MALES, 5)
