@@ -1,0 +1,16 @@
+<div class="track">
+  <div class="plot">
+    <img src="s$number.png" alt="Song $index spectrogram from 0 to 10 kHz, $duration seconds">
+    <img class="lit" src="s$number.png" alt="">
+    <span class="needle"></span>
+    <input type="range" min="0" max="$duration" value="0" step="0.01" aria-label="Seek song $index" hidden>
+  </div>
+  <audio preload="metadata" controls src="s$number.wav" aria-label="Song $index"></audio>
+  <button class="play" hidden aria-label="Play song $index">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path class="start" d="M8 5v14l12-7z"/>
+      <path class="pause" d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+    </svg>
+    <span>Song $index</span><span class="time">0.00 / $duration s</span>
+  </button>
+</div>

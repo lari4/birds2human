@@ -90,6 +90,8 @@ The report makes the comparison in step 3 for the treatment coded R. The [card](
 
 ### H07 · after the clocks are checked
 
+[A05](../experiments/h07_sync/) checked them on the S10 release and found none of the three stop criteria verified in BP01 or BP05. The steps below wait for pose from continuous video and a call list of known completeness. BP02 stays sealed.
+
 1. **Synchronize.** Take non-overlapping source segments from the start, middle and end of a recording. Compare audio seconds, frame indices and video timestamps. Confirm that poses cover 800 to 150 ms before the start of A and that smoothing uses no future frames.
 2. **Build the sequence.** Merge repeated references to one call by file, individual and boundaries. For each A with at least two known alternatives, find the first other caller after A ends. Include the episode if that start comes 150–1,000 ms later, the recording is complete and the order is unambiguous.
 3. **Check the feature.** Compute both individual fractions of lateral orientation and the fraction of frames in which they coincide, on the same valid frames. Synchrony is the joint fraction minus the product of the two.
@@ -101,8 +103,8 @@ The report makes the comparison in step 3 for the treatment coded R. The [card](
 | Question | Order of work |
 | --- | --- |
 | [H01](../theories/current/h01.md) | Check the identifiers in S02. Fix the rule. Score trial A, then B, then both by male. Report the comparison with the familiar female and the silent trials separately. |
-| [H02](../theories/current/h02.md) | Reconstruct the original exclusions. Check where both levels of variety occur and how the schedule reacts to interruptions. Fit all first encounters with new renditions at matched exposure. Hold out a whole voice. |
-| [H03](../theories/current/h03.md) | Check the 2020 tables for stimulus, site and flock keys. If present, estimate the spread across recordings and hold out one sound set, together with any set that shares its recordings. The two untested combinations need a new sample. |
-| [H04](../theories/current/h04.md) | Match the two tables and the R code in S06 and reproduce the authors' result. Check that all four conditions of each set are labelled and whether source voices recur between sets. Define one outcome per flock. Hold out all four observations of a set together, and hold out sets linked by shared source voices together, as the card requires. |
+| [H02](../theories/current/h02.md) | Reconstruct the original exclusions. Done on S03: [B02](../experiments/h02_memory/README.md#original-exclusions) infers both IDs from the final test day. Check where both levels of variety occur and how the schedule reacts to interruptions. Fit all first encounters with new renditions at matched exposure. Hold out a whole voice. |
+| [H03](../theories/current/h03.md) | The 2020 table has keys for the stimulus recording, stick and year, and none for site or flock (A06). It covers four of the seven conditions. Estimate the spread across recordings and hold out one sound set, together with any set that shares its recordings. The outcomes have been seen, so this stays exploratory. The two untested combinations need a new sample. |
+| [H04](../theories/current/h04.md) | Match the two tables and the R code in S06 and reproduce the authors' result. Check that all four conditions of each set are labelled and whether source voices recur between sets. Define one outcome per flock. Hold out all four observations of a set together, and hold out sets linked by shared source voices together, as the card requires. Done on S06: [A04](../experiments/h04_set_key/) found the key and [B04](../experiments/h04_transfer/) scored the withheld sets. The authors' mixed models were not refitted. A further test needs a source with a graded factor. |
 
 [Agenda](RESEARCH_AGENDA.md) · [Methodology](METHODOLOGY.md) · [Evidence](EVIDENCE.md) · [Field research](FIELD_RESEARCH.md) · [Experiment log](../LOG.md)

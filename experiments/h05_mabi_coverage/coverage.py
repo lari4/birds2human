@@ -158,7 +158,17 @@ def summary(sites):
     }
 
 
-def verdict(full, reduced):
+def over_quarter(part, whole):
+    """More than 25%, decided on the counts. A ratio rounded for the report can hide the excess."""
+    return 4 * part > whole
+
+
+def coupled(before, after):
+    """Plan control 3: eligible endings of a band condition changed by more than 25%."""
+    return any(over_quarter(abs(after[g] - before[g]), before[g]) for g in BANDS if before[g])
+
+
+def verdict(full, reduced, sites):
     """Stop rule frozen in PLAN.md."""
     low = min(full["potential_pairs"][g] for g in BANDS)
     if full["supporting_sites"] < 8 or low < 100:
@@ -166,7 +176,9 @@ def verdict(full, reduced):
     enough = all(part["supporting_sites"] >= 12
                  and min(part["potential_pairs"][g] for g in BANDS) >= 400
                  for part in (full, reduced))
-    if enough and max(full["largest_site_share"].values()) <= 0.25:
+    dominated = any(over_quarter(max(s["potential_pairs"][g] for s in sites),
+                                 full["potential_pairs"][g]) for g in BANDS)
+    if enough and not dominated:
         return "adequate"
     return "marginal"
 
@@ -234,8 +246,8 @@ def run(files, birds):
                 "eligible_ends": moved["eligible_ends"],
                 "potential_pairs": moved["potential_pairs"],
                 "eligible_change": change,
-                "coupled": any(v is not None and abs(v) > 0.25 for v in change.values())}},
-        "verdict": verdict(full, reduced),
+                "coupled": coupled(primary["eligible_ends"], moved["eligible_ends"])}},
+        "verdict": verdict(full, reduced, sites),
     }
 
 

@@ -22,7 +22,9 @@ class LedgerTests(unittest.TestCase):
 
     def test_local_markdown_links(self):
         for doc in ROOT.rglob("*.md"):
-            if set(doc.relative_to(ROOT).parts).intersection({".git", ".venv", "data", "scratch"}):
+            # .claude holds agent worktrees and .revmux review archives. Neither is tracked.
+            skipped = {".git", ".venv", "data", "scratch", ".claude", ".revmux"}
+            if skipped.intersection(doc.relative_to(ROOT).parts):
                 continue
             links = re.findall(r"\]\(([^) ]+)\)", doc.read_text(encoding="utf-8"))
             for link in links:

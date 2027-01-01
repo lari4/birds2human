@@ -1,0 +1,28 @@
+{
+  "file": {
+    "name": "41598_2023_43508_MOESM1_ESM.xlsx",
+    "bytes": 16919,
+    "sha256": "5fa2b0d6edf00bcf722523b9346757669e4f7217c81b283ccb29013865cd07d0"
+  },
+  "trial_sheet": "DatasetS1",
+  "columns": {
+    "treatment": "design",
+    "pair": "design",
+    "sex": "design",
+    "duet/pair": "outcome",
+    "song/individual": "outcome"
+  },
+  "roles": {
+    "unit_key": "pair",
+    "treatment": "treatment",
+    "variant": null,
+    "source_ids": [],
+    "starting_sex": null,
+    "starting_note": null,
+    "date": null,
+    "site": null,
+    "territory": null
+  },
+  "treatment_map": null,
+  "variant_map": null
+}

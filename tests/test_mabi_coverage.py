@@ -295,7 +295,7 @@ class CoverageTests(unittest.TestCase):
 
         def decide(sites):
             ordered = sorted(sites, key=lambda s: sum(s["potential_pairs"].values()))
-            return coverage.verdict(coverage.summary(sites), coverage.summary(ordered[:-1]))
+            return coverage.verdict(coverage.summary(sites), coverage.summary(ordered[:-1]), sites)
         self.assertEqual(coverage.summary([site(5, 5), site(9, 4), site(0, 3)])["supporting_sites"], 1)
         self.assertEqual(decide([site(40, 40)] * 7), "thin")              # too few sites
         self.assertEqual(decide([site(40, 5)] * 19), "thin")              # 95 pairs out of band
@@ -310,6 +310,28 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(decide([site(40, 10)] * 20), "marginal")         # 800 and 200
         self.assertEqual(decide([site(21, 21)] * 20), "marginal")         # 399 without one site
         self.assertEqual(decide([site(20, 20)] * 21), "adequate")         # 400 without one site
+        # The 25% line is read from the counts. 251 of 1,002 pairs is 25.05% and rounds to 0.25.
+        rest = [site(58, 58)] * 12
+        self.assertEqual(decide(rest + [site(54, 54), site(250, 250)]), "adequate")   # 250 of 1,000
+        over = rest + [site(55, 55), site(251, 251)]
+        self.assertEqual(coverage.summary(over)["largest_site_share"]["in_band"], 0.25)
+        self.assertEqual(decide(over), "marginal")
+        for heavy in (site(251, 250), site(250, 251)):                    # either condition alone
+            self.assertEqual(decide(rest + [site(55, 55), heavy]), "marginal")
+
+    def test_shift_control_reads_the_25_percent_line_from_counts(self):
+        before = {"in_band": 10000, "out_of_band": 400, "none": 7}
+        for after, expected in (
+                ({"in_band": 12500, "out_of_band": 300}, False),   # exactly 25% both ways
+                ({"in_band": 12504, "out_of_band": 400}, True),    # 25.04% rounds to 0.25
+                ({"in_band": 7496, "out_of_band": 400}, True),
+                ({"in_band": 10000, "out_of_band": 299}, True),
+                ({"in_band": 10000, "out_of_band": 501}, True)):
+            with self.subTest(after=after):
+                self.assertEqual(coverage.coupled(before, {**after, "none": 900}), expected)
+        # A condition without endings has no change to read. The "none" group is not a condition.
+        self.assertFalse(coverage.coupled({"in_band": 0, "out_of_band": 8, "none": 1},
+                                          {"in_band": 5, "out_of_band": 8, "none": 50}))
 
     def test_run_selects_the_primary_pair_by_the_frozen_order(self):
         """Invented boxes at ten MABI-labelled sites, built so that each sort key decides once."""

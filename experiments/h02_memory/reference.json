@@ -71,6 +71,80 @@
     "valid": 90
   },
   "filename_disagreements": 93,
+  "final_day_cohorts": {
+    "DC": {
+      "absent": [
+        {
+          "listener": "XXXOra0039F",
+          "sex": "F"
+        }
+      ],
+      "context": "DCvsDC_6v6_d2",
+      "listeners": 19,
+      "odds_ratio": {
+        "interval": [
+          5.551068,
+          12.845039
+        ],
+        "mean": 8.444151
+      },
+      "odds_ratio_zero_tables_only": {
+        "interval": [
+          5.633082,
+          13.140851
+        ],
+        "mean": 8.60369
+      },
+      "significant": 18,
+      "tables_with_zero": 0,
+      "without_other_absentee": {
+        "listeners": 18,
+        "odds_ratio": {
+          "interval": [
+            5.164899,
+            11.699847
+          ],
+          "mean": 7.773579
+        }
+      }
+    },
+    "SO": {
+      "absent": [
+        {
+          "listener": "XXXBla0054F",
+          "sex": "F"
+        }
+      ],
+      "context": "SovsSo_8v8_d2",
+      "listeners": 19,
+      "odds_ratio": {
+        "interval": [
+          9.879512,
+          24.433742
+        ],
+        "mean": 15.536842
+      },
+      "odds_ratio_zero_tables_only": {
+        "interval": [
+          10.502591,
+          27.330595
+        ],
+        "mean": 16.942316
+      },
+      "significant": 19,
+      "tables_with_zero": 0,
+      "without_other_absentee": {
+        "listeners": 18,
+        "odds_ratio": {
+          "interval": [
+            9.260575,
+            23.523695
+          ],
+          "mean": 14.759503
+        }
+      }
+    }
+  },
   "first_type": {
     "DC": 10,
     "SO": 10
@@ -99,6 +173,29 @@
     "5": 348
   },
   "short_panels": 0,
+  "stimulus_selection_exclusion": {
+    "applied": true,
+    "distance_call_subject": "XXXOra0039F",
+    "effects": {
+      "DC": 0.0730085188289522,
+      "SO": 0.004693138839480332
+    },
+    "equal_weight_effect": 0.03885082883421627,
+    "listener_bootstrap": {
+      "draws": 10000,
+      "interval_95": [
+        -0.24467645358449958,
+        0.311534489294498
+      ],
+      "seed": 20261225,
+      "valid": 10000
+    },
+    "song_subject": "XXXBla0054F",
+    "trials_removed": {
+      "DC": 10,
+      "SO": 14
+    }
+  },
   "trials": 129153,
   "trials_by_type": {
     "DC": 68541,

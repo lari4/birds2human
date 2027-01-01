@@ -1,0 +1,192 @@
+{
+ "outcomes": {
+  "2m": {
+   "brier": {
+    "cell": 0.160278,
+    "logit": 0.173549,
+    "null": 0.227341,
+    "order": 0.200653,
+    "speakers": 0.211639,
+    "sum": 0.182552
+   },
+   "date_blocked": {
+    "brier": {
+     "cell": 0.154852,
+     "logit": 0.168986,
+     "null": 0.221584,
+     "order": 0.195752,
+     "speakers": 0.206669,
+     "sum": 0.180349
+    },
+    "primary": {
+     "gain": 0.025497,
+     "sets_with_gain": {
+      "negative": 4,
+      "positive": 12,
+      "zero": 0
+     }
+    },
+    "strict": {
+     "gain": 0.014135,
+     "sets_with_gain": {
+      "negative": 4,
+      "positive": 12,
+      "zero": 0
+     }
+    },
+    "training_sets_range": [
+     10,
+     15
+    ]
+   },
+   "flocks_responding_by_treatment": {
+    "1A-R": 13,
+    "1R-A": 2,
+    "2A-R": 3,
+    "2R-A": 3
+   },
+   "primary": {
+    "gain": 0.022274,
+    "gain_by_prior": {
+     "0.25": 0.022084,
+     "1.0": 0.022474
+    },
+    "gain_without_each_set_range": [
+     0.013657,
+     0.031764
+    ],
+    "reading": "consistent",
+    "rival": "sum",
+    "sets_with_gain": {
+     "negative": 4,
+     "positive": 12,
+     "zero": 0
+    }
+   },
+   "role": "primary",
+   "rows": 64,
+   "sets": 16,
+   "shuffled_labels": {
+    "mean_gain": -0.003461,
+    "share_at_or_above_observed": 0.005,
+    "shuffles": 1000
+   },
+   "strict": {
+    "gain": 0.01327,
+    "gain_by_prior": {
+     "0.25": 0.011972,
+     "1.0": 0.015301
+    },
+    "gain_without_each_set_range": [
+     0.006934,
+     0.021421
+    ],
+    "reading": "consistent",
+    "rival": "logit",
+    "sets_with_gain": {
+     "negative": 4,
+     "positive": 12,
+     "zero": 0
+    }
+   }
+  },
+  "wing": {
+   "brier": {
+    "cell": 0.129517,
+    "logit": 0.149591,
+    "null": 0.233292,
+    "order": 0.181061,
+    "speakers": 0.218597,
+    "sum": 0.161556
+   },
+   "date_blocked": {
+    "brier": {
+     "cell": 0.127632,
+     "logit": 0.146091,
+     "null": 0.232213,
+     "order": 0.18026,
+     "speakers": 0.216857,
+     "sum": 0.158652
+    },
+    "primary": {
+     "gain": 0.03102,
+     "sets_with_gain": {
+      "negative": 4,
+      "positive": 12,
+      "zero": 0
+     }
+    },
+    "strict": {
+     "gain": 0.018459,
+     "sets_with_gain": {
+      "negative": 4,
+      "positive": 12,
+      "zero": 0
+     }
+    },
+    "training_sets_range": [
+     10,
+     15
+    ]
+   },
+   "flocks_responding_by_treatment": {
+    "1A-R": 15,
+    "1R-A": 1,
+    "2A-R": 4,
+    "2R-A": 3
+   },
+   "primary": {
+    "gain": 0.03204,
+    "gain_by_prior": {
+     "0.25": 0.031742,
+     "1.0": 0.032368
+    },
+    "gain_without_each_set_range": [
+     0.0235,
+     0.044306
+    ],
+    "reading": "consistent",
+    "rival": "sum",
+    "sets_with_gain": {
+     "negative": 4,
+     "positive": 12,
+     "zero": 0
+    }
+   },
+   "role": "secondary",
+   "rows": 64,
+   "sets": 16,
+   "shuffled_labels": {
+    "mean_gain": -0.004032,
+    "share_at_or_above_observed": 0.005,
+    "shuffles": 1000
+   },
+   "strict": {
+    "gain": 0.020074,
+    "gain_by_prior": {
+     "0.25": 0.018134,
+     "1.0": 0.023069
+    },
+    "gain_without_each_set_range": [
+     0.011886,
+     0.029124
+    ],
+    "reading": "consistent",
+    "rival": "logit",
+    "sets_with_gain": {
+     "negative": 4,
+     "positive": 12,
+     "zero": 0
+    }
+   }
+  }
+ },
+ "prior": 0.5,
+ "record": "figshare:18007046",
+ "rows_where_the_two_tables_agree": 64,
+ "seed": 20261227,
+ "sets_that_share_a_date_with_another": 15,
+ "source": "S06",
+ "threshold": 0.01,
+ "version": 1
+}

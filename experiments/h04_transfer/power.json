@@ -1,0 +1,298 @@
+{
+ "prior": 0.5,
+ "replicates": 1000,
+ "resamples": 500,
+ "scenarios": {
+  "no effect, spread 0.0": {
+   "primary": {
+    "against": 0.798,
+    "consistent": 0.024,
+    "interval_above_zero": 0.003,
+    "mean_gain": -0.0029,
+    "unresolved": 0.178
+   },
+   "strict": {
+    "against": 0.799,
+    "consistent": 0.025,
+    "interval_above_zero": 0.002,
+    "mean_gain": -0.0029,
+    "unresolved": 0.176
+   }
+  },
+  "no effect, spread 0.5": {
+   "primary": {
+    "against": 0.815,
+    "consistent": 0.031,
+    "interval_above_zero": 0.0,
+    "mean_gain": -0.0028,
+    "unresolved": 0.154
+   },
+   "strict": {
+    "against": 0.813,
+    "consistent": 0.031,
+    "interval_above_zero": 0.001,
+    "mean_gain": -0.0028,
+    "unresolved": 0.156
+   }
+  },
+  "no effect, spread 1.0": {
+   "primary": {
+    "against": 0.814,
+    "consistent": 0.026,
+    "interval_above_zero": 0.0,
+    "mean_gain": -0.0027,
+    "unresolved": 0.16
+   },
+   "strict": {
+    "against": 0.811,
+    "consistent": 0.025,
+    "interval_above_zero": 0.0,
+    "mean_gain": -0.0027,
+    "unresolved": 0.164
+   }
+  },
+  "one cell, moderate, spread 0.0": {
+   "primary": {
+    "against": 0.426,
+    "consistent": 0.253,
+    "interval_above_zero": 0.027,
+    "mean_gain": 0.0047,
+    "unresolved": 0.321
+   },
+   "strict": {
+    "against": 0.488,
+    "consistent": 0.184,
+    "interval_above_zero": 0.017,
+    "mean_gain": 0.0031,
+    "unresolved": 0.328
+   }
+  },
+  "one cell, moderate, spread 0.5": {
+   "primary": {
+    "against": 0.451,
+    "consistent": 0.208,
+    "interval_above_zero": 0.027,
+    "mean_gain": 0.0036,
+    "unresolved": 0.341
+   },
+   "strict": {
+    "against": 0.511,
+    "consistent": 0.17,
+    "interval_above_zero": 0.019,
+    "mean_gain": 0.0024,
+    "unresolved": 0.319
+   }
+  },
+  "one cell, moderate, spread 1.0": {
+   "primary": {
+    "against": 0.495,
+    "consistent": 0.151,
+    "interval_above_zero": 0.011,
+    "mean_gain": 0.0023,
+    "unresolved": 0.354
+   },
+   "strict": {
+    "against": 0.533,
+    "consistent": 0.133,
+    "interval_above_zero": 0.007,
+    "mean_gain": 0.0016,
+    "unresolved": 0.334
+   }
+  },
+  "one cell, strong, spread 0.0": {
+   "primary": {
+    "against": 0.032,
+    "consistent": 0.754,
+    "interval_above_zero": 0.284,
+    "mean_gain": 0.0214,
+    "unresolved": 0.214
+   },
+   "strict": {
+    "against": 0.147,
+    "consistent": 0.423,
+    "interval_above_zero": 0.143,
+    "mean_gain": 0.0112,
+    "unresolved": 0.43
+   }
+  },
+  "one cell, strong, spread 0.5": {
+   "primary": {
+    "against": 0.05,
+    "consistent": 0.709,
+    "interval_above_zero": 0.233,
+    "mean_gain": 0.0193,
+    "unresolved": 0.241
+   },
+   "strict": {
+    "against": 0.151,
+    "consistent": 0.413,
+    "interval_above_zero": 0.113,
+    "mean_gain": 0.0109,
+    "unresolved": 0.436
+   }
+  },
+  "one cell, strong, spread 1.0": {
+   "primary": {
+    "against": 0.069,
+    "consistent": 0.652,
+    "interval_above_zero": 0.213,
+    "mean_gain": 0.0172,
+    "unresolved": 0.279
+   },
+   "strict": {
+    "against": 0.166,
+    "consistent": 0.439,
+    "interval_above_zero": 0.112,
+    "mean_gain": 0.0108,
+    "unresolved": 0.395
+   }
+  },
+  "one cell, very strong, spread 0.0": {
+   "primary": {
+    "against": 0.001,
+    "consistent": 0.972,
+    "interval_above_zero": 0.67,
+    "mean_gain": 0.0321,
+    "unresolved": 0.027
+   },
+   "strict": {
+    "against": 0.027,
+    "consistent": 0.422,
+    "interval_above_zero": 0.244,
+    "mean_gain": 0.0119,
+    "unresolved": 0.551
+   }
+  },
+  "one cell, very strong, spread 0.5": {
+   "primary": {
+    "against": 0.001,
+    "consistent": 0.968,
+    "interval_above_zero": 0.605,
+    "mean_gain": 0.0311,
+    "unresolved": 0.031
+   },
+   "strict": {
+    "against": 0.032,
+    "consistent": 0.45,
+    "interval_above_zero": 0.23,
+    "mean_gain": 0.0122,
+    "unresolved": 0.518
+   }
+  },
+  "one cell, very strong, spread 1.0": {
+   "primary": {
+    "against": 0.003,
+    "consistent": 0.908,
+    "interval_above_zero": 0.494,
+    "mean_gain": 0.0269,
+    "unresolved": 0.089
+   },
+   "strict": {
+    "against": 0.054,
+    "consistent": 0.498,
+    "interval_above_zero": 0.199,
+    "mean_gain": 0.0127,
+    "unresolved": 0.448
+   }
+  },
+  "two independent requirements, spread 0.0": {
+   "primary": {
+    "against": 0.29,
+    "consistent": 0.201,
+    "interval_above_zero": 0.036,
+    "mean_gain": 0.0047,
+    "unresolved": 0.509
+   },
+   "strict": {
+    "against": 0.664,
+    "consistent": 0.019,
+    "interval_above_zero": 0.002,
+    "mean_gain": -0.0003,
+    "unresolved": 0.317
+   }
+  },
+  "two independent requirements, spread 0.5": {
+   "primary": {
+    "against": 0.377,
+    "consistent": 0.161,
+    "interval_above_zero": 0.027,
+    "mean_gain": 0.0034,
+    "unresolved": 0.462
+   },
+   "strict": {
+    "against": 0.727,
+    "consistent": 0.013,
+    "interval_above_zero": 0.001,
+    "mean_gain": -0.0006,
+    "unresolved": 0.26
+   }
+  },
+  "two independent requirements, spread 1.0": {
+   "primary": {
+    "against": 0.48,
+    "consistent": 0.109,
+    "interval_above_zero": 0.018,
+    "mean_gain": 0.0017,
+    "unresolved": 0.411
+   },
+   "strict": {
+    "against": 0.741,
+    "consistent": 0.014,
+    "interval_above_zero": 0.0,
+    "mean_gain": -0.0009,
+    "unresolved": 0.245
+   }
+  },
+  "two separate shifts, spread 0.0": {
+   "primary": {
+    "against": 0.813,
+    "consistent": 0.021,
+    "interval_above_zero": 0.0,
+    "mean_gain": -0.0028,
+    "unresolved": 0.166
+   },
+   "strict": {
+    "against": 0.795,
+    "consistent": 0.021,
+    "interval_above_zero": 0.0,
+    "mean_gain": -0.0022,
+    "unresolved": 0.184
+   }
+  },
+  "two separate shifts, spread 0.5": {
+   "primary": {
+    "against": 0.842,
+    "consistent": 0.012,
+    "interval_above_zero": 0.002,
+    "mean_gain": -0.0032,
+    "unresolved": 0.146
+   },
+   "strict": {
+    "against": 0.812,
+    "consistent": 0.016,
+    "interval_above_zero": 0.002,
+    "mean_gain": -0.0024,
+    "unresolved": 0.172
+   }
+  },
+  "two separate shifts, spread 1.0": {
+   "primary": {
+    "against": 0.821,
+    "consistent": 0.018,
+    "interval_above_zero": 0.001,
+    "mean_gain": -0.0028,
+    "unresolved": 0.161
+   },
+   "strict": {
+    "against": 0.788,
+    "consistent": 0.019,
+    "interval_above_zero": 0.001,
+    "mean_gain": -0.0022,
+    "unresolved": 0.193
+   }
+  }
+ },
+ "seed": 20261227,
+ "sets": 16,
+ "threshold": 0.01
+}
