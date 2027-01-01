@@ -1,0 +1,33 @@
+{
+  "_note": "Example with invented names. The real file, columns.json, is written after the inventory pass and before the audit pass.",
+  "files": {
+    "example_latencies.tar": {"bytes": 10240, "sha256": "0000000000000000000000000000000000000000000000000000000000000000"}
+  },
+  "tables": {
+    "example_latencies.tar::males_whole.txt": {
+      "scope": "whole",
+      "measure": "latency",
+      "listener_sex": "male",
+      "columns": {
+        "bird": "design",
+        "fam": "design",
+        "calltype": "design",
+        "trial": "design",
+        "playback_order": "design",
+        "audience": "design",
+        "latency": "outcome"
+      },
+      "roles": {
+        "listener": "bird",
+        "sex": null,
+        "familiarity": "fam",
+        "call_type": "calltype",
+        "trial": "trial",
+        "series": null,
+        "order": "playback_order",
+        "audience": "audience",
+        "stimulus": null
+      }
+    }
+  }
+}

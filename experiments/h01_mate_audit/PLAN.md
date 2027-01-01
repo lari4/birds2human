@@ -1,0 +1,190 @@
+# A09 · Do the S02 tables allow a three-way test of H01?
+
+Written on 2027-01-02 before any S02 file was downloaded or opened. This plan
+stays as committed. Later changes go under "After the audit".
+
+- **Status and date.** Data audit for [issue #3](https://github.com/lari4/birds2human/issues/3),
+  2027-01-02. Nothing is ranked, fitted or compared. Viewed so far, all public
+  and without sign-in:
+  - the record metadata of S02 from the Dryad API, DataCite and Zenodo: title,
+    abstract, usage notes, version, licence and the file list with byte sizes
+    and MD5;
+  - the Materials and Methods and the data availability statement of
+    D'Amelio et al. (2017), *Scientific Reports*,
+    [10.1038/s41598-017-05982-x](https://doi.org/10.1038/s41598-017-05982-x)
+    (PMC5514125, CC BY).
+
+  Outcomes known before this plan: the record abstract reports evidence of
+  individual recognition of a soft call in both sexes, and the
+  [H01 card](../../theories/current/h01.md) cites a group advantage for mates
+  in the second of two trials with male listeners. The Results, figures,
+  tables and supplement of the article have not been read for this plan. No
+  member of any archive has been listed or opened.
+- **Closest result.** D'Amelio et al. (2017) is the study itself. B01 in this
+  repository used S01 (Gomez-Guzman et al.), a different laboratory and other
+  birds. No earlier run opened S02.
+- **Claim and rival.** No claim about birds. The question is whether the
+  published tables identify, for each male listener, his latencies to stack
+  calls of his mate, a familiar female and an unfamiliar female in trial A and
+  in trial B. The rival is a table that only looks sufficient: group summaries
+  without listener IDs, IDs that do not link the two trials, or latency rows
+  from which a silent series cannot be told from a series that was never
+  played.
+- **Data.** S02, Dryad `doi:10.5061/dryad.4g8b7`, version 1, published
+  2018-06-22, CC0 1.0. Four archives are read:
+
+  | File | Bytes | MD5 (Dryad file list) |
+  | --- | ---: | --- |
+  | `m_f_latencies_data.tar` | 1,838,080 | `1c21e46f28cfe70bc71069c7b37eac6c` |
+  | `m_f_n_calls_data.tar` | 104,448 | `edee32c524c7347a12d390316cf160d6` |
+  | `types_of_answers_proportion_m_f.tar` | 40,960 | `5586a6e56cd3e4ffd8674ea900cfcb29` |
+  | `stack_stack_baseline_data.tar` | 2,560 | `23aee3b834dbb1a0c9fde3d71651119e` |
+
+  `wav_files_playback.tar` (21,430,784 bytes, the playback stimuli) is not
+  downloaded.
+
+  Access. Dryad holds file downloads from a new account. Zenodo serves the
+  same record under the Dryad DOI (record 4952970, `access_right` open,
+  licence id `cc-zero`), and its file list gives the same five names, byte
+  sizes and MD5 values as the Dryad API. The four archives are downloaded from
+  that Zenodo record without sign-in into an empty directory outside Git. If
+  any step asks for a login, key, address or bot check, stop and report it.
+  The script refuses an archive whose size or MD5 differs from the table
+  above. The archives stay out of Git under every verdict. Only file and
+  member names, byte sizes, checksums, column names and counts over design
+  columns enter the repository.
+
+  Untrusted file handling. Python runs with `-I` and the standard library
+  only. Each archive is opened in memory as a plain tar and never extracted.
+  A member that is a link or device, or whose path is absolute or climbs out
+  of the archive, stops the run. Caps: 8 MiB per archive and per member, 200
+  members, 500,000 rows and 200 columns per table. Members that are not
+  delimited text (zip containers, R data, PDF, other binary) are listed by
+  name, size, SHA-256 and kind, and are not interpreted. If a table this
+  audit needs is in such a member, stop and write an addition to this plan
+  before reading it.
+
+  Reading order and column rule. One script,
+  `experiments/h01_mate_audit/inventory.py`, in two passes with no edit
+  between them:
+
+  1. **`inventory`.** For each member: path, bytes, SHA-256 and kind. For each
+     delimited text table: delimiter, number of data rows, flags, and for each
+     column its name and the counts of numeric, text and missing cells. The
+     first non-empty line is printed as the header only if no cell in it
+     parses as a number, no cell is empty and no name repeats; otherwise no
+     cell of it is printed. A text member that is not a table is printed only
+     if its name contains `readme` or ends in `.md`. No data cell is printed.
+  2. **`columns.json`, committed before pass 2.** From the inventory output,
+     the record's usage notes and the Methods alone, every column of every
+     table is sorted into one kind, and each table gets a scope (`whole`,
+     `first30`, `last30`, `other`), a measure (`latency`, `n_answers`,
+     `answer_types`, `baseline`, `other`) and the sex of its listeners:
+     - *Outcome.* Latencies, numbers and proportions of answers, answer
+       types, and anything the Methods analyse as a response.
+     - *Observed covariate.* Anything measured during a trial that the
+       experimenter did not set, for example call rates or acoustic features
+       of the focal bird.
+     - *Design.* Identifiers of bird, pair, audience, series and playback
+       order; familiarity; playback call type; trial; sex of the listener;
+       identifiers and fixed properties of the stimulus.
+     - *Unclear.* A column that fits no kind clearly is an outcome.
+
+     A table whose header is not identifiable gets no column kinds. It is
+     recorded as not read and cannot serve any condition.
+  3. **`audit`.** Refuses to run if an archive differs from `columns.json`, if
+     a table or column is unclassified, or if a role names a column that is
+     not a design column. Values are used only from design columns. For an
+     outcome or observed covariate the script counts missing cells and zeros
+     over the whole table and nothing else. Rows are never counted by
+     familiarity. Coverage is counted over cells, a cell being one listener,
+     trial, call type and familiarity with at least one row.
+
+  Labels are matched by a fixed rule after trimming and lower-casing:
+  familiarity `m`, `mate` or `partner`; `f`, `fam` or `familiar`; `uf`, `u`,
+  `unf`, `unfam` or `unfamiliar`. Trial `a`, `trial a`, `1`, `t1` and `b`,
+  `trial b`, `2`, `t2`. Call type `stack`, `stack call`, `stacks`, `st` or
+  `stk`. Sex `m` or `male`, `f` or `female`. A label outside these sets is
+  printed as unmapped and fails condition 3; it is not guessed.
+- **Prediction clock.** None. For the record, from the Methods: each bird had
+  one trial a day on two days. A male heard 15 series in a trial, five call
+  types by three familiarity levels, each series 300 calls at intervals of
+  2 ± 0.5 s. The latency analysed is that of an answering call, with an upper
+  limit of 1.5 s.
+- **Split.** None. The Methods report six pairs, so at most six male
+  listeners. They are the units of any later test. The three stimulus birds
+  of a male come from few individuals: mates are the six focal females, and
+  the familiar and unfamiliar birds come from the same housing rooms, so one
+  recording can serve several listeners. A later plan has to account for
+  that; this audit records any stimulus or audience column it finds.
+- **Analysis.** Counts over design columns, printed as JSON:
+  1. File and member inventory with checksums.
+  2. For each table: kind of every column, missing cells, distinct values of
+     design columns (listed when there are 40 or fewer), roles, row unit.
+  3. For stack calls and each sex: listeners, listeners in trial A, in trial
+     B and in both, and listeners with all three familiarity categories in
+     trial A, in trial B and in both.
+  4. How silence is coded, and the verdict with the status of each condition.
+
+  No seed. No effect is estimated.
+- **Failure.** The go/no-go rule, fixed before any data. **Go** only if all
+  six conditions hold:
+  1. **Inputs.** The four archives have the byte sizes and MD5 values above.
+  2. **One whole-series latency table for male listeners.** Exactly one table
+     is classified as latency, whole series, with male listeners (alone or
+     marked by a sex column), and its header is identifiable. Tables limited
+     to the first or last 30 presentations do not count.
+  3. **Key columns.** That table has design columns for listener, familiarity,
+     playback call type and trial; every label in them maps by the fixed
+     rule; stack calls are present.
+  4. **Listeners link the trials.** At least one male ID occurs in both
+     trials, and the table has no more than six male IDs. More than six would
+     mean the column does not name birds.
+  5. **Silence is identifiable.** Either the latency table has one row per
+     series with an explicit missing value, or exactly one whole-series
+     answer-count table for males has the same four key columns and contains
+     every cell of the latency table, so that a cell absent from the latency
+     table can be read as a series without an answer.
+  6. **Coverage.** At least five males have all three familiarity categories
+     for stack calls in trial A, the primary trial of the H01 card. With a
+     chance of 1/3 that a mate ranks first, five males can show four of five
+     (exact one-sided probability 11/243 = 0.045) and six can show five of
+     six (13/729 = 0.018). With four males only four of four would do
+     (1/81 = 0.012) and a single miss leaves nothing (9/81 = 0.111). Counts
+     for trial B and for both trials are reported and do not enter the
+     verdict.
+
+  Anything else is **no-go**: stop at group summaries, record which condition
+  failed, and do not plan a per-male ranking on S02 under this audit. Never
+  allowed under any verdict: ranking or averaging latencies, reading an
+  outcome to decide a condition, or changing a label set after seeing the
+  values.
+
+  What a go would and would not license. A go says that a per-male ranking of
+  mate, familiar and unfamiliar stack calls can be planned, in its own frozen
+  plan. The group result is published, so that test would be retrospective
+  and non-independent, never a confirmation. With six males at most it could
+  only detect a nearly unanimous mate advantage, and it could not separate a
+  mate's voice from one striking recording unless listeners share stimuli.
+- **Register.** Nothing is sealed: the outcomes are published. When the audit
+  enters `LOG.md`, the male listeners whose design columns were read are
+  registered as `development`, with a note that no latency was read as a
+  value.
+- **Reproduction.** With the four archives in an empty directory outside Git:
+
+  ```sh
+  python3 -I experiments/h01_mate_audit/inventory.py inventory PATH_TO_S02_ARCHIVES
+  python3 -I experiments/h01_mate_audit/inventory.py audit PATH_TO_S02_ARCHIVES --columns experiments/h01_mate_audit/columns.json
+  python3 -m unittest discover -s tests -p test_mate_audit.py -v
+  ```
+
+  The tests use invented archives only. They check that a clean design
+  returns go; that four complete males, a missing listener column, unmapped
+  labels, no stack calls, unlinked trials, more than six IDs, no count table,
+  a count table that lacks a latency cell and two whole-series tables each
+  return no-go on the named condition; that
+  a changed archive, an unclassified column, a role on an outcome column and
+  a link member stop the run; and that a sentinel planted in every outcome
+  cell appears in the output of neither pass.
+
+## After the audit
