@@ -263,6 +263,20 @@ class Files(unittest.TestCase):
         with self.assertRaises(study.inventory.AuditError):
             study.run(self.dir.name, inputs=self.inputs, sha256=self.sha)
 
+    def test_committed_result(self):
+        reference = json.loads((ROOT / "experiments/h01_mate_test/reference.json").read_text(encoding="utf-8"))
+        primary = reference["primary"]
+        self.assertEqual((primary["trial"], primary["males_ranked"], primary["mate_points"], primary["reading"]),
+                         ("trial1", 6, 4.0, "inconclusive"))
+        self.assertAlmostEqual(primary["exact_tail_vs_one_third"], 73 / 729, places=6)
+        self.assertEqual(study.reading(6, Fraction(4)), primary["reading"])
+        self.assertEqual(reference["trials"]["trial2"]["points"], {"mate": 4.0, "familiar": 1.0, "unfamiliar": 1.0})
+        self.assertEqual(reference["both_trials"]["mate_first_in_both"], 4)
+        self.assertEqual(reference["latency_check"]["rows_used"], 11659)
+        for trial in reference["trials"].values():
+            self.assertEqual(sum(trial["points"].values()), trial["males_ranked"])
+            self.assertEqual(sum(row["mate_points"] for row in trial["per_male"]), trial["points"]["mate"])
+
     def test_pins_are_the_audited_files(self):
         columns = json.loads((ROOT / "experiments/h01_mate_audit/columns.json").read_text(encoding="utf-8"))
         for name, digest in study.SHA256.items():

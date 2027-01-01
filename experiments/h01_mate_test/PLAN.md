@@ -119,3 +119,17 @@ notes go under "After scoring".
   invented rows: `python3 -m unittest tests.test_mate_test`.
 
 ## After scoring
+
+2027-01-01 21:56 UTC, reported 2027-01-02. The plan, script and tests were on GitHub as `02fd13e` by 21:56:21 UTC. The first run followed at 21:56:28 UTC and its output is [reference.json](reference.json), unchanged. No deviation.
+
+- **Counts.** 11,659 rows in `latency_males_tot.csv`, all with a finite latency, none at or below zero, none above 1.5; the maximum is exactly 1.5. Six males ranked in each trial, none excluded, no ties.
+- **Primary.** `trial1`: mate 4 points, familiar 0, unfamiliar 2. Share 0.667 against 1/3, exact tail 73/729 = 0.100. Reading: **inconclusive**.
+- **Secondary.** `trial2`: mate 4, familiar 1, unfamiliar 1. The same four males (`male2`, `male8`, `male9`, `male11`) have the mate first in both trials; `male1` and `male5` in neither. Mate faster than the familiar female in 5 of 6 males in each trial, median difference −0.061 and −0.090. Mate faster than the unfamiliar female in 4 and 5 of 6. Familiar faster than unfamiliar in 2 and 3 of 6.
+- **Controls.** Order: the mate won 3 of 4 series blocks in which she was played first and 5 of 8 in which she was played later, pooled over trials. Leave one male out: 3 or 4 of 5.
+- **Sensitivity.** Median latency: 3 of 6 in each trial. At least 5 answers: 4 of 5 and 4 of 6. Stack answers only: 2 of 3 and 4 of 6. Other call types: no majority for mates.
+- **Silence.** Answer counts in `trial1`: 1,031 to mates, 178 to familiar and 414 to unfamiliar females, most answers to the mate in 5 of 6 males. In `trial2`: 780, 826 and 727.
+- **Stage.** H01 stays `exploratory`, as fixed above. Nothing goes to `theories/failed`.
+- **Next.** List the member names of `wav_files_playback.tar` to see whether they name the source females. A confirmation needs new pairs and several recordings of each voice.
+
+The report is [README.md](README.md).
+

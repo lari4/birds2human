@@ -68,7 +68,7 @@ def main():
                         help="Also rerun the A08 S17 unit-key audit on a local workbook. "
                              "Keep its original file name, which the report records. Never downloads")
     parser.add_argument("--s02-dir", type=Path,
-                        help="Also rerun the A09 S02 table audit on a folder with the four "
+                        help="Also rerun the A09 table audit and the B05 test on a folder with the four "
                              "S02 table archives. Never downloads")
     parser.add_argument("--s10-extract", type=Path,
                         help="Also rerun the H07 audit on a folder written by "
@@ -109,8 +109,9 @@ def main():
                 ["audit", args.s02_dir, "--columns", ROOT / "experiments/h01_mate_audit/columns.json"],
                 flags=["-I"],
             )
+            verify("h01_mate_test", args=[args.s02_dir], flags=["-I"])
         else:
-            print("Optional H01 S02 table audit requires --s02-dir PATH. "
+            print("Optional H01 S02 table audit and test require --s02-dir PATH. "
                   "See experiments/h01_mate_audit/README.md.")
         if args.s10_extract:
             verify("h07_sync", "audit.py", [args.s10_extract], flags=["-I"])
