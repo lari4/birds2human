@@ -12,9 +12,11 @@ listeners, and builds the one exploratory table the plan describes. The rank
 column and the `recording_order` section were added after the table was seen:
 the section asks how well one fixed order of the six females' recordings, with
 no role for the pair bond, reproduces each male's ranking. Exploratory
-throughout: the outcomes were read before.
+throughout: the outcomes were read before. Revised on 2027-01-02 after a
+review: condition 3 is reported as written and for the male folders, and the
+mate rule is scored on the same pairs as the fitted order.
 
-    python3 experiments/h01_stimulus_names/cross.py
+    python3 -I experiments/h01_stimulus_names/cross.py
 """
 
 import argparse
@@ -98,10 +100,18 @@ def recording_order(assignment, ranks, simulations=0, seed=20270102):
     data = {trial: triads(assignment, ranks, trial) for trial in TRIALS}
     females = sorted({f for d in data.values() for t in d.values() for f in t["order"]}, key=natural)
     result = {"females": females, "pairs_per_trial": {t: 3 * len(d) for t, d in data.items()}, "fits": {}}
+    # Added after a review: the mate rule on the pairs it does order, for a like-for-like comparison.
+    result["mate_rule_on_mate_pairs"] = {
+        trial: {"pairs": 2 * len(d), "mate_faster": sum(2 - t["order"].index(t["mate"]) for t in d.values())}
+        for trial, d in data.items()
+    }
     for fit_on, read_on in (TRIALS, TRIALS[::-1]):
         top, orders = best_orders(females, data[fit_on])
         held = [sum(agree(o, t["order"]) for t in data[read_on].values()) for o in orders]
         firsts = [sum(min(t["order"], key=o.index) == t["order"][0] for t in data[read_on].values()) for o in orders]
+        same_winner = [sum(min(t["order"], key=o.index) == t["mate"] for t in data[read_on].values()) for o in orders]
+        mate_pairs = [sum((o.index(t["mate"]) < o.index(f)) == (t["order"].index(t["mate"]) < t["order"].index(f))
+                          for t in data[read_on].values() for f in t["order"] if f != t["mate"]) for o in orders]
         clash, mate_won = [], []
         for o in orders:
             pairs = [(male, f) for male, t in data[read_on].items() for f in t["order"]
@@ -117,6 +127,9 @@ def recording_order(assignment, ranks, simulations=0, seed=20270102):
             "fastest_female_predicted_in_other_trial": {"min": min(firsts), "max": max(firsts), "males": len(data[read_on])},
             "pairs_where_order_puts_another_female_before_the_mate": {"min": min(clash), "max": max(clash)},
             "of_those_mate_faster_in_other_trial": {"min": min(mate_won), "max": max(mate_won)},
+            "males_where_order_and_mate_rule_name_the_same_fastest": {"min": min(same_winner), "max": max(same_winner)},
+            "mate_pairs_reproduced_in_other_trial": {"min": min(mate_pairs), "max": max(mate_pairs),
+                                                     "pairs": 2 * len(data[read_on])},
         }
     if simulations:
         rng = random.Random(seed)
@@ -157,10 +170,12 @@ def build(nested, scores, simulations=0):
         assignment[male].get("mate") == "female" + male[len("male"):] for male in listeners if male in assignment
     )
     male_unparsed = [u for u in unparsed if PurePosixPath(u.split("::")[1]).parts[0].startswith("male")]
+    stack_unparsed = [u for u in unparsed if TARGET in PurePosixPath(u.split("::")[1]).name.lower()]
     conditions = {
         "2_one_rule_parses_every_audio_member": "pass" if not unparsed else "fail",
         "2_for_male_listener_folders": "pass" if males and not male_unparsed else "fail",
-        "3_source_for_every_stack_file": "pass" if any(s["call"] == TARGET for s in males) and not male_unparsed else "fail",
+        "3_source_for_every_stack_file": "pass" if any(s["call"] == TARGET for s in stimuli) and not stack_unparsed else "fail",
+        "3_for_male_listener_folders": "pass" if any(s["call"] == TARGET for s in males) and not male_unparsed else "fail",
         "4_three_sources_for_each_male": "pass" if len(listeners) == 6 and complete and mate_is_partner else "fail",
         "5_constant_files_per_source_and_call": "pass" if set(per_cell.values()) == {3} else "fail",
     }
@@ -220,6 +235,7 @@ def build(nested, scores, simulations=0):
         "name_code": "<familiarity>_<bird that emits the call>_<call type>_<id>.wav",
         "help_text": nested.get("text", {}),
         "audio_members": {"parsed": len(stimuli), "unparsed": len(unparsed), "unparsed_in_male_folders": len(male_unparsed),
+                          "unparsed_named_for_stack_calls": len(stack_unparsed),
                           "unparsed_folders": sorted({"/".join(PurePosixPath(u.split("::")[1]).parts[:1]) for u in unparsed})},
         "conditions_post_hoc": conditions,
         "male_listeners": listeners,

@@ -15,10 +15,11 @@ females themselves. Each female's three stack calls were played to her mate
 and to one, two or three other males, in different roles.
 
 **What it shows about B05: the two accounts cannot be separated on these six
-males.** No female is the fastest for all her listeners. But one fixed order of
-the six females' recordings, with no role for the pair bond, reproduces 17 of
-the 18 pairwise orders of the first trial, and it picks the fastest female in
-the second trial as often as "the mate" does, 4 of 6.
+males.** No female is the fastest for all her listeners. But one order of the
+six females' recordings, with no role for the pair bond and fitted after the
+fact on the first trial, picks the fastest female in the second trial as often
+as "the mate" does, 4 of 6. On the pairs that include the mate, the mate rule
+does a little better: 10 of 12 against 8 of 12 in the second trial.
 
 Everything after the verdict is exploratory. The latencies were read in B05
 before this audit was planned. No audio was decoded or played.
@@ -56,7 +57,8 @@ played to male 1 as the unfamiliar female.
   files of the authors (cluster images, spreadsheets, a concatenated file per
   call type). They were listed and not opened. Condition 2 of the plan, "one
   rule parses every audio member", fails on them. It holds for every male
-  folder.
+  folder. Three of the 22 are named `stack.wav`, so condition 3, "a source for
+  every stack-call file", also fails as written and holds for the male folders.
 - Every listener, role, source and call type has exactly three files.
 - No name carries a trial. There is one set of files per listener.
 
@@ -119,7 +121,8 @@ other's mate as his familiar female, and each put his own mate first in both
 trials.
 
 For a recording effect: female5's calls were the slowest of three for all four
-of her listeners in trial 1, her mate included. Female1's were never first.
+of her listeners in trial 1, her mate included. In trial 2 the same files
+ranked 2, 1, 3 and 3. Female1's were never first.
 Their mates are the two males whose mate lost in B05. Males 1 and 5 also heard
 each other's mates, and neither put his own first in either trial.
 
@@ -136,29 +139,45 @@ pair bond plays no part. Fit the order on one trial, read the other with it.
 | Pairwise orders reproduced in the other trial | 13 of 18 | 11 to 15 of 18 |
 | Fastest female predicted in the other trial | 4 of 6 males | 4 or 5 of 6 |
 | The mate rule on the same males, from B05 | 4 of 6 | 4 of 6 |
+| Males for whom order and mate rule name the same fastest female | 3 of 6 | 3 of 6 |
+| Pairs with the mate reproduced in the other trial, by the order | 8 of 12 | 7 to 9 of 12 |
+| The same pairs, by the mate rule | 10 of 12 | 9 of 12 |
 | Pairs where the order puts another female before the mate | 4 | 4 to 5 |
 | Of those, mate faster in the other trial | 3 | 2 to 3 |
 
 The order fitted on trial 1 is female11, female2, female9, female8, female1,
 female5. Its top four are the mates of the four males whose mate won in B05,
-and its bottom two are the mates of the other two. So the order and the mate
-rule mostly predict the same winner. They disagree on four pairs. There the mate was
-faster in three in the trial the order was not fitted on. Three of four is not
-evidence.
+and its bottom two are the mates of the other two. The order and the mate rule
+name the same fastest female for 3 of the 6 males (`male2`, `male9`,
+`male11`) and a different one for the other three; each gets 4 of 6 right in
+trial 2. On the 12 pairs that include the mate they agree on 8 and disagree on
+4. There the mate was faster in three in the trial the order was not fitted
+on. Three of four is not evidence.
+
+The 17 of 18 is the score of an order with six free positions in the trial it
+was fitted on. It has no counterpart for the mate rule, which does not order
+the two other females. The like-for-like rows are the last four of the table.
+They were added on 2027-01-02 after a review.
 
 The chance reference shuffles each male's three females independently in each
 trial, 2,000 times, seed 20270102.
 
 ## What this changes
 
-- **B05 stays inconclusive, and for a second reason.** Besides chance, a fixed
-  order of recordings explains its count as well as the pair bond does.
+- **B05 stays inconclusive, and for a second reason.** Besides chance, an
+  order of recordings fitted after the fact predicts the fastest female as
+  often as the pair bond does. It does somewhat worse on the pairs that include
+  the mate; six males cannot weigh that difference.
 - **The card's check is now possible in principle.** The names give what the
   tables lacked. Six males are too few for it: each female has one mate
   listener and at most three others.
-- **The recordings differ.** Female5's calls ranked last for all four listeners
-  in trial 1. Whatever makes them slow to answer is a property of those three
-  files or of that bird's voice, and it is shared across listeners.
+- **The recordings may differ.** Female5's calls ranked last for all four
+  listeners in trial 1 and 2, 1, 3, 3 in trial 2. That fits a property of those
+  three files or of that bird's voice, and it fits chance. If each male ranked
+  his three females at random, some female with three or more listeners would
+  be last for all of them in 72 of 729 cases (9.9%) in one trial. That count
+  was made by hand for this report and is not in `cross.py`. The cause stays
+  open.
 - **Not separated by this design.** A male's mate is always the same three
   files. Knowing the bird and knowing the files cannot be told apart.
 
@@ -179,11 +198,19 @@ trial, 2,000 times, seed 20270102.
 
 ## Checks
 
-- 4 tests for the listing and 12 for the cross table on invented names and
+- 4 tests for the listing and 15 for the cross table on invented names and
   scores ([test_stimulus_names.py](../../tests/test_stimulus_names.py),
-  [test_stimulus_cross.py](../../tests/test_stimulus_cross.py)). One test
-  rebuilds [cross.json](cross.json) from the two committed inputs. The tests
-  caught 15 of 15 deliberate faults in `cross.py`.
+  [test_stimulus_cross.py](../../tests/test_stimulus_cross.py)), and 3 for the
+  nested listing on an invented archive
+  ([test_stimulus_nested.py](../../tests/test_stimulus_nested.py)): only short
+  `.txt` members may reach the output. One test rebuilds
+  [cross.json](cross.json) from the two committed inputs without the chance
+  reference; `python3 scripts/reproduce.py` rebuilds all of it, chance shares
+  included, on every run. The tests caught 15 of 15 deliberate faults in the
+  first version of `cross.py`.
+- `cross.py` was revised on 2027-01-02 after a review: the mate rule is scored
+  on the same pairs as the order, and condition 3 is reported as written and
+  for the male folders. No earlier number changed.
 - `names.py` is unchanged since the frozen commit.
 
 ## Reproduce
@@ -191,7 +218,7 @@ trial, 2,000 times, seed 20270102.
 ```sh
 python3 -I experiments/h01_stimulus_names/names.py PATH_TO_FOLDER    # frozen listing
 python3 -I experiments/h01_stimulus_names/nested.py PATH_TO_FOLDER   # nested names
-python3 experiments/h01_stimulus_names/cross.py                      # needs no archive
+python3 -I experiments/h01_stimulus_names/cross.py                   # needs no archive
 ```
 
 Data: D'Amelio, Klumb, Adreani, Gahr and ter Maat (2017), *Scientific Reports*,

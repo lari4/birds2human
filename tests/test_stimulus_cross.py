@@ -44,6 +44,11 @@ def scores(order, flip=None):
 
 
 ORDER = ["2", "4", "6", "1", "3", "5"]
+ORDER_FEMALES = ["female" + f for f in ORDER]
+# Values of the seeded chance reference on the invented design below, 40 draws. A change in the seed,
+# in the comparison or in which trial is fitted moves them.
+GOLDEN_FIT_TRIAL2 = 16
+GOLDEN_SHARES = {"fit_trial1_read_trial2": 0.025, "fit_trial2_read_trial1": 0.125}
 
 
 class Names(unittest.TestCase):
@@ -142,6 +147,46 @@ class RecordingOrder(unittest.TestCase):
         two = cross.build(listing(), scores(ORDER), simulations=20)["recording_order"]["chance_reference"]
         self.assertEqual(one, two)
         self.assertLess(one["share_with_fit_at_least_as_good"]["fit_trial1_read_trial2"], 0.5)
+
+    def test_chance_reference_counts_fits_at_least_as_good(self):
+        # Trial 1 follows one order exactly (18 of 18); trial 2 is flipped for two males (16 of 18).
+        mixed = scores(ORDER, flip={"trial2": ("male1", "male3")})
+        result = cross.build(listing(), mixed, simulations=40)["recording_order"]
+        observed = {k: v["pairs_reproduced_where_fitted"] for k, v in result["fits"].items()}
+        self.assertEqual(observed, {"fit_trial1_read_trial2": 18, "fit_trial2_read_trial1": GOLDEN_FIT_TRIAL2})
+        self.assertEqual(result["chance_reference"]["share_with_fit_at_least_as_good"], GOLDEN_SHARES)
+        self.assertEqual(result["chance_reference"]["seed"], 20270102)
+        other = cross.recording_order(*self.parts(mixed), simulations=40, seed=1)["chance_reference"]
+        self.assertNotEqual(other["share_with_fit_at_least_as_good"], GOLDEN_SHARES)
+
+    def parts(self, scored):
+        built = cross.build(listing(), scored)
+        ranks = {(trial, row["id"]): cross.rank(row["mean_latency"])
+                 for trial in cross.TRIALS for row in scored["trials"][trial]["per_male"]}
+        return built["stack_sources"], ranks
+
+    def test_mate_rule_is_scored_on_the_pairs_it_orders(self):
+        result = cross.build(listing(), scores(ORDER, flip={"trial1": ("male1", "male3", "male5")}))["recording_order"]
+        # By the order alone the mate beats 1, 2, 1, 2, 0 and 1 of her two rivals (7 of 12).
+        # Flipping males 1, 3 and 5 in trial 1 gives them 2 each: 11 of 12.
+        self.assertEqual(result["mate_rule_on_mate_pairs"]["trial1"], {"pairs": 12, "mate_faster": 11})
+        self.assertEqual(result["mate_rule_on_mate_pairs"]["trial2"], {"pairs": 12, "mate_faster": 7})
+        fit = result["fits"]["fit_trial2_read_trial1"]
+        self.assertEqual((fit["one_such_order"], fit["orders_with_that_score"]), (ORDER_FEMALES, 1))
+        # The order names the mate as fastest for males 2 and 4 only.
+        self.assertEqual(fit["males_where_order_and_mate_rule_name_the_same_fastest"], {"min": 2, "max": 2})
+        # Read on trial 1, it gets 1, 2, 1, 2, 0 and 2 of the mate pairs.
+        self.assertEqual(fit["mate_pairs_reproduced_in_other_trial"], {"min": 8, "max": 8, "pairs": 12})
+
+    def test_condition_three_is_reported_as_written_and_for_males(self):
+        clean = cross.build(listing(), scores(ORDER))["conditions_post_hoc"]
+        self.assertEqual((clean["3_source_for_every_stack_file"], clean["3_for_male_listener_folders"]), ("pass", "pass"))
+        stray = cross.build(listing(extra=("female9/sub/cluswav/stack.wav",)), scores(ORDER))
+        self.assertEqual(stray["conditions_post_hoc"]["3_source_for_every_stack_file"], "fail")
+        self.assertEqual(stray["conditions_post_hoc"]["3_for_male_listener_folders"], "pass")
+        self.assertEqual(stray["audio_members"]["unparsed_named_for_stack_calls"], 1)
+        other = cross.build(listing(extra=("female9/sub/cluswav/tet.wav",)), scores(ORDER))
+        self.assertEqual(other["conditions_post_hoc"]["3_source_for_every_stack_file"], "pass")
         self.assertNotIn("chance_reference", cross.build(listing(), scores(ORDER))["recording_order"])
 
 
@@ -157,6 +202,19 @@ class Committed(unittest.TestCase):
         self.assertEqual(json.loads(json.dumps(fresh)), expected)
         self.assertEqual(stored["conditions_post_hoc"]["4_three_sources_for_each_male"], "pass")
         self.assertEqual(stored["conditions_post_hoc"]["2_one_rule_parses_every_audio_member"], "fail")
+        self.assertEqual(stored["conditions_post_hoc"]["3_source_for_every_stack_file"], "fail")
+        self.assertEqual(stored["conditions_post_hoc"]["3_for_male_listener_folders"], "pass")
+        order = stored["recording_order"]
+        self.assertEqual(order["chance_reference"]["share_with_fit_at_least_as_good"],
+                         {"fit_trial1_read_trial2": 0.0665, "fit_trial2_read_trial1": 0.476})
+        self.assertEqual((order["chance_reference"]["simulations"], order["chance_reference"]["seed"]), (2000, 20270102))
+        self.assertEqual(order["mate_rule_on_mate_pairs"],
+                         {"trial1": {"pairs": 12, "mate_faster": 9}, "trial2": {"pairs": 12, "mate_faster": 10}})
+        first = order["fits"]["fit_trial1_read_trial2"]
+        self.assertEqual(first["mate_pairs_reproduced_in_other_trial"], {"min": 8, "max": 8, "pairs": 12})
+        self.assertEqual(first["males_where_order_and_mate_rule_name_the_same_fastest"], {"min": 3, "max": 3})
+        self.assertEqual([(e["trial1"]["rank"], e["trial2"]["rank"]) for e in stored["table"]["female5"]],
+                         [(3, 2), (3, 1), (3, 3), (3, 3)])
         self.assertEqual(stored["audio_members"]["unparsed_in_male_folders"], 0)
         self.assertEqual(stored["stack_sources"]["male8"], {"mate": "female8", "familiar": "female11", "unfamiliar": "female1"})
         self.assertEqual(stored["summary"]["trial1"]["fastest_for_all_her_listeners"], 0)

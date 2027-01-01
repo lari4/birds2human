@@ -70,3 +70,9 @@ the commit that adds it. Later notes go under "After the listing".
 - Conditions 3, 4 and 5 hold for the six males: every stack file names its source female, each male has one source female per category with his partner as the mate, and every listener, role, source and call type has three files.
 
 The frozen verdict stays **not recovered**. The table this plan described was built anyway by [cross.py](cross.py), as the plan allows only under "key recovered", so it is a second deviation. Two things were added after the table was seen: the rank column, and the comparison with one fixed order of the six females' recordings. Report: [README.md](README.md).
+
+**Corrections, 2027-01-02, after a review.** The frozen text, `names.py` and [reference.json](reference.json) are unchanged.
+
+- Condition 3 also fails as written: three of the 22 working files in `female1` are named `stack.wav` and get no source. It holds for the male folders, as stated above. [cross.json](cross.json) now reports both.
+- The order of recordings was fitted on the same males it is compared on. Its 17 of 18 in `trial1` is an in-sample score. `cross.py` now also scores the mate rule on the 12 pairs that include the mate: 9 in `trial1` and 10 in `trial2`, against 8 for the order fitted on `trial1` and read on `trial2`. The order and the mate rule name the same fastest female for 3 of 6 males.
+- Female5's calls, last for all four listeners in `trial1`, ranked 2, 1, 3, 3 in `trial2`.

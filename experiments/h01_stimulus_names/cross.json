@@ -5,12 +5,14 @@
     "unparsed_folders": [
       "female1"
     ],
-    "unparsed_in_male_folders": 0
+    "unparsed_in_male_folders": 0,
+    "unparsed_named_for_stack_calls": 3
   },
   "conditions_post_hoc": {
     "2_for_male_listener_folders": "pass",
     "2_one_rule_parses_every_audio_member": "fail",
-    "3_source_for_every_stack_file": "pass",
+    "3_for_male_listener_folders": "pass",
+    "3_source_for_every_stack_file": "fail",
     "4_three_sources_for_each_male": "pass",
     "5_constant_files_per_source_and_call": "pass"
   },
@@ -52,6 +54,15 @@
           "max": 4,
           "min": 4
         },
+        "males_where_order_and_mate_rule_name_the_same_fastest": {
+          "max": 3,
+          "min": 3
+        },
+        "mate_pairs_reproduced_in_other_trial": {
+          "max": 8,
+          "min": 8,
+          "pairs": 12
+        },
         "of_those_mate_faster_in_other_trial": {
           "max": 3,
           "min": 3
@@ -81,6 +92,15 @@
           "max": 5,
           "min": 4
         },
+        "males_where_order_and_mate_rule_name_the_same_fastest": {
+          "max": 3,
+          "min": 3
+        },
+        "mate_pairs_reproduced_in_other_trial": {
+          "max": 9,
+          "min": 7,
+          "pairs": 12
+        },
         "of_those_mate_faster_in_other_trial": {
           "max": 3,
           "min": 2
@@ -103,6 +123,16 @@
           "max": 5,
           "min": 4
         }
+      }
+    },
+    "mate_rule_on_mate_pairs": {
+      "trial1": {
+        "mate_faster": 9,
+        "pairs": 12
+      },
+      "trial2": {
+        "mate_faster": 10,
+        "pairs": 12
       }
     },
     "pairs_per_trial": {
