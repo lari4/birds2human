@@ -188,3 +188,24 @@ stays as committed. Later changes go under "After the audit".
   cell appears in the output of neither pass.
 
 ## After the audit
+
+2027-01-01 UTC · Before pass 2. The frozen plan, script and tests are `b45e80d`, committed and on GitHub by 21:37:18 UTC. The four archives were downloaded at 21:37:45 UTC from Zenodo record 4952970 without sign-in. Byte sizes and MD5 equal the table above. SHA-256:
+
+| File | SHA-256 |
+| --- | --- |
+| `m_f_latencies_data.tar` | `2a6f2d0e0266b7fec796c4af9e40625fd71da0fec0c3b24422e6234b6fb728a9` |
+| `m_f_n_calls_data.tar` | `862aef0f2511b707faecbe64cf6625c1a38dba4422c27ebb106a372d18693ff5` |
+| `types_of_answers_proportion_m_f.tar` | `7ffa3450c240323f012024b55054396eeee161b8ecb70e217e460e38046450c3` |
+| `stack_stack_baseline_data.tar` | `b434876b2041d98f357aa5802da7bd36953f9399e6473194f162c2e423a90ee2` |
+
+The inventory pass printed 14 members, all comma-delimited tables with identifiable headers, no documentation file and no other member kind. No data cell was printed or read.
+
+Columns sorted from these names, the record's usage notes and the Methods, in [columns.json](columns.json):
+
+- **Design:** `id`, `indiv`, `trial`, `pb_type`, `pb_calltype`, `familiarity`, `couple`, `sex`, `pb_cluster`, `timestamp_pb_s`, `pb_order`, `familiarity_order`, `audience`. `pb_cluster` is taken as the identifier of the playback call and gets the stimulus role. `timestamp_pb_s` is the time of a playback call, which the playback program set.
+- **Outcome:** `latency`, `answer_cluster`, `answer_calltype`, `answer_0.5s`, `answer_1.5s`, `timestamp_answer`, `timestamp_answer_s`, every answer count and proportion (`total`, `tet`, `stack`, `distance`, `kackle`, `whine`, `hat`, `undefined`, `intr`, `song`, `song_corr`, the `pct_` and `_0.5s` columns, `sum_sg_cond`, `prop_ans_bas`, `prop_ans_pb1`, `prop_ans_pb2`).
+- **Unclear, so outcome by the rule:** `ex_unit`, `max`, `max_50`. Their names do not say what they hold.
+
+Scope and measure come from the member names and the usage notes: `_tot` is the complete series, `first30` and `last30` the two supplementary analyses. `latency_males_tot.csv` is the one whole-series latency table for males. `ncalls_male_female.csv` is the one whole-series answer-count table and marks the listener's sex in a `sex` column.
+
+Seen in the type counts, before any value: `trial` is text in the latency tables and numeric in `ncalls_male_female.csv`. The fixed label rule maps `1` and `2` to trials A and B. If the two tables do not name call types or birds alike, condition 5 fails; the rule is not changed.
