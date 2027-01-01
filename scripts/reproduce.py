@@ -112,6 +112,14 @@ def main():
                 ["audit", args.s02_dir, "--columns", ROOT / "experiments/h01_mate_audit/columns.json"],
                 flags=["-I"],
             )
+            verify(
+                "h01_mate_audit",
+                "post_hoc.py",
+                [args.s02_dir, "--columns", ROOT / "experiments/h01_mate_audit/columns.json"],
+                flags=["-I"],
+                reference="post_hoc.json",
+            )
+            verify("h01_mate_audit", "silence.py", [args.s02_dir], flags=["-I"], reference="silence.json")
             verify("h01_mate_test", args=[args.s02_dir], flags=["-I"])
         else:
             print("Optional H01 S02 table audit and test require --s02-dir PATH. "

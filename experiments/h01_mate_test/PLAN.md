@@ -131,5 +131,13 @@ notes go under "After scoring".
 - **Stage.** H01 stays `exploratory`, as fixed above. Nothing goes to `theories/failed`.
 - **Next.** List the member names of `wav_files_playback.tar` to see whether they name the source females. A confirmation needs new pairs and several recordings of each voice.
 
+Corrections, 2027-01-02, after a review. The frozen text above, the script and [reference.json](reference.json) are unchanged.
+
+- **Date in the header.** "Written on 2027-01-02" is the local date of the machine. In UTC the plan was pushed on 2027-01-01 at 21:56.
+- **Order control, the half left out above.** Points by position in the block (positions 1, 2, 3): `trial1` 1, 2, 3; `trial2` 4, 0, 2. In `trial2` the first-played series won 4 of 6, the same score as the mate. Rival 3 is not excluded for `trial2`.
+- **`total` was cut to whole numbers.** The script applies `int()` to `total` before summing, and `total` is not a whole number in 7 of the 36 male stack series. Sums of the deposited values: 1,032.14, 179.58 and 414.94 in `trial1`; 780.68, 826.00 and 727.60 in `trial2`. No latency, point or reading depends on it. `total` also exceeds the 300 playback calls of a series in three stack series, so it is not a count of answered calls.
+- **Answer counts and latency.** In 9 of the 12 rankings the fastest female is also the one with the highest `total`: 5 of 6 in `trial1`, 4 of 6 in `trial2`. Counted after scoring; not a planned comparison.
+- **Sign tail.** The report quotes 7/64 = 0.11 for 5 of 6 signs. It is not in this plan or in the script output.
+
 The report is [README.md](README.md).
 
