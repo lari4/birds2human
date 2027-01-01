@@ -44,13 +44,13 @@ def inputs(folder, download):
     return paths
 
 
-def verify(name, script="run.py", args=(), flags=()):
+def verify(name, script="run.py", args=(), flags=(), reference="reference.json"):
     folder = ROOT / "experiments" / name
     actual = json.loads(subprocess.check_output([sys.executable, *flags, folder / script, *args]))
-    expected = json.loads((folder / "reference.json").read_text(encoding="utf-8"))
+    expected = json.loads((folder / reference).read_text(encoding="utf-8"))
     if actual != expected:
-        raise ValueError(f"{name} differs from reference.json. Inspect the direct run.")
-    print(f"PASS  {name} matches reference.json")
+        raise ValueError(f"{name} differs from {reference}. Inspect the direct run.")
+    print(f"PASS  {name} matches {reference}")
 
 
 def main():
@@ -109,6 +109,14 @@ def main():
                 ["audit", args.s02_dir, "--columns", ROOT / "experiments/h01_mate_audit/columns.json"],
                 flags=["-I"],
             )
+            verify(
+                "h01_mate_audit",
+                "post_hoc.py",
+                [args.s02_dir, "--columns", ROOT / "experiments/h01_mate_audit/columns.json"],
+                flags=["-I"],
+                reference="post_hoc.json",
+            )
+            verify("h01_mate_audit", "silence.py", [args.s02_dir], flags=["-I"], reference="silence.json")
             verify("h01_mate_test", args=[args.s02_dir], flags=["-I"])
         else:
             print("Optional H01 S02 table audit and test require --s02-dir PATH. "

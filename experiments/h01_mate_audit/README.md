@@ -8,8 +8,8 @@ keep what that test needs. It answers
 
 **Verdict under the rule frozen in [PLAN.md](PLAN.md): no-go.** Condition 3
 failed. The tables name the trials `trial1` and `trial2`, and the fixed label
-set holds only `A`, `B`, `1` and `2`. No listener cell could be mapped, so
-conditions 4 to 6 were not evaluated.
+set holds only `A`, `B`, `1` and `2`. No cell of the decisive latency table
+could be mapped, so conditions 4 to 6 were not evaluated.
 
 **Post hoc, with those two labels read as trials A and B and nothing else
 changed: all six conditions pass.** The six males are linked across both
@@ -99,15 +99,21 @@ first-30 latency tables and the answer-type tables. The answer-type tables
 also lack `pb_order`, `familiarity_order` and `audience`. The baseline table
 writes birds as `m1` and `f1`.
 
-The outcome columns (`latency`, `answer_cluster`, `answer_calltype`, the answer
-flags and timestamps, and every count and proportion) were checked for empty
-and zero cells only. `ex_unit`, `max` and `max_50` have unclear names and were
+In the frozen audit the outcome columns (`latency`, `answer_cluster`,
+`answer_calltype`, the answer flags and timestamps, and every count and
+proportion) were checked for empty and zero cells only. After the verdict,
+`silence.py` also read `total` for the 180 male series as missing, zero or
+above zero. `ex_unit`, `max` and `max_50` have unclear names and were
 treated as outcomes.
 
 ## Counts
 
-Frozen run: no cell mapped, so every coverage count in
-[reference.json](reference.json) is 0.
+Frozen run: no cell of `latency_males_tot.csv`, or of any other table that
+writes `trial1` and `trial2`, mapped, so their coverage counts in
+[reference.json](reference.json) are 0. `ncalls_male_female.csv` writes `1` and
+`2` and mapped all 396 series, with six males complete for stack calls in both
+trials. That is a count of series present, which the frozen rule does not use
+for conditions 4 to 6.
 
 Post hoc, from `latency_males_tot.csv`:
 
@@ -123,13 +129,18 @@ The two 30-call scopes are thinner and stay apart from the whole-series table:
 | `latency_males_first30calls.csv` | 2 | 5 | 2 |
 | `m_answers_last30.csv` | 2 | 6 | 2 |
 
-A second reader recounted the male IDs, the series and the three counts of the
-first table with separate code on another Python build. They agree.
+The same agent that wrote the audit recounted the male IDs, the series and the
+three counts of the first table with separate code on another Python build.
+They agree. The recount code is not committed, and no second person or agent
+did it.
 
 ## Silence
 
-A male's silence is a missing row. The latency tables hold answers only, and
-`ncalls_male_female.csv` holds one row for every series, answered or not.
+A silent series is one with no latency row and a zero `total` in
+`ncalls_male_female.csv`. The latency tables hold answers only, and the count
+table holds one row for every series, answered or not. A missing latency row
+alone is not silence: of the 12 male series without one, 7 are silent by this
+rule and 5 are unresolved.
 
 From [silence.json](silence.json), post hoc:
 
@@ -167,8 +178,13 @@ and no latency row fits that reading and does not prove it.
   mates in the second trial. A test here is a retrospective check, as the card
   says.
 - **Seen so far.** Which 12 non-stack series had no latency row, by call type,
-  trial and familiarity (`familiar` 6, `mate` 4, `unfamiliar` 2). A later plan
-  should list this as seen.
+  trial and familiarity (`familiar` 6, `mate` 4, `unfamiliar` 2). The frozen
+  plan said rows are never counted by familiarity, so this split is a
+  deviation. Also seen: that every male has latency rows for every whole-series
+  stack block in both trials; the stack coverage by trial in the first-30 and
+  last-30 tables above (2 and 5, 2 and 6 males); and the empty and zero cell
+  counts per outcome column in [reference.json](reference.json). A later plan
+  should list all of this as seen.
 - **Version.** The Zenodo copy matches the Dryad file list by name, size and
   MD5. The Dryad files themselves were not downloaded.
 - `wav_files_playback.tar` was not requested. Stimulus file names might name
@@ -180,9 +196,13 @@ and no latency row fits that reading and does not prove it.
   ([test_mate_audit.py](../../tests/test_mate_audit.py)). Before the freeze
   they caught 19 of 19 deliberate faults in the script.
 - `python3 scripts/reproduce.py --s02-dir PATH` reruns the frozen audit and
-  compares it with [reference.json](reference.json).
-- The post hoc scripts were written after the verdict. Their outputs are pinned
-  by a test, and the key counts were recounted with separate code.
+  compares it with [reference.json](reference.json). It does the same for the
+  two post hoc scripts.
+- The post hoc scripts were written after the verdict. `reproduce.py --s02-dir`
+  reruns both and compares them with [post_hoc.json](post_hoc.json) and
+  [silence.json](silence.json), and a test pins the counts this report quotes.
+  The recount with separate code covered the male IDs, the series and the three
+  stack counts of the whole-series table, not the silence states.
 
 ## Reproduce
 

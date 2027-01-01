@@ -198,7 +198,7 @@ stays as committed. Later changes go under "After the audit".
 | `types_of_answers_proportion_m_f.tar` | `7ffa3450c240323f012024b55054396eeee161b8ecb70e217e460e38046450c3` |
 | `stack_stack_baseline_data.tar` | `b434876b2041d98f357aa5802da7bd36953f9399e6473194f162c2e423a90ee2` |
 
-The inventory pass printed 14 members, all comma-delimited tables with identifiable headers, no documentation file and no other member kind. No data cell was printed or read.
+The inventory pass printed 14 members, all comma-delimited tables with identifiable headers, no documentation file and no other member kind. No data cell was printed or read. (Correction, 2027-01-02: the script did check every cell for a missing value and for numeric type, which is how the type counts in [inventory.json](inventory.json) were made. No single value was printed or stored.)
 
 Columns sorted from these names, the record's usage notes and the Methods, in [columns.json](columns.json):
 
@@ -214,11 +214,11 @@ Seen in the type counts, before any value: `trial` is text in the latency tables
 
 Deviations and additions, all after the verdict:
 
-- **[post_hoc.py](post_hoc.py)** reruns the frozen audit with `trial1` and `trial2` added to the trial labels and nothing else changed. It was committed (`c2bf9da`) before it ran. All six conditions pass: six male IDs, all in both trials, all with three familiarity categories for stack calls in trial 1, trial 2 and both. Silence is an absent latency cell with the series present in the count table (12 male series). Output: [post_hoc.json](post_hoc.json). That `trial1` is the paper's trial A is an assumption.
-- **[silence.py](silence.py)** was written after that. It reads design columns of the two decisive tables and, from `total`, only whether a series count is missing, zero or above zero. Of the 12 male series without latency rows, 7 have a count of zero, 1 a positive count, and 4 neither a count nor a `pb_order`; none is a stack series. Output: [silence.json](silence.json).
+- **[post_hoc.py](post_hoc.py)** reruns the frozen audit with `trial1` and `trial2` added to the trial labels and nothing else changed. It was committed (`c2bf9da`) before it ran. All six conditions pass: six male IDs, all in both trials, all with three familiarity categories for stack calls in trial 1, trial 2 and both. Silence is an absent latency cell with the series present in the count table (12 male series). Output: [post_hoc.json](post_hoc.json). That `trial1` is the paper's trial A is an assumption. The frozen rule lists a change of label sets after the values are seen among the things never allowed, so this rerun cannot alter the verdict. (Correction, 2027-01-02: an absent latency cell is not yet silence. `silence.py` below shows that only 7 of the 12 series have a zero count; 1 has a positive count and 4 have no count and no playback order.)
+- **[silence.py](silence.py)** was written after that. It reads design columns of the two decisive tables and, from `total`, only whether a series count is missing, zero or above zero. Of the 12 male series without latency rows, 7 have a count of zero, 1 a positive count, and 4 neither a count nor a `pb_order`; none is a stack series. It also tallied those 12 series by call type, trial and familiarity (`familiar` 6, `mate` 4, `unfamiliar` 2). That split departs from the frozen plan, which says "Rows are never counted by familiarity", and it is an outcome already seen. Output: [silence.json](silence.json).
 - **`pb_cluster` is not a stimulus key.** The column was given the stimulus role before pass 2. It has 15 values for males, one for each call type and familiarity pair. No column names the source female or the exemplar.
 - **A fault in the plan.** The label sets were fixed from the paper's wording ("trial A", "trial B") without a rule for labels that carry a prefix. A plan for a key audit should map labels by a stated rule, for example "strip a leading `trial`", or list the labels as a condition of their own so that the other conditions are still evaluated.
 - **Female listeners.** Their design columns were read by the same passes and are in the outputs. The plan registered male listeners only; the register lists all twelve birds.
+- **What the no-go means for a test.** The rule above reads: "stop at group summaries, record which condition failed, and do not plan a per-male ranking on S02 under this audit". The post hoc reading does not lift it. A per-male ranking on S02 needs a new plan of its own, reviewed separately and approved by the maintainer.
 
 The report is [README.md](README.md).
-
