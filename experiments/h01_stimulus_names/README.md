@@ -156,8 +156,9 @@ on. Three of four is not evidence.
 
 The 17 of 18 is the score of an order with six free positions in the trial it
 was fitted on. It has no counterpart for the mate rule, which does not order
-the two other females. The like-for-like rows are the last four of the table.
-They were added on 2027-01-02 after a review.
+the two other females. The like-for-like rows are the two on pairs with the mate.
+Those two and the row on the same fastest female were added on 2027-01-02
+after a review.
 
 The chance reference shuffles each male's three females independently in each
 trial, 2,000 times, seed 20270102.
