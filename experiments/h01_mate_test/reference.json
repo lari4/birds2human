@@ -1,0 +1,815 @@
+{
+  "both_trials": {
+    "exact_tail_vs_one_ninth": 0.001899,
+    "males_ranked_in_both": 6,
+    "mate_first_in_both": 4,
+    "mate_points_by_male": {
+      "male1": [
+        0.0,
+        0.0
+      ],
+      "male11": [
+        1.0,
+        1.0
+      ],
+      "male2": [
+        1.0,
+        1.0
+      ],
+      "male5": [
+        0.0,
+        0.0
+      ],
+      "male8": [
+        1.0,
+        1.0
+      ],
+      "male9": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "inputs": {
+    "m_f_latencies_data.tar": {
+      "bytes": 1838080,
+      "sha256": "2a6f2d0e0266b7fec796c4af9e40625fd71da0fec0c3b24422e6234b6fb728a9"
+    },
+    "m_f_n_calls_data.tar": {
+      "bytes": 104448,
+      "sha256": "862aef0f2511b707faecbe64cf6625c1a38dba4422c27ebb106a372d18693ff5"
+    }
+  },
+  "latency_check": {
+    "above_limit": 0,
+    "at_or_below_zero": 0,
+    "limit": 1.5,
+    "max": 1.5,
+    "min": 0.0,
+    "rows_used": 11659,
+    "rows_without_a_number": 0
+  },
+  "males": [
+    "male1",
+    "male2",
+    "male5",
+    "male8",
+    "male9",
+    "male11"
+  ],
+  "other_call_types": {
+    "distance": {
+      "trial1": {
+        "excluded": [],
+        "males": 6,
+        "points": {
+          "familiar": 2.0,
+          "mate": 2.0,
+          "unfamiliar": 2.0
+        }
+      },
+      "trial2": {
+        "excluded": [],
+        "males": 6,
+        "points": {
+          "familiar": 2.0,
+          "mate": 3.0,
+          "unfamiliar": 1.0
+        }
+      }
+    },
+    "hat": {
+      "trial1": {
+        "excluded": [
+          "male1",
+          "male9"
+        ],
+        "males": 4,
+        "points": {
+          "familiar": 1.0,
+          "mate": 2.0,
+          "unfamiliar": 1.0
+        }
+      },
+      "trial2": {
+        "excluded": [
+          "male1",
+          "male2"
+        ],
+        "males": 4,
+        "points": {
+          "familiar": 1.0,
+          "mate": 2.0,
+          "unfamiliar": 1.0
+        }
+      }
+    },
+    "kackle": {
+      "trial1": {
+        "excluded": [
+          "male8",
+          "male11"
+        ],
+        "males": 4,
+        "points": {
+          "familiar": 2.0,
+          "mate": 1.0,
+          "unfamiliar": 1.0
+        }
+      },
+      "trial2": {
+        "excluded": [
+          "male1",
+          "male8",
+          "male11"
+        ],
+        "males": 3,
+        "points": {
+          "familiar": 0.0,
+          "mate": 1.0,
+          "unfamiliar": 2.0
+        }
+      }
+    },
+    "tet": {
+      "trial1": {
+        "excluded": [
+          "male8",
+          "male11"
+        ],
+        "males": 4,
+        "points": {
+          "familiar": 3.0,
+          "mate": 0.0,
+          "unfamiliar": 1.0
+        }
+      },
+      "trial2": {
+        "excluded": [],
+        "males": 6,
+        "points": {
+          "familiar": 0.0,
+          "mate": 3.0,
+          "unfamiliar": 3.0
+        }
+      }
+    }
+  },
+  "primary": {
+    "chance": 0.3333,
+    "exact_tail_vs_one_third": 0.100137,
+    "males_ranked": 6,
+    "mate_points": 4.0,
+    "mate_share": 0.6667,
+    "reading": "inconclusive",
+    "trial": "trial1"
+  },
+  "rule": "shortest mean latency to stack playback, one point, ties split",
+  "run": "B05",
+  "trials": {
+    "trial1": {
+      "exact_tail_vs_one_third": 0.100137,
+      "familiar_minus_unfamiliar": {
+        "familiar_faster": 2,
+        "males": 6
+      },
+      "largest_male_share_of_answers": 0.2616,
+      "leave_one_male_out": [
+        {
+          "males": 5,
+          "mate_points": 4.0,
+          "without": "male1"
+        },
+        {
+          "males": 5,
+          "mate_points": 3.0,
+          "without": "male2"
+        },
+        {
+          "males": 5,
+          "mate_points": 4.0,
+          "without": "male5"
+        },
+        {
+          "males": 5,
+          "mate_points": 3.0,
+          "without": "male8"
+        },
+        {
+          "males": 5,
+          "mate_points": 3.0,
+          "without": "male9"
+        },
+        {
+          "males": 5,
+          "mate_points": 3.0,
+          "without": "male11"
+        }
+      ],
+      "males_excluded": [],
+      "males_ranked": 6,
+      "mate_minus_familiar": {
+        "males": 6,
+        "mate_faster": 5,
+        "max": 0.1002,
+        "median": -0.0614,
+        "min": -0.2263,
+        "ties": 0
+      },
+      "mate_minus_unfamiliar": {
+        "males": 6,
+        "mate_faster": 4,
+        "max": 0.1469,
+        "median": -0.0875,
+        "min": -0.2885,
+        "ties": 0
+      },
+      "mate_share": 0.6667,
+      "most_answers": {
+        "answer_count_sum": {
+          "familiar": 178,
+          "mate": 1031,
+          "unfamiliar": 414
+        },
+        "males": 6,
+        "points": {
+          "familiar": 0.0,
+          "mate": 5.0,
+          "unfamiliar": 1.0
+        }
+      },
+      "order_control": {
+        "males_with_order": 6,
+        "mate_played_first": 1,
+        "mate_points_when_played_first": 0.0,
+        "mate_points_when_played_later": 4.0,
+        "points_by_position_in_block": {
+          "1": 1.0,
+          "2": 2.0,
+          "3": 3.0
+        }
+      },
+      "per_male": [
+        {
+          "answer_count": {
+            "familiar": 12,
+            "mate": 28,
+            "unfamiliar": 3
+          },
+          "answers_with_latency": {
+            "familiar": 10,
+            "mate": 21,
+            "unfamiliar": 2
+          },
+          "audience": "4",
+          "first": [
+            "unfamiliar"
+          ],
+          "id": "male1",
+          "mate_points": 0.0,
+          "mean_latency": {
+            "familiar": 0.9061,
+            "mate": 0.8605,
+            "unfamiliar": 0.7695
+          },
+          "played_position": {
+            "familiar": "2",
+            "mate": "3",
+            "unfamiliar": "1"
+          },
+          "series_position": {
+            "familiar": "2",
+            "mate": "3",
+            "unfamiliar": "1"
+          }
+        },
+        {
+          "answer_count": {
+            "familiar": 14,
+            "mate": 326,
+            "unfamiliar": 125
+          },
+          "answers_with_latency": {
+            "familiar": 12,
+            "mate": 199,
+            "unfamiliar": 93
+          },
+          "audience": "13",
+          "first": [
+            "mate"
+          ],
+          "id": "male2",
+          "mate_points": 1.0,
+          "mean_latency": {
+            "familiar": 0.8052,
+            "mate": 0.6969,
+            "unfamiliar": 0.764
+          },
+          "played_position": {
+            "familiar": "2",
+            "mate": "3",
+            "unfamiliar": "1"
+          },
+          "series_position": {
+            "familiar": "14",
+            "mate": "15",
+            "unfamiliar": "13"
+          }
+        },
+        {
+          "answer_count": {
+            "familiar": 40,
+            "mate": 74,
+            "unfamiliar": 115
+          },
+          "answers_with_latency": {
+            "familiar": 37,
+            "mate": 63,
+            "unfamiliar": 104
+          },
+          "audience": "3",
+          "first": [
+            "unfamiliar"
+          ],
+          "id": "male5",
+          "mate_points": 0.0,
+          "mean_latency": {
+            "familiar": 0.3401,
+            "mate": 0.4403,
+            "unfamiliar": 0.2933
+          },
+          "played_position": {
+            "familiar": "2",
+            "mate": "1",
+            "unfamiliar": "3"
+          },
+          "series_position": {
+            "familiar": "8",
+            "mate": "7",
+            "unfamiliar": "9"
+          }
+        },
+        {
+          "answer_count": {
+            "familiar": 70,
+            "mate": 382,
+            "unfamiliar": 36
+          },
+          "answers_with_latency": {
+            "familiar": 51,
+            "mate": 229,
+            "unfamiliar": 24
+          },
+          "audience": "C",
+          "first": [
+            "mate"
+          ],
+          "id": "male8",
+          "mate_points": 1.0,
+          "mean_latency": {
+            "familiar": 0.4888,
+            "mate": 0.4703,
+            "unfamiliar": 0.5783
+          },
+          "played_position": {
+            "familiar": "1",
+            "mate": "2",
+            "unfamiliar": "3"
+          },
+          "series_position": {
+            "familiar": "7",
+            "mate": "8",
+            "unfamiliar": "9"
+          }
+        },
+        {
+          "answer_count": {
+            "familiar": 23,
+            "mate": 36,
+            "unfamiliar": 28
+          },
+          "answers_with_latency": {
+            "familiar": 12,
+            "mate": 28,
+            "unfamiliar": 22
+          },
+          "audience": "B",
+          "first": [
+            "mate"
+          ],
+          "id": "male9",
+          "mate_points": 1.0,
+          "mean_latency": {
+            "familiar": 0.8018,
+            "mate": 0.7247,
+            "unfamiliar": 1.0132
+          },
+          "played_position": {
+            "familiar": "3",
+            "mate": "2",
+            "unfamiliar": "1"
+          },
+          "series_position": {
+            "familiar": "6",
+            "mate": "5",
+            "unfamiliar": "4"
+          }
+        },
+        {
+          "answer_count": {
+            "familiar": 19,
+            "mate": 185,
+            "unfamiliar": 107
+          },
+          "answers_with_latency": {
+            "familiar": 11,
+            "mate": 163,
+            "unfamiliar": 81
+          },
+          "audience": "C",
+          "first": [
+            "mate"
+          ],
+          "id": "male11",
+          "mate_points": 1.0,
+          "mean_latency": {
+            "familiar": 0.6941,
+            "mate": 0.4678,
+            "unfamiliar": 0.6799
+          },
+          "played_position": {
+            "familiar": "2",
+            "mate": "3",
+            "unfamiliar": "1"
+          },
+          "series_position": {
+            "familiar": "5",
+            "mate": "6",
+            "unfamiliar": "4"
+          }
+        }
+      ],
+      "points": {
+        "familiar": 0.0,
+        "mate": 4.0,
+        "unfamiliar": 2.0
+      },
+      "reading": "inconclusive",
+      "sensitivity": {
+        "at_least_5_answers": {
+          "excluded": [
+            "male1"
+          ],
+          "males": 5,
+          "points": {
+            "familiar": 0.0,
+            "mate": 4.0,
+            "unfamiliar": 1.0
+          }
+        },
+        "median_latency": {
+          "excluded": [],
+          "males": 6,
+          "points": {
+            "familiar": 1.0,
+            "mate": 3.0,
+            "unfamiliar": 2.0
+          }
+        },
+        "stack_answers_only_at_least_5": {
+          "excluded": [
+            "male1",
+            "male5",
+            "male9"
+          ],
+          "males": 3,
+          "points": {
+            "familiar": 1.0,
+            "mate": 2.0,
+            "unfamiliar": 0.0
+          }
+        }
+      },
+      "unfamiliar_slowest": 2
+    },
+    "trial2": {
+      "exact_tail_vs_one_third": 0.100137,
+      "familiar_minus_unfamiliar": {
+        "familiar_faster": 3,
+        "males": 6
+      },
+      "largest_male_share_of_answers": 0.3106,
+      "leave_one_male_out": [
+        {
+          "males": 5,
+          "mate_points": 4.0,
+          "without": "male1"
+        },
+        {
+          "males": 5,
+          "mate_points": 3.0,
+          "without": "male2"
+        },
+        {
+          "males": 5,
+          "mate_points": 4.0,
+          "without": "male5"
+        },
+        {
+          "males": 5,
+          "mate_points": 3.0,
+          "without": "male8"
+        },
+        {
+          "males": 5,
+          "mate_points": 3.0,
+          "without": "male9"
+        },
+        {
+          "males": 5,
+          "mate_points": 3.0,
+          "without": "male11"
+        }
+      ],
+      "males_excluded": [],
+      "males_ranked": 6,
+      "mate_minus_familiar": {
+        "males": 6,
+        "mate_faster": 5,
+        "max": 0.0318,
+        "median": -0.0903,
+        "min": -0.2315,
+        "ties": 0
+      },
+      "mate_minus_unfamiliar": {
+        "males": 6,
+        "mate_faster": 5,
+        "max": 0.0618,
+        "median": -0.1139,
+        "min": -0.172,
+        "ties": 0
+      },
+      "mate_share": 0.6667,
+      "most_answers": {
+        "answer_count_sum": {
+          "familiar": 826,
+          "mate": 780,
+          "unfamiliar": 727
+        },
+        "males": 6,
+        "points": {
+          "familiar": 3.0,
+          "mate": 3.0,
+          "unfamiliar": 0.0
+        }
+      },
+      "order_control": {
+        "males_with_order": 6,
+        "mate_played_first": 3,
+        "mate_points_when_played_first": 3.0,
+        "mate_points_when_played_later": 1.0,
+        "points_by_position_in_block": {
+          "1": 4.0,
+          "2": 0.0,
+          "3": 2.0
+        }
+      },
+      "per_male": [
+        {
+          "answer_count": {
+            "familiar": 146,
+            "mate": 45,
+            "unfamiliar": 115
+          },
+          "answers_with_latency": {
+            "familiar": 103,
+            "mate": 31,
+            "unfamiliar": 75
+          },
+          "audience": "3",
+          "first": [
+            "familiar"
+          ],
+          "id": "male1",
+          "mate_points": 0.0,
+          "mean_latency": {
+            "familiar": 0.7338,
+            "mate": 0.7655,
+            "unfamiliar": 0.8222
+          },
+          "played_position": {
+            "familiar": "1",
+            "mate": "2",
+            "unfamiliar": "3"
+          },
+          "series_position": {
+            "familiar": "4",
+            "mate": "5",
+            "unfamiliar": "6"
+          }
+        },
+        {
+          "answer_count": {
+            "familiar": 167,
+            "mate": 171,
+            "unfamiliar": 138
+          },
+          "answers_with_latency": {
+            "familiar": 121,
+            "mate": 127,
+            "unfamiliar": 96
+          },
+          "audience": "14",
+          "first": [
+            "mate"
+          ],
+          "id": "male2",
+          "mate_points": 1.0,
+          "mean_latency": {
+            "familiar": 0.624,
+            "mate": 0.4743,
+            "unfamiliar": 0.5859
+          },
+          "played_position": {
+            "familiar": "2",
+            "mate": "1",
+            "unfamiliar": "3"
+          },
+          "series_position": {
+            "familiar": "2",
+            "mate": "1",
+            "unfamiliar": "3"
+          }
+        },
+        {
+          "answer_count": {
+            "familiar": 198,
+            "mate": 45,
+            "unfamiliar": 98
+          },
+          "answers_with_latency": {
+            "familiar": 136,
+            "mate": 40,
+            "unfamiliar": 82
+          },
+          "audience": "4",
+          "first": [
+            "unfamiliar"
+          ],
+          "id": "male5",
+          "mate_points": 0.0,
+          "mean_latency": {
+            "familiar": 0.5436,
+            "mate": 0.5004,
+            "unfamiliar": 0.4386
+          },
+          "played_position": {
+            "familiar": "1",
+            "mate": "2",
+            "unfamiliar": "3"
+          },
+          "series_position": {
+            "familiar": "13",
+            "mate": "14",
+            "unfamiliar": "15"
+          }
+        },
+        {
+          "answer_count": {
+            "familiar": 131,
+            "mate": 351,
+            "unfamiliar": 300
+          },
+          "answers_with_latency": {
+            "familiar": 85,
+            "mate": 216,
+            "unfamiliar": 199
+          },
+          "audience": "B",
+          "first": [
+            "mate"
+          ],
+          "id": "male8",
+          "mate_points": 1.0,
+          "mean_latency": {
+            "familiar": 0.6489,
+            "mate": 0.5115,
+            "unfamiliar": 0.6745
+          },
+          "played_position": {
+            "familiar": "3",
+            "mate": "1",
+            "unfamiliar": "2"
+          },
+          "series_position": {
+            "familiar": "3",
+            "mate": "1",
+            "unfamiliar": "2"
+          }
+        },
+        {
+          "answer_count": {
+            "familiar": 131,
+            "mate": 65,
+            "unfamiliar": 26
+          },
+          "answers_with_latency": {
+            "familiar": 79,
+            "mate": 41,
+            "unfamiliar": 17
+          },
+          "audience": "12",
+          "first": [
+            "mate"
+          ],
+          "id": "male9",
+          "mate_points": 1.0,
+          "mean_latency": {
+            "familiar": 0.7419,
+            "mate": 0.7252,
+            "unfamiliar": 0.8972
+          },
+          "played_position": {
+            "familiar": "2",
+            "mate": "1",
+            "unfamiliar": "3"
+          },
+          "series_position": {
+            "familiar": "2",
+            "mate": "1",
+            "unfamiliar": "3"
+          }
+        },
+        {
+          "answer_count": {
+            "familiar": 53,
+            "mate": 103,
+            "unfamiliar": 50
+          },
+          "answers_with_latency": {
+            "familiar": 37,
+            "mate": 81,
+            "unfamiliar": 44
+          },
+          "audience": "12",
+          "first": [
+            "mate"
+          ],
+          "id": "male11",
+          "mate_points": 1.0,
+          "mean_latency": {
+            "familiar": 0.6483,
+            "mate": 0.4168,
+            "unfamiliar": 0.5331
+          },
+          "played_position": {
+            "familiar": "2",
+            "mate": "3",
+            "unfamiliar": "1"
+          },
+          "series_position": {
+            "familiar": "13",
+            "mate": "14",
+            "unfamiliar": "12"
+          }
+        }
+      ],
+      "points": {
+        "familiar": 1.0,
+        "mate": 4.0,
+        "unfamiliar": 1.0
+      },
+      "reading": "inconclusive",
+      "sensitivity": {
+        "at_least_5_answers": {
+          "excluded": [],
+          "males": 6,
+          "points": {
+            "familiar": 1.0,
+            "mate": 4.0,
+            "unfamiliar": 1.0
+          }
+        },
+        "median_latency": {
+          "excluded": [],
+          "males": 6,
+          "points": {
+            "familiar": 2.0,
+            "mate": 3.0,
+            "unfamiliar": 1.0
+          }
+        },
+        "stack_answers_only_at_least_5": {
+          "excluded": [],
+          "males": 6,
+          "points": {
+            "familiar": 1.0,
+            "mate": 4.0,
+            "unfamiliar": 1.0
+          }
+        }
+      },
+      "unfamiliar_slowest": 3
+    }
+  }
+}

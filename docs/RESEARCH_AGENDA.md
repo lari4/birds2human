@@ -5,7 +5,7 @@ Seven questions about a listener: what it heard, what it could see and what it d
 Four labels are kept apart.
 
 - **Published** — a result reported by the original authors. The [reading list](../LITERATURE.md) has the references.
-- **Reanalysis** — a retrospective calculation in this repository on published data, made after reading the publication. Runs B01–B04 in the [experiment log](../LOG.md) are reanalyses.
+- **Reanalysis** — a retrospective calculation in this repository on published data, made after reading the publication. Runs B01–B05 in the [experiment log](../LOG.md) are reanalyses.
 - **Synthetic** — a software check on invented rows. It shows that code behaves as intended and nothing about birds. Run A01 is synthetic.
 - **Proposed** — a test nobody has run yet. Each section lists these under **Open**.
 
@@ -38,9 +38,9 @@ The unit of analysis is an episode with a defined listener, a context and a poss
 
 **Published.** In [Gomez-Guzman et al.](https://doi.org/10.1371/journal.pcbi.1014024) (S01) a male lived with a female for at least five days. Over the next four days he heard short stack contact calls in pseudorandom order. Males answered familiar calls faster on average. The difference also held when only female voices were compared. The authors report about 80% in a binary classification from three features. [D'Amelio et al.](https://doi.org/10.1038/s41598-017-05982-x) (S02) add a harder contrast with a mate, another familiar female and an unfamiliar one. A group advantage for the mate among male listeners is already shown for stack calls in their second trial.
 
-**Reanalysis.** [B01](../experiments/h01_familiarity/README.md) asks a different question. Can the shortest mean latency pick the familiar female among the voices offered to one male?
+**Reanalysis.** [B01](../experiments/h01_familiarity/README.md) asks a different question. Can the shortest mean latency pick the familiar female among the voices offered to one male? [B05](../experiments/h01_mate_test/README.md) applies the same rule to the six males of S02: mates first for 4 of 6 in each trial, inconclusive under its frozen rule.
 
-**Open.** Whether one rule chosen beforehand carries over to individual listeners in both S02 trials, including the less successful first one. The [card](../theories/current/h01.md) states the test. The report adds three working rules.
+**Open.** Whether one rule chosen beforehand carries over to individual listeners in both S02 trials, including the less successful first one: B05 scored it and six listeners did not settle it. Still open on S02: whether a male knows the bird or the recordings, whether order explains the second trial, and whether a faster mean is more than more calling. The [card](../theories/current/h01.md) states the test. The report adds three working rules.
 
 - Check that the archive keeps identifiers for male, series, category and call type, with trials A and B separate. Do not mix a whole-series mean with its first and last 30 presentations.
 - Fix the unadjusted minimum of mean latency before analysis. The null share of 1/3 applies only if the three females had equal chances.
