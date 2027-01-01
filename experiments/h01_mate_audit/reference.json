@@ -1,0 +1,3166 @@
+{
+  "command": "audit",
+  "conditions": {
+    "1_inputs_match_pins": "pass",
+    "2_whole_series_latency_table_for_males": "pass",
+    "3_key_columns_present": "fail",
+    "4_listeners_link_trials": "not_checked",
+    "5_silence_identifiable": "not_checked",
+    "6_coverage": "not_checked"
+  },
+  "count_tables": [
+    "m_f_n_calls_data.tar::ncalls_male_female.csv"
+  ],
+  "decisive_tables": [
+    "m_f_latencies_data.tar::latency_males_tot.csv"
+  ],
+  "files": {
+    "m_f_latencies_data.tar": {
+      "bytes": 1838080,
+      "md5": "1c21e46f28cfe70bc71069c7b37eac6c",
+      "sha256": "2a6f2d0e0266b7fec796c4af9e40625fd71da0fec0c3b24422e6234b6fb728a9"
+    },
+    "m_f_n_calls_data.tar": {
+      "bytes": 104448,
+      "md5": "edee32c524c7347a12d390316cf160d6",
+      "sha256": "862aef0f2511b707faecbe64cf6625c1a38dba4422c27ebb106a372d18693ff5"
+    },
+    "stack_stack_baseline_data.tar": {
+      "bytes": 2560,
+      "md5": "23aee3b834dbb1a0c9fde3d71651119e",
+      "sha256": "b434876b2041d98f357aa5802da7bd36953f9399e6473194f162c2e423a90ee2"
+    },
+    "types_of_answers_proportion_m_f.tar": {
+      "bytes": 40960,
+      "md5": "5586a6e56cd3e4ffd8674ea900cfcb29",
+      "sha256": "7ffa3450c240323f012024b55054396eeee161b8ecb70e217e460e38046450c3"
+    }
+  },
+  "members_not_tables": [],
+  "run": "A09",
+  "source": "S02, doi:10.5061/dryad.4g8b7, version 1",
+  "tables": {
+    "m_f_latencies_data.tar::f_answers_last30.csv": {
+      "cells": 0,
+      "columns": [
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "id",
+          "values": [
+            "female1",
+            "female11",
+            "female2",
+            "female5",
+            "female8",
+            "female9"
+          ]
+        },
+        {
+          "distinct": 2,
+          "kind": "design",
+          "missing": 0,
+          "name": "trial",
+          "values": [
+            "trial1",
+            "trial2"
+          ]
+        },
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_type",
+          "values": [
+            "distance",
+            "hat",
+            "kackle",
+            "song",
+            "stack",
+            "tet"
+          ]
+        },
+        {
+          "distinct": 3,
+          "kind": "design",
+          "missing": 0,
+          "name": "familiarity",
+          "values": [
+            "familiar",
+            "mate",
+            "unfamiliar"
+          ]
+        },
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "couple",
+          "values": [
+            "c1",
+            "c11",
+            "c2",
+            "c5",
+            "c8",
+            "c9"
+          ]
+        },
+        {
+          "distinct": 1,
+          "kind": "design",
+          "missing": 0,
+          "name": "sex",
+          "values": [
+            "f"
+          ]
+        },
+        {
+          "distinct": 18,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_cluster",
+          "values": [
+            "0",
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "distinct": 1706,
+          "kind": "design",
+          "missing": 0,
+          "name": "timestamp_pb_s"
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "latency",
+          "zeros": 0
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "answer_cluster",
+          "zeros": 20
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "answer_calltype",
+          "zeros": 0
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "answer_0.5s",
+          "zeros": 0
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "answer_1.5s",
+          "zeros": 0
+        },
+        {
+          "distinct": 18,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_order",
+          "values": [
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "distinct": 3,
+          "kind": "design",
+          "missing": 0,
+          "name": "familiarity_order",
+          "values": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "distinct": 7,
+          "kind": "design",
+          "missing": 0,
+          "name": "audience",
+          "values": [
+            "12",
+            "13",
+            "14",
+            "3",
+            "4",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "timestamp_answer_s",
+          "zeros": 0
+        }
+      ],
+      "data_rows": 1707,
+      "labels": {
+        "unmapped": {
+          "trial": [
+            "trial1",
+            "trial2"
+          ]
+        }
+      },
+      "listener_sex": "female",
+      "long_layout": true,
+      "measure": "latency",
+      "roles": {
+        "audience": "audience",
+        "call_type": "pb_type",
+        "familiarity": "familiarity",
+        "listener": "id",
+        "order": "pb_order",
+        "series": null,
+        "sex": null,
+        "stimulus": "pb_cluster",
+        "trial": "trial"
+      },
+      "row_unit": "no mapped cell",
+      "scope": "last30",
+      "stack": {
+        "female": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        },
+        "male": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        }
+      },
+      "stack_present": false
+    },
+    "m_f_latencies_data.tar::latency_females_first30calls.csv": {
+      "cells": 0,
+      "columns": [
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "id",
+          "values": [
+            "female1",
+            "female11",
+            "female2",
+            "female5",
+            "female8",
+            "female9"
+          ]
+        },
+        {
+          "distinct": 2,
+          "kind": "design",
+          "missing": 0,
+          "name": "trial",
+          "values": [
+            "trial1",
+            "trial2"
+          ]
+        },
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_type",
+          "values": [
+            "distance",
+            "hat",
+            "kackle",
+            "song",
+            "stack",
+            "tet"
+          ]
+        },
+        {
+          "distinct": 3,
+          "kind": "design",
+          "missing": 0,
+          "name": "familiarity",
+          "values": [
+            "familiar",
+            "mate",
+            "unfamiliar"
+          ]
+        },
+        {
+          "distinct": 18,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_order",
+          "values": [
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "distinct": 3,
+          "kind": "design",
+          "missing": 0,
+          "name": "familiarity_order",
+          "values": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "ex_unit",
+          "zeros": 0
+        },
+        {
+          "distinct": 18,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_cluster",
+          "values": [
+            "0",
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "latency",
+          "zeros": 0
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "answer_cluster",
+          "zeros": 63
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "answer_calltype",
+          "zeros": 0
+        },
+        {
+          "distinct": 7,
+          "kind": "design",
+          "missing": 0,
+          "name": "audience",
+          "values": [
+            "12",
+            "13",
+            "14",
+            "3",
+            "4",
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "data_rows": 1598,
+      "labels": {
+        "unmapped": {
+          "trial": [
+            "trial1",
+            "trial2"
+          ]
+        }
+      },
+      "listener_sex": "female",
+      "long_layout": true,
+      "measure": "latency",
+      "roles": {
+        "audience": "audience",
+        "call_type": "pb_type",
+        "familiarity": "familiarity",
+        "listener": "id",
+        "order": "pb_order",
+        "series": null,
+        "sex": null,
+        "stimulus": "pb_cluster",
+        "trial": "trial"
+      },
+      "row_unit": "no mapped cell",
+      "scope": "first30",
+      "stack": {
+        "female": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        },
+        "male": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        }
+      },
+      "stack_present": false
+    },
+    "m_f_latencies_data.tar::latency_females_tot.csv": {
+      "cells": 0,
+      "columns": [
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "id",
+          "values": [
+            "female1",
+            "female11",
+            "female2",
+            "female5",
+            "female8",
+            "female9"
+          ]
+        },
+        {
+          "distinct": 2,
+          "kind": "design",
+          "missing": 0,
+          "name": "trial",
+          "values": [
+            "trial1",
+            "trial2"
+          ]
+        },
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_type",
+          "values": [
+            "distance",
+            "hat",
+            "kackle",
+            "song",
+            "stack",
+            "tet"
+          ]
+        },
+        {
+          "distinct": 3,
+          "kind": "design",
+          "missing": 0,
+          "name": "familiarity",
+          "values": [
+            "familiar",
+            "mate",
+            "unfamiliar"
+          ]
+        },
+        {
+          "distinct": 18,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_order",
+          "values": [
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "distinct": 3,
+          "kind": "design",
+          "missing": 0,
+          "name": "familiarity_order",
+          "values": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "distinct": 7,
+          "kind": "design",
+          "missing": 0,
+          "name": "audience",
+          "values": [
+            "12",
+            "13",
+            "14",
+            "3",
+            "4",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "couple",
+          "values": [
+            "c1",
+            "c11",
+            "c2",
+            "c5",
+            "c8",
+            "c9"
+          ]
+        },
+        {
+          "distinct": 18,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_cluster",
+          "values": [
+            "0",
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "answer_cluster",
+          "zeros": 266
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "latency",
+          "zeros": 0
+        }
+      ],
+      "data_rows": 14547,
+      "labels": {
+        "unmapped": {
+          "trial": [
+            "trial1",
+            "trial2"
+          ]
+        }
+      },
+      "listener_sex": "female",
+      "long_layout": true,
+      "measure": "latency",
+      "roles": {
+        "audience": "audience",
+        "call_type": "pb_type",
+        "familiarity": "familiarity",
+        "listener": "id",
+        "order": "pb_order",
+        "series": null,
+        "sex": null,
+        "stimulus": "pb_cluster",
+        "trial": "trial"
+      },
+      "row_unit": "no mapped cell",
+      "scope": "whole",
+      "stack": {
+        "female": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        },
+        "male": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        }
+      },
+      "stack_present": false
+    },
+    "m_f_latencies_data.tar::latency_males_first30calls.csv": {
+      "cells": 0,
+      "columns": [
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "id",
+          "values": [
+            "male1",
+            "male11",
+            "male2",
+            "male5",
+            "male8",
+            "male9"
+          ]
+        },
+        {
+          "distinct": 2,
+          "kind": "design",
+          "missing": 0,
+          "name": "trial",
+          "values": [
+            "trial1",
+            "trial2"
+          ]
+        },
+        {
+          "distinct": 5,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_type",
+          "values": [
+            "distance",
+            "hat",
+            "kackle",
+            "stack",
+            "tet"
+          ]
+        },
+        {
+          "distinct": 3,
+          "kind": "design",
+          "missing": 0,
+          "name": "familiarity",
+          "values": [
+            "familiar",
+            "mate",
+            "unfamiliar"
+          ]
+        },
+        {
+          "distinct": 15,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_order",
+          "values": [
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "distinct": 3,
+          "kind": "design",
+          "missing": 0,
+          "name": "familiarity_order",
+          "values": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "ex_unit",
+          "zeros": 0
+        },
+        {
+          "distinct": 15,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_cluster",
+          "values": [
+            "0",
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "latency",
+          "zeros": 0
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "answer_cluster",
+          "zeros": 135
+        },
+        {
+          "kind": "outcome",
+          "missing": 3,
+          "name": "answer_calltype",
+          "zeros": 0
+        },
+        {
+          "distinct": 7,
+          "kind": "design",
+          "missing": 0,
+          "name": "audience",
+          "values": [
+            "12",
+            "13",
+            "14",
+            "3",
+            "4",
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "data_rows": 1217,
+      "labels": {
+        "unmapped": {
+          "trial": [
+            "trial1",
+            "trial2"
+          ]
+        }
+      },
+      "listener_sex": "male",
+      "long_layout": true,
+      "measure": "latency",
+      "roles": {
+        "audience": "audience",
+        "call_type": "pb_type",
+        "familiarity": "familiarity",
+        "listener": "id",
+        "order": "pb_order",
+        "series": null,
+        "sex": null,
+        "stimulus": "pb_cluster",
+        "trial": "trial"
+      },
+      "row_unit": "no mapped cell",
+      "scope": "first30",
+      "stack": {
+        "female": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        },
+        "male": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        }
+      },
+      "stack_present": false
+    },
+    "m_f_latencies_data.tar::latency_males_tot.csv": {
+      "cells": 0,
+      "columns": [
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "id",
+          "values": [
+            "male1",
+            "male11",
+            "male2",
+            "male5",
+            "male8",
+            "male9"
+          ]
+        },
+        {
+          "distinct": 2,
+          "kind": "design",
+          "missing": 0,
+          "name": "trial",
+          "values": [
+            "trial1",
+            "trial2"
+          ]
+        },
+        {
+          "distinct": 5,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_type",
+          "values": [
+            "distance",
+            "hat",
+            "kackle",
+            "stack",
+            "tet"
+          ]
+        },
+        {
+          "distinct": 3,
+          "kind": "design",
+          "missing": 0,
+          "name": "familiarity",
+          "values": [
+            "familiar",
+            "mate",
+            "unfamiliar"
+          ]
+        },
+        {
+          "distinct": 15,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_order",
+          "values": [
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "distinct": 3,
+          "kind": "design",
+          "missing": 0,
+          "name": "familiarity_order",
+          "values": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "couple",
+          "values": [
+            "c1",
+            "c11",
+            "c2",
+            "c5",
+            "c8",
+            "c9"
+          ]
+        },
+        {
+          "distinct": 15,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_cluster",
+          "values": [
+            "0",
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "kind": "outcome",
+          "missing": 54,
+          "name": "answer_calltype",
+          "zeros": 0
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "latency",
+          "zeros": 0
+        },
+        {
+          "distinct": 7,
+          "kind": "design",
+          "missing": 0,
+          "name": "audience",
+          "values": [
+            "12",
+            "13",
+            "14",
+            "3",
+            "4",
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "data_rows": 11659,
+      "labels": {
+        "unmapped": {
+          "trial": [
+            "trial1",
+            "trial2"
+          ]
+        }
+      },
+      "listener_sex": "male",
+      "long_layout": true,
+      "measure": "latency",
+      "roles": {
+        "audience": "audience",
+        "call_type": "pb_type",
+        "familiarity": "familiarity",
+        "listener": "id",
+        "order": "pb_order",
+        "series": null,
+        "sex": null,
+        "stimulus": "pb_cluster",
+        "trial": "trial"
+      },
+      "row_unit": "no mapped cell",
+      "scope": "whole",
+      "stack": {
+        "female": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        },
+        "male": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        }
+      },
+      "stack_present": false
+    },
+    "m_f_latencies_data.tar::m_answers_last30.csv": {
+      "cells": 0,
+      "columns": [
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "id",
+          "values": [
+            "male1",
+            "male11",
+            "male2",
+            "male5",
+            "male8",
+            "male9"
+          ]
+        },
+        {
+          "distinct": 2,
+          "kind": "design",
+          "missing": 0,
+          "name": "trial",
+          "values": [
+            "trial1",
+            "trial2"
+          ]
+        },
+        {
+          "distinct": 5,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_type",
+          "values": [
+            "distance",
+            "hat",
+            "kackle",
+            "stack",
+            "tet"
+          ]
+        },
+        {
+          "distinct": 3,
+          "kind": "design",
+          "missing": 0,
+          "name": "familiarity",
+          "values": [
+            "familiar",
+            "mate",
+            "unfamiliar"
+          ]
+        },
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "couple",
+          "values": [
+            "c1",
+            "c11",
+            "c2",
+            "c5",
+            "c8",
+            "c9"
+          ]
+        },
+        {
+          "distinct": 1,
+          "kind": "design",
+          "missing": 0,
+          "name": "sex",
+          "values": [
+            "m"
+          ]
+        },
+        {
+          "distinct": 15,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_cluster",
+          "values": [
+            "0",
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "distinct": 1219,
+          "kind": "design",
+          "missing": 0,
+          "name": "timestamp_pb_s"
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "latency",
+          "zeros": 0
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "answer_cluster",
+          "zeros": 54
+        },
+        {
+          "kind": "outcome",
+          "missing": 11,
+          "name": "answer_calltype",
+          "zeros": 0
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "timestamp_answer",
+          "zeros": 0
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "answer_0.5s",
+          "zeros": 0
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "answer_1.5s",
+          "zeros": 0
+        },
+        {
+          "distinct": 15,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_order",
+          "values": [
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "distinct": 3,
+          "kind": "design",
+          "missing": 0,
+          "name": "familiarity_order",
+          "values": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "distinct": 7,
+          "kind": "design",
+          "missing": 0,
+          "name": "audience",
+          "values": [
+            "12",
+            "13",
+            "14",
+            "3",
+            "4",
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "data_rows": 1219,
+      "labels": {
+        "unmapped": {
+          "trial": [
+            "trial1",
+            "trial2"
+          ]
+        }
+      },
+      "listener_sex": "male",
+      "long_layout": true,
+      "measure": "latency",
+      "roles": {
+        "audience": "audience",
+        "call_type": "pb_type",
+        "familiarity": "familiarity",
+        "listener": "id",
+        "order": "pb_order",
+        "series": null,
+        "sex": null,
+        "stimulus": "pb_cluster",
+        "trial": "trial"
+      },
+      "row_unit": "no mapped cell",
+      "scope": "last30",
+      "stack": {
+        "female": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        },
+        "male": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        }
+      },
+      "stack_present": false
+    },
+    "m_f_n_calls_data.tar::ncalls_female_first30.csv": {
+      "cells": 0,
+      "columns": [
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "couple",
+          "values": [
+            "c1",
+            "c11",
+            "c2",
+            "c5",
+            "c8",
+            "c9"
+          ]
+        },
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "id",
+          "values": [
+            "female1",
+            "female11",
+            "female2",
+            "female5",
+            "female8",
+            "female9"
+          ]
+        },
+        {
+          "distinct": 1,
+          "kind": "design",
+          "missing": 0,
+          "name": "sex",
+          "values": [
+            "f"
+          ]
+        },
+        {
+          "distinct": 2,
+          "kind": "design",
+          "missing": 0,
+          "name": "trial",
+          "values": [
+            "trial1",
+            "trial2"
+          ]
+        },
+        {
+          "distinct": 3,
+          "kind": "design",
+          "missing": 0,
+          "name": "familiarity",
+          "values": [
+            "familiar",
+            "mate",
+            "unfamiliar"
+          ]
+        },
+        {
+          "distinct": 18,
+          "kind": "design",
+          "missing": 9,
+          "name": "pb_order",
+          "values": [
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "distinct": 3,
+          "kind": "design",
+          "missing": 9,
+          "name": "familiarity_order",
+          "values": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "distinct": 7,
+          "kind": "design",
+          "missing": 0,
+          "name": "audience",
+          "values": [
+            "12",
+            "13",
+            "14",
+            "3",
+            "4",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "distinct": 18,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_cluster",
+          "values": [
+            "0",
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_type",
+          "values": [
+            "distance",
+            "hat",
+            "kackle",
+            "song",
+            "stack",
+            "tet"
+          ]
+        },
+        {
+          "kind": "outcome",
+          "missing": 9,
+          "name": "total",
+          "zeros": 54
+        },
+        {
+          "kind": "outcome",
+          "missing": 9,
+          "name": "tet",
+          "zeros": 187
+        },
+        {
+          "kind": "outcome",
+          "missing": 9,
+          "name": "stack",
+          "zeros": 76
+        },
+        {
+          "kind": "outcome",
+          "missing": 9,
+          "name": "distance",
+          "zeros": 122
+        },
+        {
+          "kind": "outcome",
+          "missing": 9,
+          "name": "kackle",
+          "zeros": 191
+        },
+        {
+          "kind": "outcome",
+          "missing": 9,
+          "name": "whine",
+          "zeros": 201
+        },
+        {
+          "kind": "outcome",
+          "missing": 9,
+          "name": "hat",
+          "zeros": 181
+        },
+        {
+          "kind": "outcome",
+          "missing": 9,
+          "name": "undefined",
+          "zeros": 186
+        }
+      ],
+      "data_rows": 216,
+      "labels": {
+        "unmapped": {
+          "trial": [
+            "trial1",
+            "trial2"
+          ]
+        }
+      },
+      "listener_sex": "female",
+      "long_layout": true,
+      "measure": "n_answers",
+      "roles": {
+        "audience": "audience",
+        "call_type": "pb_type",
+        "familiarity": "familiarity",
+        "listener": "id",
+        "order": "pb_order",
+        "series": null,
+        "sex": null,
+        "stimulus": "pb_cluster",
+        "trial": "trial"
+      },
+      "row_unit": "no mapped cell",
+      "scope": "first30",
+      "stack": {
+        "female": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        },
+        "male": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        }
+      },
+      "stack_present": false
+    },
+    "m_f_n_calls_data.tar::ncalls_female_last30.csv": {
+      "cells": 0,
+      "columns": [
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "couple",
+          "values": [
+            "c1",
+            "c11",
+            "c2",
+            "c5",
+            "c8",
+            "c9"
+          ]
+        },
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "id",
+          "values": [
+            "female1",
+            "female11",
+            "female2",
+            "female5",
+            "female8",
+            "female9"
+          ]
+        },
+        {
+          "distinct": 1,
+          "kind": "design",
+          "missing": 0,
+          "name": "sex",
+          "values": [
+            "f"
+          ]
+        },
+        {
+          "distinct": 2,
+          "kind": "design",
+          "missing": 0,
+          "name": "trial",
+          "values": [
+            "trial1",
+            "trial2"
+          ]
+        },
+        {
+          "distinct": 3,
+          "kind": "design",
+          "missing": 0,
+          "name": "familiarity",
+          "values": [
+            "familiar",
+            "mate",
+            "unfamiliar"
+          ]
+        },
+        {
+          "distinct": 18,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_order",
+          "values": [
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "distinct": 3,
+          "kind": "design",
+          "missing": 0,
+          "name": "familiarity_order",
+          "values": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "distinct": 7,
+          "kind": "design",
+          "missing": 0,
+          "name": "audience",
+          "values": [
+            "12",
+            "13",
+            "14",
+            "3",
+            "4",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "distinct": 18,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_cluster",
+          "values": [
+            "0",
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_type",
+          "values": [
+            "distance",
+            "hat",
+            "kackle",
+            "song",
+            "stack",
+            "tet"
+          ]
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "total",
+          "zeros": 55
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "tet",
+          "zeros": 197
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "stack",
+          "zeros": 67
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "distance",
+          "zeros": 135
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "kackle",
+          "zeros": 196
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "whine",
+          "zeros": 206
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "hat",
+          "zeros": 192
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "undefined",
+          "zeros": 183
+        }
+      ],
+      "data_rows": 207,
+      "labels": {
+        "unmapped": {
+          "trial": [
+            "trial1",
+            "trial2"
+          ]
+        }
+      },
+      "listener_sex": "female",
+      "long_layout": true,
+      "measure": "n_answers",
+      "roles": {
+        "audience": "audience",
+        "call_type": "pb_type",
+        "familiarity": "familiarity",
+        "listener": "id",
+        "order": "pb_order",
+        "series": null,
+        "sex": null,
+        "stimulus": "pb_cluster",
+        "trial": "trial"
+      },
+      "row_unit": "no mapped cell",
+      "scope": "last30",
+      "stack": {
+        "female": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        },
+        "male": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        }
+      },
+      "stack_present": false
+    },
+    "m_f_n_calls_data.tar::ncalls_male_female.csv": {
+      "cells": 396,
+      "columns": [
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "couple",
+          "values": [
+            "1",
+            "11",
+            "2",
+            "5",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "distinct": 12,
+          "kind": "design",
+          "missing": 0,
+          "name": "id",
+          "values": [
+            "female1",
+            "female11",
+            "female2",
+            "female5",
+            "female8",
+            "female9",
+            "male1",
+            "male11",
+            "male2",
+            "male5",
+            "male8",
+            "male9"
+          ]
+        },
+        {
+          "distinct": 2,
+          "kind": "design",
+          "missing": 0,
+          "name": "sex",
+          "values": [
+            "f",
+            "m"
+          ]
+        },
+        {
+          "distinct": 2,
+          "kind": "design",
+          "missing": 0,
+          "name": "trial",
+          "values": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "distinct": 3,
+          "kind": "design",
+          "missing": 0,
+          "name": "familiarity",
+          "values": [
+            "familiar",
+            "mate",
+            "unfamiliar"
+          ]
+        },
+        {
+          "distinct": 18,
+          "kind": "design",
+          "missing": 13,
+          "name": "pb_order",
+          "values": [
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "distinct": 3,
+          "kind": "design",
+          "missing": 13,
+          "name": "familiarity_order",
+          "values": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "distinct": 7,
+          "kind": "design",
+          "missing": 0,
+          "name": "audience",
+          "values": [
+            "12",
+            "13",
+            "14",
+            "3",
+            "4",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "distinct": 18,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_cluster",
+          "values": [
+            "0",
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_type",
+          "values": [
+            "distance",
+            "hat",
+            "kackle",
+            "song",
+            "stack",
+            "tet"
+          ]
+        },
+        {
+          "kind": "outcome",
+          "missing": 13,
+          "name": "total",
+          "zeros": 23
+        },
+        {
+          "kind": "outcome",
+          "missing": 13,
+          "name": "tet",
+          "zeros": 266
+        },
+        {
+          "kind": "outcome",
+          "missing": 13,
+          "name": "stack",
+          "zeros": 53
+        },
+        {
+          "kind": "outcome",
+          "missing": 13,
+          "name": "distance",
+          "zeros": 111
+        },
+        {
+          "kind": "outcome",
+          "missing": 220,
+          "name": "intr",
+          "zeros": 123
+        },
+        {
+          "kind": "outcome",
+          "missing": 220,
+          "name": "song",
+          "zeros": 136
+        },
+        {
+          "kind": "outcome",
+          "missing": 220,
+          "name": "song_corr",
+          "zeros": 136
+        },
+        {
+          "kind": "outcome",
+          "missing": 13,
+          "name": "kackle",
+          "zeros": 296
+        },
+        {
+          "kind": "outcome",
+          "missing": 13,
+          "name": "whine",
+          "zeros": 310
+        },
+        {
+          "kind": "outcome",
+          "missing": 13,
+          "name": "hat",
+          "zeros": 239
+        },
+        {
+          "kind": "outcome",
+          "missing": 13,
+          "name": "undefined",
+          "zeros": 316
+        },
+        {
+          "kind": "outcome",
+          "missing": 13,
+          "name": "pct_tet",
+          "zeros": 266
+        },
+        {
+          "kind": "outcome",
+          "missing": 13,
+          "name": "pct_stack",
+          "zeros": 53
+        },
+        {
+          "kind": "outcome",
+          "missing": 13,
+          "name": "pct_distance",
+          "zeros": 111
+        },
+        {
+          "kind": "outcome",
+          "missing": 220,
+          "name": "pct_intr",
+          "zeros": 123
+        },
+        {
+          "kind": "outcome",
+          "missing": 220,
+          "name": "pct_song_corr",
+          "zeros": 136
+        },
+        {
+          "kind": "outcome",
+          "missing": 13,
+          "name": "pct_kackle",
+          "zeros": 296
+        },
+        {
+          "kind": "outcome",
+          "missing": 13,
+          "name": "pct_whine",
+          "zeros": 310
+        },
+        {
+          "kind": "outcome",
+          "missing": 13,
+          "name": "pct_hat",
+          "zeros": 239
+        },
+        {
+          "kind": "outcome",
+          "missing": 13,
+          "name": "pct_undefined",
+          "zeros": 316
+        },
+        {
+          "kind": "outcome",
+          "missing": 13,
+          "name": "max",
+          "zeros": 0
+        },
+        {
+          "kind": "outcome",
+          "missing": 13,
+          "name": "max_50",
+          "zeros": 0
+        }
+      ],
+      "data_rows": 396,
+      "labels": {
+        "unmapped": {}
+      },
+      "listener_sex": "column",
+      "long_layout": true,
+      "measure": "n_answers",
+      "roles": {
+        "audience": "audience",
+        "call_type": "pb_type",
+        "familiarity": "familiarity",
+        "listener": "id",
+        "order": "pb_order",
+        "series": null,
+        "sex": "sex",
+        "stimulus": "pb_cluster",
+        "trial": "trial"
+      },
+      "row_unit": "one row per listener, trial, call type and familiarity",
+      "scope": "whole",
+      "stack": {
+        "female": {
+          "complete_both": 6,
+          "complete_trial_A": 6,
+          "complete_trial_B": 6,
+          "listeners": 6,
+          "listeners_in_both_trials": 6,
+          "listeners_in_trial_A": 6,
+          "listeners_in_trial_B": 6
+        },
+        "male": {
+          "complete_both": 6,
+          "complete_trial_A": 6,
+          "complete_trial_B": 6,
+          "listeners": 6,
+          "listeners_in_both_trials": 6,
+          "listeners_in_trial_A": 6,
+          "listeners_in_trial_B": 6
+        }
+      },
+      "stack_present": true
+    },
+    "m_f_n_calls_data.tar::ncalls_male_first30.csv": {
+      "cells": 0,
+      "columns": [
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "couple",
+          "values": [
+            "c1",
+            "c11",
+            "c2",
+            "c5",
+            "c8",
+            "c9"
+          ]
+        },
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "id",
+          "values": [
+            "male1",
+            "male11",
+            "male2",
+            "male5",
+            "male8",
+            "male9"
+          ]
+        },
+        {
+          "distinct": 1,
+          "kind": "design",
+          "missing": 0,
+          "name": "sex",
+          "values": [
+            "m"
+          ]
+        },
+        {
+          "distinct": 2,
+          "kind": "design",
+          "missing": 0,
+          "name": "trial",
+          "values": [
+            "trial1",
+            "trial2"
+          ]
+        },
+        {
+          "distinct": 3,
+          "kind": "design",
+          "missing": 0,
+          "name": "familiarity",
+          "values": [
+            "familiar",
+            "mate",
+            "unfamiliar"
+          ]
+        },
+        {
+          "distinct": 15,
+          "kind": "design",
+          "missing": 4,
+          "name": "pb_order",
+          "values": [
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "distinct": 3,
+          "kind": "design",
+          "missing": 4,
+          "name": "familiarity_order",
+          "values": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "distinct": 7,
+          "kind": "design",
+          "missing": 0,
+          "name": "audience",
+          "values": [
+            "12",
+            "13",
+            "14",
+            "3",
+            "4",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "distinct": 15,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_cluster",
+          "values": [
+            "0",
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "distinct": 5,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_type",
+          "values": [
+            "distance",
+            "hat",
+            "kackle",
+            "stack",
+            "tet"
+          ]
+        },
+        {
+          "kind": "outcome",
+          "missing": 4,
+          "name": "total",
+          "zeros": 46
+        },
+        {
+          "kind": "outcome",
+          "missing": 4,
+          "name": "tet",
+          "zeros": 138
+        },
+        {
+          "kind": "outcome",
+          "missing": 4,
+          "name": "stack",
+          "zeros": 95
+        },
+        {
+          "kind": "outcome",
+          "missing": 4,
+          "name": "distance",
+          "zeros": 119
+        },
+        {
+          "kind": "outcome",
+          "missing": 4,
+          "name": "intr",
+          "zeros": 159
+        },
+        {
+          "kind": "outcome",
+          "missing": 4,
+          "name": "song",
+          "zeros": 163
+        },
+        {
+          "kind": "outcome",
+          "missing": 4,
+          "name": "song_corr",
+          "zeros": 163
+        },
+        {
+          "kind": "outcome",
+          "missing": 4,
+          "name": "kackle",
+          "zeros": 156
+        },
+        {
+          "kind": "outcome",
+          "missing": 4,
+          "name": "whine",
+          "zeros": 164
+        },
+        {
+          "kind": "outcome",
+          "missing": 4,
+          "name": "hat",
+          "zeros": 142
+        },
+        {
+          "kind": "outcome",
+          "missing": 4,
+          "name": "undefined",
+          "zeros": 152
+        }
+      ],
+      "data_rows": 180,
+      "labels": {
+        "unmapped": {
+          "trial": [
+            "trial1",
+            "trial2"
+          ]
+        }
+      },
+      "listener_sex": "male",
+      "long_layout": true,
+      "measure": "n_answers",
+      "roles": {
+        "audience": "audience",
+        "call_type": "pb_type",
+        "familiarity": "familiarity",
+        "listener": "id",
+        "order": "pb_order",
+        "series": null,
+        "sex": null,
+        "stimulus": "pb_cluster",
+        "trial": "trial"
+      },
+      "row_unit": "no mapped cell",
+      "scope": "first30",
+      "stack": {
+        "female": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        },
+        "male": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        }
+      },
+      "stack_present": false
+    },
+    "m_f_n_calls_data.tar::ncalls_male_last30.csv": {
+      "cells": 0,
+      "columns": [
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "couple",
+          "values": [
+            "c1",
+            "c11",
+            "c2",
+            "c5",
+            "c8",
+            "c9"
+          ]
+        },
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "id",
+          "values": [
+            "male1",
+            "male11",
+            "male2",
+            "male5",
+            "male8",
+            "male9"
+          ]
+        },
+        {
+          "distinct": 1,
+          "kind": "design",
+          "missing": 0,
+          "name": "sex",
+          "values": [
+            "m"
+          ]
+        },
+        {
+          "distinct": 2,
+          "kind": "design",
+          "missing": 0,
+          "name": "trial",
+          "values": [
+            "trial1",
+            "trial2"
+          ]
+        },
+        {
+          "distinct": 3,
+          "kind": "design",
+          "missing": 0,
+          "name": "familiarity",
+          "values": [
+            "familiar",
+            "mate",
+            "unfamiliar"
+          ]
+        },
+        {
+          "distinct": 15,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_order",
+          "values": [
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "distinct": 3,
+          "kind": "design",
+          "missing": 0,
+          "name": "familiarity_order",
+          "values": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "distinct": 7,
+          "kind": "design",
+          "missing": 0,
+          "name": "audience",
+          "values": [
+            "12",
+            "13",
+            "14",
+            "3",
+            "4",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "distinct": 15,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_cluster",
+          "values": [
+            "0",
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "distinct": 5,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_type",
+          "values": [
+            "distance",
+            "hat",
+            "kackle",
+            "stack",
+            "tet"
+          ]
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "total",
+          "zeros": 46
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "tet",
+          "zeros": 154
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "stack",
+          "zeros": 79
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "distance",
+          "zeros": 139
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "intr",
+          "zeros": 155
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "song_corr",
+          "zeros": 176
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "kackle",
+          "zeros": 176
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "whine",
+          "zeros": 163
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "hat",
+          "zeros": 143
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "undefined",
+          "zeros": 158
+        }
+      ],
+      "data_rows": 176,
+      "labels": {
+        "unmapped": {
+          "trial": [
+            "trial1",
+            "trial2"
+          ]
+        }
+      },
+      "listener_sex": "male",
+      "long_layout": true,
+      "measure": "n_answers",
+      "roles": {
+        "audience": "audience",
+        "call_type": "pb_type",
+        "familiarity": "familiarity",
+        "listener": "id",
+        "order": "pb_order",
+        "series": null,
+        "sex": null,
+        "stimulus": "pb_cluster",
+        "trial": "trial"
+      },
+      "row_unit": "no mapped cell",
+      "scope": "last30",
+      "stack": {
+        "female": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        },
+        "male": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        }
+      },
+      "stack_present": false
+    },
+    "stack_stack_baseline_data.tar::stack_stack baseline/mate_stacks_baseline_pb1.csv": {
+      "columns": [
+        {
+          "distinct": 12,
+          "kind": "design",
+          "missing": 0,
+          "name": "id",
+          "values": [
+            "f1",
+            "f11",
+            "f2",
+            "f5",
+            "f8",
+            "f9",
+            "m1",
+            "m11",
+            "m2",
+            "m5",
+            "m8",
+            "m9"
+          ]
+        },
+        {
+          "distinct": 2,
+          "kind": "design",
+          "missing": 0,
+          "name": "sex",
+          "values": [
+            "f",
+            "m"
+          ]
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "prop_ans_bas",
+          "zeros": 0
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "prop_ans_pb1",
+          "zeros": 2
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "prop_ans_pb2",
+          "zeros": 0
+        }
+      ],
+      "data_rows": 12,
+      "labels": {},
+      "listener_sex": "column",
+      "long_layout": false,
+      "measure": "baseline",
+      "roles": {
+        "audience": null,
+        "call_type": null,
+        "familiarity": null,
+        "listener": "id",
+        "order": null,
+        "series": null,
+        "sex": "sex",
+        "stimulus": null,
+        "trial": null
+      },
+      "scope": "other"
+    },
+    "types_of_answers_proportion_m_f.tar::females_prop_ans_type.csv": {
+      "cells": 0,
+      "columns": [
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "indiv",
+          "values": [
+            "female1",
+            "female11",
+            "female2",
+            "female5",
+            "female8",
+            "female9"
+          ]
+        },
+        {
+          "distinct": 2,
+          "kind": "design",
+          "missing": 0,
+          "name": "trial",
+          "values": [
+            "trial1",
+            "trial2"
+          ]
+        },
+        {
+          "distinct": 18,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_cluster",
+          "values": [
+            "0",
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "kind": "outcome",
+          "missing": 57,
+          "name": "tet_0.5s",
+          "zeros": 128
+        },
+        {
+          "kind": "outcome",
+          "missing": 57,
+          "name": "stack_0.5s",
+          "zeros": 4
+        },
+        {
+          "kind": "outcome",
+          "missing": 57,
+          "name": "distance_0.5s",
+          "zeros": 38
+        },
+        {
+          "kind": "outcome",
+          "missing": 57,
+          "name": "undefined_0.5s",
+          "zeros": 148
+        },
+        {
+          "kind": "outcome",
+          "missing": 57,
+          "name": "kackle_0.5s",
+          "zeros": 129
+        },
+        {
+          "kind": "outcome",
+          "missing": 57,
+          "name": "whine_0.5s",
+          "zeros": 144
+        },
+        {
+          "kind": "outcome",
+          "missing": 57,
+          "name": "hat_0.5s",
+          "zeros": 114
+        },
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_calltype",
+          "values": [
+            "distance",
+            "hat",
+            "kackle",
+            "song",
+            "stack",
+            "tet"
+          ]
+        },
+        {
+          "distinct": 3,
+          "kind": "design",
+          "missing": 0,
+          "name": "familiarity",
+          "values": [
+            "familiar",
+            "mate",
+            "unfamiliar"
+          ]
+        },
+        {
+          "kind": "outcome",
+          "missing": 57,
+          "name": "tet_0.5s_p",
+          "zeros": 128
+        },
+        {
+          "kind": "outcome",
+          "missing": 57,
+          "name": "stack_0.5s_p",
+          "zeros": 4
+        },
+        {
+          "kind": "outcome",
+          "missing": 57,
+          "name": "distance_0.5s_p",
+          "zeros": 38
+        },
+        {
+          "kind": "outcome",
+          "missing": 57,
+          "name": "kackle_0.5s_p",
+          "zeros": 129
+        },
+        {
+          "kind": "outcome",
+          "missing": 57,
+          "name": "whine_0.5s_p",
+          "zeros": 144
+        },
+        {
+          "kind": "outcome",
+          "missing": 57,
+          "name": "hat_0.5s_p",
+          "zeros": 114
+        }
+      ],
+      "data_rows": 207,
+      "labels": {
+        "unmapped": {
+          "trial": [
+            "trial1",
+            "trial2"
+          ]
+        }
+      },
+      "listener_sex": "female",
+      "long_layout": true,
+      "measure": "answer_types",
+      "roles": {
+        "audience": null,
+        "call_type": "pb_calltype",
+        "familiarity": "familiarity",
+        "listener": "indiv",
+        "order": null,
+        "series": null,
+        "sex": null,
+        "stimulus": "pb_cluster",
+        "trial": "trial"
+      },
+      "row_unit": "no mapped cell",
+      "scope": "whole",
+      "stack": {
+        "female": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        },
+        "male": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        }
+      },
+      "stack_present": false
+    },
+    "types_of_answers_proportion_m_f.tar::males_prop_ans_type.csv": {
+      "cells": 0,
+      "columns": [
+        {
+          "distinct": 6,
+          "kind": "design",
+          "missing": 0,
+          "name": "indiv",
+          "values": [
+            "male1",
+            "male11",
+            "male2",
+            "male5",
+            "male8",
+            "male9"
+          ]
+        },
+        {
+          "distinct": 2,
+          "kind": "design",
+          "missing": 0,
+          "name": "trial",
+          "values": [
+            "trial1",
+            "trial2"
+          ]
+        },
+        {
+          "distinct": 15,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_cluster",
+          "values": [
+            "0",
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "kind": "outcome",
+          "missing": 51,
+          "name": "tet_0.5s",
+          "zeros": 81
+        },
+        {
+          "kind": "outcome",
+          "missing": 51,
+          "name": "stack_0.5s",
+          "zeros": 10
+        },
+        {
+          "kind": "outcome",
+          "missing": 51,
+          "name": "distance_0.5s",
+          "zeros": 40
+        },
+        {
+          "kind": "outcome",
+          "missing": 51,
+          "name": "undefined_0.5s",
+          "zeros": 91
+        },
+        {
+          "kind": "outcome",
+          "missing": 51,
+          "name": "kackle_0.5s",
+          "zeros": 93
+        },
+        {
+          "kind": "outcome",
+          "missing": 51,
+          "name": "whine_0.5s",
+          "zeros": 94
+        },
+        {
+          "kind": "outcome",
+          "missing": 51,
+          "name": "hat_0.5s",
+          "zeros": 74
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "intro_0.5s",
+          "zeros": 147
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "song_0.5s",
+          "zeros": 137
+        },
+        {
+          "distinct": 5,
+          "kind": "design",
+          "missing": 0,
+          "name": "pb_calltype",
+          "values": [
+            "distance",
+            "hat",
+            "kackle",
+            "stack",
+            "tet"
+          ]
+        },
+        {
+          "distinct": 3,
+          "kind": "design",
+          "missing": 0,
+          "name": "familiarity",
+          "values": [
+            "familiar",
+            "mate",
+            "unfamiliar"
+          ]
+        },
+        {
+          "kind": "outcome",
+          "missing": 0,
+          "name": "sum_sg_cond",
+          "zeros": 137
+        },
+        {
+          "kind": "outcome",
+          "missing": 51,
+          "name": "tet_0.5s_p",
+          "zeros": 81
+        },
+        {
+          "kind": "outcome",
+          "missing": 51,
+          "name": "stack_0.5s_p",
+          "zeros": 10
+        },
+        {
+          "kind": "outcome",
+          "missing": 51,
+          "name": "distance_0.5s_p",
+          "zeros": 40
+        },
+        {
+          "kind": "outcome",
+          "missing": 51,
+          "name": "kackle_0.5s_p",
+          "zeros": 93
+        },
+        {
+          "kind": "outcome",
+          "missing": 51,
+          "name": "whine_0.5s_p",
+          "zeros": 94
+        },
+        {
+          "kind": "outcome",
+          "missing": 51,
+          "name": "hat_0.5s_p",
+          "zeros": 74
+        },
+        {
+          "kind": "outcome",
+          "missing": 39,
+          "name": "song_0.5s_p",
+          "zeros": 98
+        }
+      ],
+      "data_rows": 176,
+      "labels": {
+        "unmapped": {
+          "trial": [
+            "trial1",
+            "trial2"
+          ]
+        }
+      },
+      "listener_sex": "male",
+      "long_layout": true,
+      "measure": "answer_types",
+      "roles": {
+        "audience": null,
+        "call_type": "pb_calltype",
+        "familiarity": "familiarity",
+        "listener": "indiv",
+        "order": null,
+        "series": null,
+        "sex": null,
+        "stimulus": "pb_cluster",
+        "trial": "trial"
+      },
+      "row_unit": "no mapped cell",
+      "scope": "whole",
+      "stack": {
+        "female": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        },
+        "male": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        }
+      },
+      "stack_present": false
+    }
+  },
+  "verdict": "no-go"
+}

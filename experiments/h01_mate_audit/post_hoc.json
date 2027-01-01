@@ -1,0 +1,429 @@
+{
+  "conditions_post_hoc": {
+    "1_inputs_match_pins": "pass",
+    "2_whole_series_latency_table_for_males": "pass",
+    "3_key_columns_present": "pass",
+    "4_listeners_link_trials": "pass",
+    "5_silence_identifiable": "pass",
+    "6_coverage": "pass"
+  },
+  "count_tables": [
+    "m_f_n_calls_data.tar::ncalls_male_female.csv"
+  ],
+  "decisive_tables": [
+    "m_f_latencies_data.tar::latency_males_tot.csv"
+  ],
+  "latency_cells_absent_but_counted": 12,
+  "males_complete_for_stack": {
+    "complete_both": 6,
+    "complete_trial_A": 6,
+    "complete_trial_B": 6
+  },
+  "post_hoc": "labels trial1 and trial2 read as trial A and trial B; everything else as frozen",
+  "reading_post_hoc": "go",
+  "run": "A09",
+  "silence_coding": "latency cell absent while the answer-count table has the series",
+  "tables": {
+    "m_f_latencies_data.tar::f_answers_last30.csv": {
+      "cells": 150,
+      "data_rows": 1707,
+      "listener_sex": "female",
+      "measure": "latency",
+      "row_unit": "several rows per listener, trial, call type and familiarity",
+      "scope": "last30",
+      "stack": {
+        "female": {
+          "complete_both": 1,
+          "complete_trial_A": 4,
+          "complete_trial_B": 2,
+          "listeners": 6,
+          "listeners_in_both_trials": 6,
+          "listeners_in_trial_A": 6,
+          "listeners_in_trial_B": 6
+        },
+        "male": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        }
+      },
+      "stack_present": true,
+      "unmapped": {}
+    },
+    "m_f_latencies_data.tar::latency_females_first30calls.csv": {
+      "cells": 147,
+      "data_rows": 1598,
+      "listener_sex": "female",
+      "measure": "latency",
+      "row_unit": "several rows per listener, trial, call type and familiarity",
+      "scope": "first30",
+      "stack": {
+        "female": {
+          "complete_both": 3,
+          "complete_trial_A": 4,
+          "complete_trial_B": 3,
+          "listeners": 6,
+          "listeners_in_both_trials": 6,
+          "listeners_in_trial_A": 6,
+          "listeners_in_trial_B": 6
+        },
+        "male": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        }
+      },
+      "stack_present": true,
+      "unmapped": {}
+    },
+    "m_f_latencies_data.tar::latency_females_tot.csv": {
+      "cells": 190,
+      "data_rows": 14547,
+      "listener_sex": "female",
+      "measure": "latency",
+      "row_unit": "several rows per listener, trial, call type and familiarity",
+      "scope": "whole",
+      "stack": {
+        "female": {
+          "complete_both": 4,
+          "complete_trial_A": 5,
+          "complete_trial_B": 5,
+          "listeners": 6,
+          "listeners_in_both_trials": 6,
+          "listeners_in_trial_A": 6,
+          "listeners_in_trial_B": 6
+        },
+        "male": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        }
+      },
+      "stack_present": true,
+      "unmapped": {}
+    },
+    "m_f_latencies_data.tar::latency_males_first30calls.csv": {
+      "cells": 131,
+      "data_rows": 1217,
+      "listener_sex": "male",
+      "measure": "latency",
+      "row_unit": "several rows per listener, trial, call type and familiarity",
+      "scope": "first30",
+      "stack": {
+        "female": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        },
+        "male": {
+          "complete_both": 2,
+          "complete_trial_A": 2,
+          "complete_trial_B": 5,
+          "listeners": 6,
+          "listeners_in_both_trials": 6,
+          "listeners_in_trial_A": 6,
+          "listeners_in_trial_B": 6
+        }
+      },
+      "stack_present": true,
+      "unmapped": {}
+    },
+    "m_f_latencies_data.tar::latency_males_tot.csv": {
+      "cells": 168,
+      "data_rows": 11659,
+      "listener_sex": "male",
+      "measure": "latency",
+      "row_unit": "several rows per listener, trial, call type and familiarity",
+      "scope": "whole",
+      "stack": {
+        "female": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        },
+        "male": {
+          "complete_both": 6,
+          "complete_trial_A": 6,
+          "complete_trial_B": 6,
+          "listeners": 6,
+          "listeners_in_both_trials": 6,
+          "listeners_in_trial_A": 6,
+          "listeners_in_trial_B": 6
+        }
+      },
+      "stack_present": true,
+      "unmapped": {}
+    },
+    "m_f_latencies_data.tar::m_answers_last30.csv": {
+      "cells": 129,
+      "data_rows": 1219,
+      "listener_sex": "male",
+      "measure": "latency",
+      "row_unit": "several rows per listener, trial, call type and familiarity",
+      "scope": "last30",
+      "stack": {
+        "female": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        },
+        "male": {
+          "complete_both": 2,
+          "complete_trial_A": 2,
+          "complete_trial_B": 6,
+          "listeners": 6,
+          "listeners_in_both_trials": 6,
+          "listeners_in_trial_A": 6,
+          "listeners_in_trial_B": 6
+        }
+      },
+      "stack_present": true,
+      "unmapped": {}
+    },
+    "m_f_n_calls_data.tar::ncalls_female_first30.csv": {
+      "cells": 216,
+      "data_rows": 216,
+      "listener_sex": "female",
+      "measure": "n_answers",
+      "row_unit": "one row per listener, trial, call type and familiarity",
+      "scope": "first30",
+      "stack": {
+        "female": {
+          "complete_both": 6,
+          "complete_trial_A": 6,
+          "complete_trial_B": 6,
+          "listeners": 6,
+          "listeners_in_both_trials": 6,
+          "listeners_in_trial_A": 6,
+          "listeners_in_trial_B": 6
+        },
+        "male": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        }
+      },
+      "stack_present": true,
+      "unmapped": {}
+    },
+    "m_f_n_calls_data.tar::ncalls_female_last30.csv": {
+      "cells": 207,
+      "data_rows": 207,
+      "listener_sex": "female",
+      "measure": "n_answers",
+      "row_unit": "one row per listener, trial, call type and familiarity",
+      "scope": "last30",
+      "stack": {
+        "female": {
+          "complete_both": 6,
+          "complete_trial_A": 6,
+          "complete_trial_B": 6,
+          "listeners": 6,
+          "listeners_in_both_trials": 6,
+          "listeners_in_trial_A": 6,
+          "listeners_in_trial_B": 6
+        },
+        "male": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        }
+      },
+      "stack_present": true,
+      "unmapped": {}
+    },
+    "m_f_n_calls_data.tar::ncalls_male_female.csv": {
+      "cells": 396,
+      "data_rows": 396,
+      "listener_sex": "column",
+      "measure": "n_answers",
+      "row_unit": "one row per listener, trial, call type and familiarity",
+      "scope": "whole",
+      "stack": {
+        "female": {
+          "complete_both": 6,
+          "complete_trial_A": 6,
+          "complete_trial_B": 6,
+          "listeners": 6,
+          "listeners_in_both_trials": 6,
+          "listeners_in_trial_A": 6,
+          "listeners_in_trial_B": 6
+        },
+        "male": {
+          "complete_both": 6,
+          "complete_trial_A": 6,
+          "complete_trial_B": 6,
+          "listeners": 6,
+          "listeners_in_both_trials": 6,
+          "listeners_in_trial_A": 6,
+          "listeners_in_trial_B": 6
+        }
+      },
+      "stack_present": true,
+      "unmapped": {}
+    },
+    "m_f_n_calls_data.tar::ncalls_male_first30.csv": {
+      "cells": 180,
+      "data_rows": 180,
+      "listener_sex": "male",
+      "measure": "n_answers",
+      "row_unit": "one row per listener, trial, call type and familiarity",
+      "scope": "first30",
+      "stack": {
+        "female": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        },
+        "male": {
+          "complete_both": 6,
+          "complete_trial_A": 6,
+          "complete_trial_B": 6,
+          "listeners": 6,
+          "listeners_in_both_trials": 6,
+          "listeners_in_trial_A": 6,
+          "listeners_in_trial_B": 6
+        }
+      },
+      "stack_present": true,
+      "unmapped": {}
+    },
+    "m_f_n_calls_data.tar::ncalls_male_last30.csv": {
+      "cells": 176,
+      "data_rows": 176,
+      "listener_sex": "male",
+      "measure": "n_answers",
+      "row_unit": "one row per listener, trial, call type and familiarity",
+      "scope": "last30",
+      "stack": {
+        "female": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        },
+        "male": {
+          "complete_both": 6,
+          "complete_trial_A": 6,
+          "complete_trial_B": 6,
+          "listeners": 6,
+          "listeners_in_both_trials": 6,
+          "listeners_in_trial_A": 6,
+          "listeners_in_trial_B": 6
+        }
+      },
+      "stack_present": true,
+      "unmapped": {}
+    },
+    "stack_stack_baseline_data.tar::stack_stack baseline/mate_stacks_baseline_pb1.csv": {
+      "cells": null,
+      "data_rows": 12,
+      "listener_sex": "column",
+      "measure": "baseline",
+      "row_unit": null,
+      "scope": "other",
+      "stack": null,
+      "stack_present": null,
+      "unmapped": {}
+    },
+    "types_of_answers_proportion_m_f.tar::females_prop_ans_type.csv": {
+      "cells": 207,
+      "data_rows": 207,
+      "listener_sex": "female",
+      "measure": "answer_types",
+      "row_unit": "one row per listener, trial, call type and familiarity",
+      "scope": "whole",
+      "stack": {
+        "female": {
+          "complete_both": 6,
+          "complete_trial_A": 6,
+          "complete_trial_B": 6,
+          "listeners": 6,
+          "listeners_in_both_trials": 6,
+          "listeners_in_trial_A": 6,
+          "listeners_in_trial_B": 6
+        },
+        "male": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        }
+      },
+      "stack_present": true,
+      "unmapped": {}
+    },
+    "types_of_answers_proportion_m_f.tar::males_prop_ans_type.csv": {
+      "cells": 176,
+      "data_rows": 176,
+      "listener_sex": "male",
+      "measure": "answer_types",
+      "row_unit": "one row per listener, trial, call type and familiarity",
+      "scope": "whole",
+      "stack": {
+        "female": {
+          "complete_both": 0,
+          "complete_trial_A": 0,
+          "complete_trial_B": 0,
+          "listeners": 0,
+          "listeners_in_both_trials": 0,
+          "listeners_in_trial_A": 0,
+          "listeners_in_trial_B": 0
+        },
+        "male": {
+          "complete_both": 6,
+          "complete_trial_A": 6,
+          "complete_trial_B": 6,
+          "listeners": 6,
+          "listeners_in_both_trials": 6,
+          "listeners_in_trial_A": 6,
+          "listeners_in_trial_B": 6
+        }
+      },
+      "stack_present": true,
+      "unmapped": {}
+    }
+  }
+}
