@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A09, post hoc · The same audit with one label added after the frozen verdict.
+"""A09, post hoc · The same audit with two trial labels added after the frozen verdict.
 
 The frozen rule returned no-go because the tables name the trials `trial1`
 and `trial2`, which the fixed label sets do not contain. This script reruns

@@ -1,4 +1,4 @@
-"""Checks for the A09 audit script on invented archives. Software only: no S02 value is used."""
+"""Checks for the A09 scripts on invented archives, plus the committed S02 counts the report quotes."""
 
 import copy
 import hashlib
@@ -290,6 +290,11 @@ class MateAudit(unittest.TestCase):
         other = self.make(latency=latency_rows().replace("\tA\t", "\tfirst\t"), first30=False)
         self.assertEqual(post_hoc.run(other.dir.name, other.config, inputs=other.inputs)["reading_post_hoc"], "no-go")
 
+    @staticmethod
+    def complete(stack):
+        male = stack["male"]
+        return male["complete_trial_A"], male["complete_trial_B"], male["complete_both"]
+
     def test_committed_results(self):
         folder = ROOT / "experiments" / "h01_mate_audit"
         reference = json.loads((folder / "reference.json").read_text(encoding="utf-8"))
@@ -306,8 +311,33 @@ class MateAudit(unittest.TestCase):
         self.assertEqual(quiet["with_latency_rows"]["series"], 168)
         self.assertEqual(quiet["without_latency_rows"]["count_state"],
                          {"count_missing": 4, "count_positive": 1, "count_zero": 7})
-        self.assertNotIn("stack", quiet["without_latency_rows"]["by_call_type"])
-        self.assertEqual(quiet["pb_cluster"], {"distinct_for_males": 15, "each_is_one_call_type_and_familiarity": True})
+        self.assertEqual(quiet, {
+            "audience": {"values_per_male": [2], "values_per_male_and_trial": [1]},
+            "male_series_in_count_table": 180,
+            "male_series_per_listener_and_trial": [15],
+            "pb_cluster": {"distinct_for_males": 15, "each_is_one_call_type_and_familiarity": True},
+            "post_hoc": "silence coding and design checks; series counts only",
+            "run": "A09",
+            "with_latency_rows": {"count_state": {"count_positive": 168}, "series": 168},
+            "without_latency_rows": {
+                "by_call_type": {"hat": 5, "kackle": 5, "tet": 2},
+                "by_familiarity": {"familiar": 6, "mate": 4, "unfamiliar": 2},
+                "by_trial": {"1": 6, "2": 6},
+                "count_missing_and_order_missing": 4,
+                "count_state": {"count_missing": 4, "count_positive": 1, "count_zero": 7},
+                "males_affected": 5,
+                "series": 12,
+            },
+        })
+        cells = {name.split("::")[1]: table["cells"] for name, table in later["tables"].items()}
+        self.assertEqual({k: cells[k] for k in ("latency_males_tot.csv", "latency_males_first30calls.csv", "m_answers_last30.csv",
+                                                "latency_females_tot.csv", "latency_females_first30calls.csv", "f_answers_last30.csv")},
+                         {"latency_males_tot.csv": 168, "latency_males_first30calls.csv": 131, "m_answers_last30.csv": 129,
+                          "latency_females_tot.csv": 190, "latency_females_first30calls.csv": 147, "f_answers_last30.csv": 150})
+        stack = {name.split("::")[1]: table["stack"] for name, table in later["tables"].items()}
+        self.assertEqual(self.complete(stack["latency_males_tot.csv"]), (6, 6, 6))
+        self.assertEqual(self.complete(stack["latency_males_first30calls.csv"]), (2, 5, 2))
+        self.assertEqual(self.complete(stack["m_answers_last30.csv"]), (2, 6, 2))
         columns = json.loads((folder / "columns.json").read_text(encoding="utf-8"))
         self.assertEqual({name: pin["bytes"] for name, pin in columns["files"].items()},
                          {name: pin["bytes"] for name, pin in audit.INPUTS.items()})
@@ -328,6 +358,7 @@ class MateAudit(unittest.TestCase):
             "male1,m,1,stack,familiar,2,x,1,0",
             "male1,m,1,hat,mate,NA,x,2,NA",
             "male1,m,2,stack,mate,1,y,0,4",
+            "male2,m,2,kackle,unfamiliar,3,y,5,NA",
             "female1,f,1,stack,mate,1,x,0,9",
         ]) + "\n"
         fake = {
@@ -340,14 +371,29 @@ class MateAudit(unittest.TestCase):
             result = silence.run("unused")
         finally:
             audit.load = original
-        self.assertEqual(result["male_series_in_count_table"], 4)
+        self.assertEqual(result["male_series_in_count_table"], 5)
         self.assertEqual(result["with_latency_rows"], {"series": 1, "count_state": {"count_positive": 1}})
         absent = result["without_latency_rows"]
-        self.assertEqual(absent["count_state"], {"count_missing": 1, "count_positive": 1, "count_zero": 1})
+        self.assertEqual(absent["series"], 4)
+        self.assertEqual(absent["count_state"], {"count_missing": 2, "count_positive": 1, "count_zero": 1})
+        # One of the two missing counts has a playback order, so it is not counted as unplayed.
         self.assertEqual(absent["count_missing_and_order_missing"], 1)
-        self.assertEqual(absent["by_call_type"], {"hat": 1, "stack": 2})
-        self.assertEqual(result["audience"], {"values_per_male_and_trial": [1], "values_per_male": [2]})
+        self.assertEqual(absent["by_call_type"], {"hat": 1, "kackle": 1, "stack": 2})
+        self.assertEqual(absent["by_familiarity"], {"familiar": 1, "mate": 2, "unfamiliar": 1})
+        self.assertEqual(absent["by_trial"], {"1": 2, "2": 2})
+        self.assertEqual(absent["males_affected"], 2)
+        # Code 0 serves one series type in two trials; every code is one call type and familiarity.
+        self.assertEqual(result["pb_cluster"], {"distinct_for_males": 4, "each_is_one_call_type_and_familiarity": True})
+        self.assertEqual(result["audience"], {"values_per_male_and_trial": [1], "values_per_male": [1, 2]})
         self.assertNotIn("0.2", audit.dump(result))
+        shared = counts.replace("male1,m,1,stack,familiar,2,x,1,0", "male1,m,1,stack,familiar,2,x,0,0")
+        fake[silence.COUNTS[0]] = [{"path": silence.COUNTS[1], "data": shared.encode()}]
+        audit.load = lambda directory, inputs: ({}, [], fake)
+        try:
+            mixed = silence.run("unused")
+        finally:
+            audit.load = original
+        self.assertEqual(mixed["pb_cluster"], {"distinct_for_males": 3, "each_is_one_call_type_and_familiarity": False})
 
     def test_pins_are_the_published_ones(self):
         self.assertEqual(sum(pin["bytes"] for pin in audit.INPUTS.values()), 23416832 - 21430784)
