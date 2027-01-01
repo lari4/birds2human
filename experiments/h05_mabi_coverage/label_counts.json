@@ -1,0 +1,211 @@
+{
+ "bcch": {
+  "metadata_boxes": 2535,
+  "non_bcch_rows_mentioning_bcch_in_background": 1,
+  "nonempty_background_boxes": 21,
+  "nonempty_background_values": {"CALL": 21},
+  "recordings_with_bcch": 159,
+  "rules": {
+   "all_rows_raw_exact": {
+    "bcch_boxes": 2539,
+    "bcch_diff": 4,
+    "other_labels_matching": 78,
+    "other_labels_mismatched": 3,
+    "total_boxes": 95205,
+    "unlisted_labels": 3
+   },
+   "all_rows_trimmed_upper": {
+    "bcch_boxes": 2539,
+    "bcch_diff": 4,
+    "other_labels_matching": 81,
+    "other_labels_mismatched": 0,
+    "total_boxes": 95205,
+    "unlisted_labels": 0
+   },
+   "channel_1_only": {
+    "bcch_boxes": 2539,
+    "bcch_diff": 4,
+    "other_labels_matching": 81,
+    "other_labels_mismatched": 0,
+    "total_boxes": 95205,
+    "unlisted_labels": 0
+   },
+   "dedup_exact_box": {
+    "bcch_boxes": 2539,
+    "bcch_diff": 4,
+    "other_labels_matching": 81,
+    "other_labels_mismatched": 0,
+    "total_boxes": 95205,
+    "unlisted_labels": 0
+   },
+   "dedup_label_time": {
+    "bcch_boxes": 2539,
+    "bcch_diff": 4,
+    "other_labels_matching": 81,
+    "other_labels_mismatched": 0,
+    "total_boxes": 95205,
+    "unlisted_labels": 0
+   },
+   "dedup_rounded_1s_time": {
+    "bcch_boxes": 2535,
+    "bcch_diff": 0,
+    "other_labels_matching": 69,
+    "other_labels_mismatched": 12,
+    "total_boxes": 95146,
+    "unlisted_labels": 0
+   },
+   "drop_clipped_or_above_nyquist": {
+    "bcch_boxes": 2539,
+    "bcch_diff": 4,
+    "other_labels_matching": 81,
+    "other_labels_mismatched": 0,
+    "total_boxes": 95205,
+    "unlisted_labels": 0
+   },
+   "drop_duration_over_30s": {
+    "bcch_boxes": 2535,
+    "bcch_diff": 0,
+    "other_labels_matching": 62,
+    "other_labels_mismatched": 19,
+    "total_boxes": 92280,
+    "unlisted_labels": 0
+   },
+   "drop_end_600": {
+    "bcch_boxes": 2539,
+    "bcch_diff": 4,
+    "other_labels_matching": 58,
+    "other_labels_mismatched": 23,
+    "total_boxes": 95134,
+    "unlisted_labels": 0
+   },
+   "drop_invalid_bound_rows": {
+    "bcch_boxes": 2539,
+    "bcch_diff": 4,
+    "other_labels_matching": 80,
+    "other_labels_mismatched": 1,
+    "total_boxes": 95204,
+    "unlisted_labels": 0
+   },
+   "drop_low_zero": {
+    "bcch_boxes": 2534,
+    "bcch_diff": -1,
+    "other_labels_matching": 34,
+    "other_labels_mismatched": 47,
+    "total_boxes": 88896,
+    "unlisted_labels": 0
+   },
+   "drop_nonempty_background": {
+    "bcch_boxes": 2518,
+    "bcch_diff": -17,
+    "other_labels_matching": 56,
+    "other_labels_mismatched": 25,
+    "total_boxes": 94010,
+    "unlisted_labels": 0
+   },
+   "drop_start_zero": {
+    "bcch_boxes": 2537,
+    "bcch_diff": 2,
+    "other_labels_matching": 56,
+    "other_labels_mismatched": 25,
+    "total_boxes": 95035,
+    "unlisted_labels": 0
+   },
+   "exclude_malformed_recordings": {
+    "bcch_boxes": 2539,
+    "bcch_diff": 4,
+    "other_labels_matching": 69,
+    "other_labels_mismatched": 12,
+    "total_boxes": 94967,
+    "unlisted_labels": 0
+   },
+   "spectrogram_view_only": {
+    "bcch_boxes": 2539,
+    "bcch_diff": 4,
+    "other_labels_matching": 81,
+    "other_labels_mismatched": 0,
+    "total_boxes": 95205,
+    "unlisted_labels": 0
+   }
+  },
+  "table_boxes": 2539
+ },
+ "sites": {
+  "annotation_table_sites": 24,
+  "annotation_tables": 477,
+  "date_range": ["20220516", "20220701"],
+  "dates": 24,
+  "recording_metadata_rows": 477,
+  "recording_metadata_sites": 24,
+  "site_counts_match": true,
+  "site_ids": [
+   "MABI1001",
+   "MABI1002",
+   "MABI1003",
+   "MABI1004",
+   "MABI1005",
+   "MABI1006",
+   "MABI1007",
+   "MABI1008",
+   "MABI1009",
+   "MABI1010",
+   "MABI1101",
+   "MABI1102",
+   "MABI1103",
+   "MABI1104",
+   "MABI1105",
+   "MABI1106",
+   "MABI1107",
+   "MABI1108",
+   "MABI1110",
+   "MABI1201",
+   "MABI1202",
+   "MABI1203",
+   "MABI1204",
+   "MABI1205"
+  ],
+  "years": ["2022"]
+ },
+ "source": "S08 Zenodo 20038954 DatasetMABI",
+ "species": {
+  "codes_missing_from_metadata": [],
+  "codes_missing_from_tables": [],
+  "metadata_bird_boxes": 94314,
+  "metadata_is_bird_counts": {"Maybe": 1, "No": 4, "Yes": 77},
+  "metadata_non_bird_boxes": 887,
+  "metadata_positive_codes": 82,
+  "metadata_total_boxes": 95201,
+  "non_bird_codes": {
+   "????": {"is_bird": "Maybe", "metadata_boxes": 325, "table_boxes": 325},
+   "EACH": {"is_bird": "No", "metadata_boxes": 170, "table_boxes": 170},
+   "RESQ": {"is_bird": "No", "metadata_boxes": 153, "table_boxes": 153},
+   "UNMA": {"is_bird": "No", "metadata_boxes": 232, "table_boxes": 232},
+   "WTDE": {"is_bird": "No", "metadata_boxes": 7, "table_boxes": 7}
+  },
+  "table_bird_boxes": 94318,
+  "table_non_bird_boxes_all_files": 887,
+  "table_non_bird_boxes_kept_files": 886,
+  "table_raw_codes": 85,
+  "table_total_boxes": 95205,
+  "table_trimmed_upper_codes": 82
+ },
+ "table_checks": {
+  "bcch_rows_in_malformed_recordings": 0,
+  "channels": {"1": 95205},
+  "duplicates": {
+   "bounds_any_label_within_file": 0,
+   "exact_box_across_files": 0,
+   "exact_box_within_file": 0,
+   "label_time_within_file": 0,
+   "selection_id_within_file": 0
+  },
+  "invalid_bound_rows_by_label": {"EAWP": {"high_not_above_low": 1}},
+  "labels_in_malformed_recordings": 12,
+  "malformed_recordings": 1,
+  "missing_tables": 0,
+  "no_third_round": 0,
+  "rows_in_malformed_recordings": 238,
+  "trimmed_label_rows": 3,
+  "trimmed_raw_labels": {" HETH": 1, "HAWO ": 1, "WOTH ": 1},
+  "views": {"Spectrogram 1": 95205}
+ }
+}

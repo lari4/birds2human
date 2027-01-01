@@ -291,3 +291,83 @@ pair, the band and the verdict are the same.
 Next step under the frozen rule: none for H05 on S08. The first field study
 moves to H06. The paragraph marked "Start here" in the [log](../../LOG.md)
 says where to begin.
+
+## Count discrepancies traced (2027-01-01, post-A02)
+
+Added after A02 for [issue #21](https://github.com/lari4/birds2human/issues/21).
+Nothing here changes a number in `reference.json` or the A02 verdict (thin).
+A02 counts boxes from the annotation tables, so it does not use the metadata
+column that disagrees.
+
+```sh
+python3 -I experiments/h05_mabi_coverage/label_counts.py PATH_TO_S08_FILES
+python3 -m unittest discover -s tests -p test_mabi_label_counts.py -v
+```
+
+The first command prints [label_counts.json](label_counts.json). It reads the
+same three files as A02, keeps DatasetMABI rows only and prints counts, never
+an annotation row.
+
+Documents read: the Zenodo record description, `ReadMe.txt`,
+`data_dictionary.csv` and the data descriptor
+([10.1038/s41597-026-08226-8](https://doi.org/10.1038/s41597-026-08226-8),
+PMC13889731). `data_dictionary.csv` prints no site or species total.
+
+### Sites
+
+| Printed | Where |
+| --- | --- |
+| "recorded at 104 sites in four parks", then ACAD n=31, HBEF n=24, KAWW n=20, MABI n=25 | Record description, first paragraph |
+| "We collected recordings at 104 sites", then the same four counts | Paper, Methods, Study Area |
+| "both years (n = 55)", "only one year (n = 49)" | Paper, Methods, Study Area |
+| "2022: 36,025 hours at 81 sites; 2023: 35,287 hours at 79 sites" | Paper, Methods, Selecting audio files for annotation |
+| "Total recording locations: **104**" | `ReadMe.txt`, Data Volume Summary |
+| SIMR 104 sites, MABI 24, ACAD 23 | Paper, Table 1 |
+| "477 10-minute recordings were collected at 24 sites in 2022" | Record description, Sampling and annotation protocol |
+
+- Counted: 24 site labels in `recording_metadata.csv` and in the 477 tables.
+- The four per-park counts sum to 100, in both texts. No sentence accounts for
+  the other four sites.
+- 55 and 49 sum to 104 sites and to 159 site-years. 81 and 79 sum to 160.
+- 25 for the park and 24 for DatasetMABI can both hold if one MABI site was
+  recorded only outside the 2022 clear-morning sample. That is an inference.
+  No sentence says it. Checking it needs `site_metadata.csv` or the
+  DatasetSIMR rows of `recording_metadata.csv`, which stay unread.
+
+### Species
+
+| Printed | Where |
+| --- | --- |
+| "~183,000 vocalizations across 88 bird species" | Paper, Abstract |
+| "88 bird species are represented in the data" | Paper, Data Overview |
+| "Total species recorded: **88**" | `ReadMe.txt`, Data Volume Summary |
+| "labelled for 96 bird species" | Record description, first paragraph |
+
+- Counted in DatasetMABI: 82 labels after trimming and uppercasing, the same
+  82 that have a positive `N_DatasetMABI`. 77 are flagged as birds, four are
+  mammal codes (`EACH`, `RESQ`, `UNMA`, `WTDE`) and one is the unknown code
+  `????`. The five hold 887 boxes, 886 in the 476 recordings A02 keeps.
+- 82 and 77 are counts of this project. Neither is printed.
+- 88 against 96 stays open. Adding the five non-bird codes to 88 gives 93, so
+  that is not the explanation. It needs rows and columns of
+  `species_metadata.csv` for other datasets, which stay unread.
+
+### BCCH
+
+- Counted: 2,539 BCCH boxes in the tables, 2,535 in `N_DatasetMABI`. With
+  every row counted and `Species` trimmed and uppercased, the other 81 labels
+  match exactly.
+- Printed: Table 2 of the paper gives 95,205 MABI annotations at the end of
+  round 3. The tables hold 95,205 rows. `N_DatasetMABI` sums to 95,201.
+- Tried and ruled out, because BCCH stays at 2,539 or other labels stop
+  matching: spectrogram views only (every row is one), channel 1 only,
+  exact duplicates (none), untrimmed labels (the three affected rows are
+  other species), rows with invalid bounds (one, another species), the
+  recording A02 excludes (no BCCH row), a non-empty `Background` (21 BCCH
+  rows), boxes touching 0 s, 600 s or 0 Hz.
+- Two rules with no basis in the documentation give 2,535 for BCCH: dropping
+  boxes longer than 30 s, and counting once the boxes of one label in a file
+  whose start and end round to the same second. They break 19 and 12 of the other 81 labels, so neither is the
+  authors' rule.
+- Reading: the metadata column is four short for BCCH. The tables agree with
+  the paper's total. The cause is not established.
