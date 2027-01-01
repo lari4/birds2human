@@ -23,7 +23,7 @@ STEPS = ("other_view", "clipped", "duplicate", "background_noted", "label_trimme
 
 
 def read_recordings(stream):
-    """Keep DatasetMABI rows. Rows of other datasets are dropped unread and uncounted."""
+    """Keep DatasetMABI rows. Rows of other datasets are discarded, not counted or stored."""
     kept = {}
     for row in csv.DictReader(stream):
         if row["Dataset_ID"].strip() != "DatasetMABI":

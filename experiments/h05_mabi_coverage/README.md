@@ -55,7 +55,7 @@ The authors' code repository was not read.
 The two metadata tables cover every park. The reader keeps rows whose
 `Dataset_ID` is DatasetMABI and the species rows with a positive
 `N_DatasetMABI`. It skips the rest without printing, counting or storing
-them and never reads the count columns of the other datasets. The archive
+them and never uses the count columns of the other datasets. The archive
 name is not the guard. Each member must sit in `DatasetMABI/` and name a
 `MABI` site, each row must name its own recording, and each recording must
 appear in the listing as DatasetMABI in park MABI with the same item number,
@@ -296,8 +296,10 @@ says where to begin.
 
 Added after A02 for [issue #21](https://github.com/lari4/birds2human/issues/21).
 Nothing here changes a number in `reference.json` or the A02 verdict (thin).
-A02 counts boxes from the annotation tables, so it does not use the metadata
-column that disagrees.
+A02 takes its box counts from the annotation tables. It uses the metadata
+column that disagrees, `N_DatasetMABI`, only to select codes with a positive
+count and to report the mismatch. A gap of four boxes leaves BCCH selected, so
+the candidates and the verdict stay the same.
 
 ```sh
 python3 -I experiments/h05_mabi_coverage/label_counts.py PATH_TO_S08_FILES
@@ -305,8 +307,8 @@ python3 -m unittest discover -s tests -p test_mabi_label_counts.py -v
 ```
 
 The first command prints [label_counts.json](label_counts.json). It reads the
-same three files as A02, keeps DatasetMABI rows only and prints counts, never
-an annotation row.
+same three files as A02 and stops if a checksum differs. It keeps DatasetMABI
+rows only and prints counts, never an annotation row.
 
 Documents read: the Zenodo record description, `ReadMe.txt`,
 `data_dictionary.csv` and the data descriptor
@@ -331,8 +333,9 @@ PMC13889731). `data_dictionary.csv` prints no site or species total.
 - 55 and 49 sum to 104 sites and to 159 site-years. 81 and 79 sum to 160.
 - 25 for the park and 24 for DatasetMABI can both hold if one MABI site was
   recorded only outside the 2022 clear-morning sample. That is an inference.
-  No sentence says it. Checking it needs `site_metadata.csv` or the
-  DatasetSIMR rows of `recording_metadata.csv`, which stay unread.
+  No sentence says it. Checking it needs `site_metadata.csv`, which was not
+  opened, or the DatasetSIMR rows of `recording_metadata.csv`, which the
+  script discards.
 
 ### Species
 
@@ -348,9 +351,11 @@ PMC13889731). `data_dictionary.csv` prints no site or species total.
   mammal codes (`EACH`, `RESQ`, `UNMA`, `WTDE`) and one is the unknown code
   `????`. The five hold 887 boxes, 886 in the 476 recordings A02 keeps.
 - 82 and 77 are counts of this project. Neither is printed.
-- 88 against 96 stays open. Adding the five non-bird codes to 88 gives 93, so
-  that is not the explanation. It needs rows and columns of
-  `species_metadata.csv` for other datasets, which stay unread.
+- 88 against 96 stays open. 96 may count non-bird codes. The five seen in
+  DatasetMABI are not enough on their own, since 88 and 5 give 93, but codes
+  found only in other datasets could make up the rest. Checking it needs rows
+  and columns of `species_metadata.csv` for other datasets, which the script
+  discards.
 
 ### BCCH
 
@@ -359,15 +364,19 @@ PMC13889731). `data_dictionary.csv` prints no site or species total.
   match exactly.
 - Printed: Table 2 of the paper gives 95,205 MABI annotations at the end of
   round 3. The tables hold 95,205 rows. `N_DatasetMABI` sums to 95,201.
-- Tried and ruled out, because BCCH stays at 2,539 or other labels stop
-  matching: spectrogram views only (every row is one), channel 1 only,
-  exact duplicates (none), untrimmed labels (the three affected rows are
+- Tried, each rule alone and on every label, and ruled out in that form,
+  because BCCH does not reach 2,535 or other labels stop matching:
+  spectrogram views only (every row is one), channel 1 only, exact duplicates
+  (none), untrimmed labels (the three affected rows are
   other species), rows with invalid bounds (one, another species), the
   recording A02 excludes (no BCCH row), a non-empty `Background` (21 BCCH
-  rows), boxes touching 0 s, 600 s or 0 Hz.
+  rows), boxes touching 0 s, 600 s or 0 Hz, boxes past 600 s or 16 kHz.
 - Two rules with no basis in the documentation give 2,535 for BCCH: dropping
   boxes longer than 30 s, and counting once the boxes of one label in a file
-  whose start and end round to the same second. They break 19 and 12 of the other 81 labels, so neither is the
-  authors' rule.
-- Reading: the metadata column is four short for BCCH. The tables agree with
-  the paper's total. The cause is not established.
+  whose start and end round to the same second. They break 19 and 12 of the
+  other 81 labels, so neither was applied to the whole table. Either one
+  applied to BCCH alone would match all 82 labels, and nothing here rules that
+  out.
+- Reading: the tables agree with the paper's total, so the metadata column is
+  probably four short for BCCH. That does not show which count is right. The
+  cause is not established.

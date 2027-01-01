@@ -1,14 +1,18 @@
 """Unit tests for experiments/h05_mabi_coverage/label_counts.py on invented tables only."""
 
+from contextlib import redirect_stderr, redirect_stdout
+import hashlib
 from io import BytesIO, StringIO
+import json
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import zipfile
 
-from experiments.h05_mabi_coverage import convert, label_counts
+from experiments.h05_mabi_coverage import convert, coverage, label_counts
 
 LISTING = ("Dataset_ID,ItemID,Recording_FileName,Annotation_FileName,Year,Date,Time,"
            "SiteID,ParkID,Round1_Annotator,Round2_Annotator,Round3_Annotator,ExtraCol")
@@ -95,7 +99,89 @@ class LabelCountsTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 label_counts.count_all(archive, listed, species)
 
-    def test_counts_sites_species_and_every_rule_on_invented_tables(self):
+    def test_listing_must_match_the_file_name_field_by_field(self):
+        name = stem(5001)
+        table = make_table(name, [(1, "Spectrogram 1", 1, "1", "2", "1000", "2000", "BCCH", "")])
+        species = {"BCCH": ("Yes", 1)}
+        for field, value in (("ItemID", "5009"), ("SiteID", "MABI1002"), ("Date", "20220521")):
+            with self.subTest(field=field):
+                listed = convert.read_recordings(StringIO(make_listing(name)))
+                label_counts.count_all(make_zip({name: table}), listed, species)
+                listed[name + ".txt"][field] = value
+                with self.assertRaisesRegex(ValueError, "file name and recording metadata"):
+                    label_counts.count_all(make_zip({name: table}), listed, species)
+
+    def test_each_rule_drops_only_its_own_trigger(self):
+        """One clean BCCH box plus one trigger. Only the named rules may count fewer than two."""
+        name = stem(5001)
+        listed = convert.read_recordings(StringIO(make_listing(name)))
+        species = {"BCCH": ("Yes", 2)}
+        spec = "Spectrogram 1"
+        cases = {
+            "clean": ((spec, 1, "20", "21", "2000", "4000", "BCCH", ""), set()),
+            "raw label": ((spec, 1, "20", "21", "2000", "4000", "bcch ", ""), {"all_rows_raw_exact"}),
+            "other view": (("Waveform 1", 1, "20", "21", "2000", "4000", "BCCH", ""),
+                           {"spectrogram_view_only"}),
+            "channel 2": ((spec, 2, "20", "21", "2000", "4000", "BCCH", ""), {"channel_1_only"}),
+            "background": ((spec, 1, "20", "21", "2000", "4000", "BCCH", "CALL"),
+                           {"drop_nonempty_background"}),
+            "start 0": ((spec, 1, "0", "1", "2000", "4000", "BCCH", ""), {"drop_start_zero"}),
+            "end 600": ((spec, 1, "599", "600", "2000", "4000", "BCCH", ""), {"drop_end_600"}),
+            "end past 600": ((spec, 1, "599", "600.5", "2000", "4000", "BCCH", ""),
+                             {"drop_clipped_or_above_nyquist"}),
+            "low 0": ((spec, 1, "20", "21", "0", "4000", "BCCH", ""), {"drop_low_zero"}),
+            "high at Nyquist": ((spec, 1, "20", "21", "2000", "16000", "BCCH", ""), set()),
+            "high above Nyquist": ((spec, 1, "20", "21", "2000", "16001", "BCCH", ""),
+                                   {"drop_clipped_or_above_nyquist"}),
+            "30 s": ((spec, 1, "20", "50", "2000", "4000", "BCCH", ""), set()),
+            "over 30 s": ((spec, 1, "20", "50.1", "2000", "4000", "BCCH", ""),
+                          {"drop_duration_over_30s"}),
+            "exact duplicate": ((spec, 1, "10", "11", "2000", "4000", "BCCH", ""),
+                                {"dedup_exact_box", "dedup_label_time", "dedup_rounded_1s_time"}),
+            "same time, other band": ((spec, 1, "10", "11", "2100", "4000", "BCCH", ""),
+                                      {"dedup_label_time", "dedup_rounded_1s_time"}),
+            "same rounded second": ((spec, 1, "10.2", "11.2", "2000", "4000", "BCCH", ""),
+                                    {"dedup_rounded_1s_time"}),
+            "invalid bounds": ((spec, 1, "20", "21", "4000", "4000", "BCCH", ""),
+                               {"drop_invalid_bound_rows", "exclude_malformed_recordings"}),
+        }
+        reached = set()
+        for case, (trigger, expected) in cases.items():
+            with self.subTest(case=case):
+                table = make_table(name, [(1, spec, 1, "10", "11", "2000", "4000", "BCCH", ""),
+                                          (2, *trigger)])
+                rules = label_counts.count_all(make_zip({name: table}), listed, species)["bcch"]["rules"]
+                self.assertEqual(
+                    {rule for rule, found in rules.items() if found["bcch_boxes"] < 2}, expected)
+                reached |= expected
+        self.assertEqual(reached, set(rules) - {"all_rows_trimmed_upper"})
+
+    def test_duplicate_counters_are_told_apart(self):
+        f1, f2 = stem(5001), stem(5002, site="MABI1002", day="20220521")
+        spec = "Spectrogram 1"
+        shared = [
+            (spec, 1, "10", "11", "2000", "4000", "BCCH", ""),
+            (spec, 1, "10", "11", "2100", "4000", "BCCH", ""),  # same label and time, other band
+            (spec, 1, "10", "11", "2200", "4000", "BCCH", ""),  # the same again
+            (spec, 1, "10", "11", "2000", "4000", "AAAA", ""),  # same bounds, other label
+        ]
+        alone = [shared[0], (spec, 1, "30", "31", "2000", "4000", "BCCH", "")]
+        report = label_counts.count_all(
+            make_zip({f1: make_table(f1, [(1, *row) for row in shared + alone]),
+                      f2: make_table(f2, [(i // 2, *row) for i, row in enumerate(shared)])}),
+            convert.read_recordings(StringIO(make_listing(f1, f2))),
+            {"BCCH": ("Yes", 8), "AAAA": ("Yes", 2)},
+        )
+        # Every counter has its own total, so a swapped or dead counter shows.
+        self.assertEqual(report["table_checks"]["duplicates"], {
+            "exact_box_within_file": 1,
+            "bounds_any_label_within_file": 3,
+            "label_time_within_file": 5,
+            "exact_box_across_files": 4,
+            "selection_id_within_file": 7,
+        })
+
+    def test_counts_sites_species_and_bcch_on_invented_tables(self):
         f1 = stem(5001, site="MABI1001", day="20220520")
         f2 = stem(5002, site="MABI1002", day="20220521")
 
@@ -218,6 +304,40 @@ class LabelCountsTests(unittest.TestCase):
             )
             self.assertNotEqual(proc.returncode, 0)
             self.assertIn("DatasetMABI_Annotations.zip is not the pinned S08 version", proc.stderr)
+
+    def test_cli_refuses_a_change_in_any_of_the_three_files(self):
+        f1 = stem(5001)
+        table = make_table(f1, [(1, "Spectrogram 1", 1, "1", "2", "1000", "2000", "BCCH", "")])
+        contents = {
+            "DatasetMABI_Annotations.zip": make_zip({f1: table}).getvalue(),
+            "recording_metadata.csv": make_listing(f1).encode(),
+            "species_metadata.csv": (SPECIES_FILTERED + "\nBCCH,Yes,a,b,c,1\n").encode(),
+        }
+        self.assertEqual(set(contents), set(coverage.INPUTS))
+        pins = {name: hashlib.sha256(data).hexdigest() for name, data in contents.items()}
+
+        def run(files):
+            out, err = StringIO(), StringIO()
+            with tempfile.TemporaryDirectory() as tmp:
+                for name, data in files.items():
+                    (Path(tmp) / name).write_bytes(data)
+                with mock.patch.dict(coverage.INPUTS, pins), \
+                        mock.patch.object(sys, "argv", ["label_counts.py", tmp]), \
+                        redirect_stdout(out), redirect_stderr(err):
+                    try:
+                        label_counts.main()
+                    except SystemExit as stop:
+                        return stop.code, out.getvalue(), err.getvalue()
+            return 0, out.getvalue(), err.getvalue()
+
+        code, out, _ = run(contents)
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(out)["bcch"]["table_boxes"], 1)
+        for name in contents:
+            with self.subTest(changed=name):
+                code, out, err = run({**contents, name: contents[name] + b"\n"})
+                self.assertEqual((code, out), (1, ""))
+                self.assertIn(f"{name} is not the pinned S08 version", err)
 
 
 if __name__ == "__main__":

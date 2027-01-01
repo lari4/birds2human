@@ -1,9 +1,9 @@
 """Recount S08 DatasetMABI sites, species labels and BCCH boxes under candidate rules.
 
-Safe on both the original Zenodo metadata tables and MABI-filtered copies: streams
-recording_metadata.csv and species_metadata.csv, keeps only DatasetMABI / MABI rows
-and positive N_DatasetMABI entries, and discards all other rows and columns unread.
-Prints aggregate counts only, never individual annotation rows.
+Reads the three files pinned in coverage.INPUTS and stops if a checksum differs. The two
+metadata tables cover every park: each row is parsed, only DatasetMABI rows and positive
+N_DatasetMABI entries are kept, and the rest is discarded without being counted, stored or
+printed. Prints aggregate counts only, never individual annotation rows.
 """
 
 import argparse
@@ -22,7 +22,6 @@ sys.path.insert(0, str(ROOT))  # the repository, never the data directory
 from experiments.h05_mabi_coverage import convert, coverage  # noqa: E402
 
 ZIP_NAME = "DatasetMABI_Annotations.zip"
-ZIP_SHA256 = coverage.INPUTS[ZIP_NAME]
 NYQUIST = coverage.NYQUIST
 LONG_BOX_S = Decimal(30)
 
@@ -222,10 +221,6 @@ def count_all(archive, listed, species):
                         dup_counts["bounds_any_label_within_file"] += 1
                     seen_bounds.add(b_key)
 
-                    if box_key in seen_global:
-                        dup_counts["exact_box_across_files"] += 1
-                    seen_global.add(box_key)
-
                     if end <= convert.DURATION and high <= NYQUIST:
                         rules["drop_clipped_or_above_nyquist"][label] += 1
                     if start != 0:
@@ -242,6 +237,8 @@ def count_all(archive, listed, species):
                         seen_r1.add(r1_key)
                         rules["dedup_rounded_1s_time"][label] += 1
 
+            dup_counts["exact_box_across_files"] += len(seen_box & seen_global)
+            seen_global |= seen_box
             if file_has_bcch:
                 bcch_recordings += 1
             if file_malformed:
@@ -342,14 +339,14 @@ def main():
     parser.add_argument("folder", type=Path, help="directory holding the three S08 MABI files")
     args = parser.parse_args()
     try:
-        zip_path = args.folder / ZIP_NAME
-        if hashlib.sha256(zip_path.read_bytes()).hexdigest() != ZIP_SHA256:
-            raise ValueError(f"{ZIP_NAME} is not the pinned S08 version")
+        for name, digest in coverage.INPUTS.items():
+            if hashlib.sha256((args.folder / name).read_bytes()).hexdigest() != digest:
+                raise ValueError(f"{name} is not the pinned S08 version")
         with open(args.folder / "recording_metadata.csv", encoding="utf-8-sig", newline="") as f:
             listed = convert.read_recordings(f)
         with open(args.folder / "species_metadata.csv", encoding="utf-8-sig", newline="") as f:
             species = read_species_table(f)
-        report = count_all(zip_path, listed, species)
+        report = count_all(args.folder / ZIP_NAME, listed, species)
     except (OSError, ValueError, KeyError, csv.Error, zipfile.BadZipFile) as error:
         parser.exit(1, f"ERROR  {error}\n")
     print(coverage.dump(report))
