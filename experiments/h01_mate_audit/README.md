@@ -8,8 +8,8 @@ keep what that test needs. It answers
 
 **Verdict under the rule frozen in [PLAN.md](PLAN.md): no-go.** Condition 3
 failed. The tables name the trials `trial1` and `trial2`, and the fixed label
-set holds only `A`, `B`, `1` and `2`. No listener cell could be mapped, so
-conditions 4 to 6 were not evaluated.
+set holds only `A`, `B`, `1` and `2`. No cell of the decisive latency table
+could be mapped, so conditions 4 to 6 were not evaluated.
 
 **Post hoc, with those two labels read as trials A and B and nothing else
 changed: all six conditions pass.** The six males are linked across both
@@ -108,8 +108,12 @@ treated as outcomes.
 
 ## Counts
 
-Frozen run: no cell mapped, so every coverage count in
-[reference.json](reference.json) is 0.
+Frozen run: no cell of `latency_males_tot.csv`, or of any other table that
+writes `trial1` and `trial2`, mapped, so their coverage counts in
+[reference.json](reference.json) are 0. `ncalls_male_female.csv` writes `1` and
+`2` and mapped all 396 series, with six males complete for stack calls in both
+trials. That is a count of series present, which the frozen rule does not use
+for conditions 4 to 6.
 
 Post hoc, from `latency_males_tot.csv`:
 

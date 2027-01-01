@@ -302,6 +302,8 @@ class MateAudit(unittest.TestCase):
         self.assertEqual(reference["conditions"]["3_key_columns_present"], "fail")
         decisive = reference["tables"]["m_f_latencies_data.tar::latency_males_tot.csv"]
         self.assertEqual(decisive["labels"]["unmapped"], {"trial": ["trial1", "trial2"]})
+        mapped = {name.split("::")[1]: table["cells"] for name, table in reference["tables"].items() if table["cells"]}
+        self.assertEqual(mapped, {"ncalls_male_female.csv": 396})
         later = json.loads((folder / "post_hoc.json").read_text(encoding="utf-8"))
         self.assertEqual(later["reading_post_hoc"], "go")
         self.assertEqual(later["males_complete_for_stack"], {"complete_trial_A": 6, "complete_trial_B": 6, "complete_both": 6})
