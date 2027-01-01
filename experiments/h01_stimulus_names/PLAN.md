@@ -57,3 +57,9 @@ the commit that adds it. Later notes go under "After the listing".
   Tests on an invented archive: `python3 -m unittest tests.test_stimulus_names`.
 
 ## After the listing
+
+2027-01-01 22:06 UTC. The plan, script and tests were on GitHub as `2b1e7e2` by 22:05:59 UTC. The archive was downloaded at 22:06:31 UTC; bytes and MD5 equal the pin. SHA-256 `8241003d05b68aef89c8d3ca1f9b32079084a1eb85511f62e55797e8c7b253d3`. Output of the frozen listing: [reference.json](reference.json).
+
+**Verdict under the frozen rule: not recovered.** The archive holds one folder with seven files: six nested tars, `couple1.tar`, `couple2.tar`, `couple5.tar`, `couple8.tar`, `couple9.tar` and `couple11.tar`, and `help.txt` (141 bytes). There is no audio member at this level, so conditions 2 and 3 have nothing to parse. The top-level names carry the pair label and nothing about source females.
+
+**Deviation, after the verdict.** The plan read "the tar headers" and did not foresee nested archives. [nested.py](nested.py) goes one level down: it holds each nested tar in memory, lists its headers, and prints the text of `help.txt`. No audio member is extracted, decoded or played. The script is committed before it runs. What it finds is read against the same five conditions, as a post hoc reading that does not replace the verdict.
