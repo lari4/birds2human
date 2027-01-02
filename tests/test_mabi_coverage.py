@@ -4,10 +4,11 @@ import csv
 from decimal import Decimal
 from io import BytesIO, StringIO
 import unittest
+from unittest.mock import patch
 import zipfile
 
 from experiments.h05_chorus import audit as chorus
-from experiments.h05_mabi_coverage import convert, coverage
+from experiments.h05_mabi_coverage import convert, coverage, label_counts
 
 LISTING = ("Dataset_ID,ItemID,Recording_FileName,Annotation_FileName,Year,Date,Time,"
            "SiteID,ParkID,Round1_Annotator,Round2_Annotator,Round3_Annotator")
@@ -57,6 +58,25 @@ def load(tables, **kwargs):
 
 
 class SealTests(unittest.TestCase):
+    def test_table_identity_is_checked_before_reading_any_member(self):
+        first, second = stem(5001), stem(5002)
+        listed = convert.read_recordings(StringIO(listing(first, second)))
+        tables = {name: table(name, ["AAAA,1,2,1000,2000"]) for name in (first, second)}
+        duplicate = bundle(tables)
+        # A ZIP may hold both versions. Looking up the name twice reads the last one twice.
+        with zipfile.ZipFile(duplicate, "a") as archive, self.assertWarns(UserWarning):
+            archive.writestr(f"DatasetMABI/{second}.txt", table(second, ["BCCH,3,4,1000,2000"]))
+        wrong = convert.read_recordings(StringIO(listing(first, second)))
+        wrong[second + ".txt"]["Recording_FileName"] = first + ".flac"
+        for reader, extra in ((convert.load, ()), (label_counts.count_all, ({},))):
+            for data, metadata, problem in (
+                    (duplicate, listed, "duplicate annotation table"),
+                    (bundle(tables), wrong, "file name and recording metadata")):
+                with self.subTest(reader=reader.__name__, problem=problem):
+                    with patch.object(zipfile.ZipFile, "read", side_effect=AssertionError("early read")):
+                        with self.assertRaisesRegex(ValueError, problem):
+                            reader(data, metadata, *extra)
+
     def test_other_parks_never_pass(self):
         mabi = stem(5001)
         held = "6001.41.01x.ACAD3002_20220519_050000"
