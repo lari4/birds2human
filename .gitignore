@@ -18,6 +18,7 @@ __pycache__/
 TrialData.csv
 recording_metadata.csv
 species_metadata.csv
+dataset.csv
 merge_binary.*
 merge_proportion.*
 *.zip
