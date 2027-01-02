@@ -26,7 +26,8 @@ python3 -I experiments/h05_mabi_coverage/convert.py PATH_TO_S08_FILES/DatasetMAB
 ```
 
 The first command takes about 40 s and prints [reference.json](reference.json).
-The second compares a fresh run with that file. The last writes every
+The second checks both that file and [label_counts.json](label_counts.json)
+against fresh runs on the same inputs. The last writes every
 normalized MABI box, the CSV that [the A01 audit](../h05_chorus/) reads. That
 is row-level data. Send it to a file outside Git, as shown, or under `data/`,
 which Git ignores. Git also ignores the three input files by name. `-I` keeps
@@ -56,10 +57,11 @@ The two metadata tables cover every park. The reader keeps rows whose
 `Dataset_ID` is DatasetMABI and the species rows with a positive
 `N_DatasetMABI`. It skips the rest without printing, counting or storing
 them and never uses the count columns of the other datasets. The archive
-name is not the guard. Each member must sit in `DatasetMABI/` and name a
-`MABI` site, each row must name its own recording, and each recording must
-appear in the listing as DatasetMABI in park MABI with the same item number,
-site and date. Anything else stops the import. Tests cover each guard.
+name is not the guard. Before reading any table, both readers check that
+each table name occurs only once, sits in `DatasetMABI/` and names a `MABI`
+site. The DatasetMABI listing must agree on park, item number, site, date
+and recording file name. Each row must then name that same recording.
+A listed recording without a table still counts toward `missing_tables`.
 
 Only code, the plan, synthetic fixtures and counts are in Git. The counts
 carry the public site labels and no coordinates.

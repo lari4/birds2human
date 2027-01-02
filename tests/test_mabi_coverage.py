@@ -68,12 +68,12 @@ class SealTests(unittest.TestCase):
             archive.writestr(f"DatasetMABI/{second}.txt", table(second, ["BCCH,3,4,1000,2000"]))
         wrong = convert.read_recordings(StringIO(listing(first, second)))
         wrong[second + ".txt"]["Recording_FileName"] = first + ".flac"
-        for reader, extra in ((convert.load, ()), (label_counts.count_all, ({},))):
-            for data, metadata, problem in (
-                    (duplicate, listed, "duplicate annotation table"),
-                    (bundle(tables), wrong, "file name and recording metadata")):
-                with self.subTest(reader=reader.__name__, problem=problem):
-                    with patch.object(zipfile.ZipFile, "read", side_effect=AssertionError("early read")):
+        cases = [(duplicate, listed, "duplicate annotation table"),
+                 (bundle(tables), wrong, "file name and recording metadata")]
+        with patch.object(zipfile.ZipFile, "read", side_effect=AssertionError("early read")):
+            for reader, extra in ((convert.load, ()), (label_counts.count_all, ({},))):
+                for data, metadata, problem in cases:
+                    with self.subTest(reader=reader.__name__, problem=problem):
                         with self.assertRaisesRegex(ValueError, problem):
                             reader(data, metadata, *extra)
 
@@ -151,9 +151,12 @@ class SealTests(unittest.TestCase):
                          ({}, 1, 0))
         # A listed recording without a table is attrition, not an error.
         listed = convert.read_recordings(StringIO(listing(*names[:2])))
-        files, attrition, _ = convert.load(bundle({names[0]: tables[names[0]]}), listed)
+        partial = bundle({names[0]: tables[names[0]]})
+        files, attrition, _ = convert.load(partial, listed)
         self.assertEqual((list(files), attrition["listed"], attrition["missing_tables"]),
                          ([names[0]], 2, 1))
+        counts = label_counts.count_all(partial, listed, {})
+        self.assertEqual(counts["table_checks"]["missing_tables"], 1)
         with self.assertRaises(ValueError):
             load({names[0]: tables[names[0]].replace("Species", "Label")})
 

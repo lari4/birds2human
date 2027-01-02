@@ -86,14 +86,8 @@ def count_all(archive, listed, species):
     rec_years = sorted({row["Year"].strip() for row in listed.values()})
 
     with zipfile.ZipFile(archive) as bundle:
-        names = sorted(info.filename for info in bundle.infolist() if not info.is_dir())
-        matches = [convert.MEMBER.fullmatch(name) for name in names]
-        if not names or None in matches:
-            raise ValueError("archive holds a member that is not a DatasetMABI table")
-        tables = {name.split("/")[1] for name in names}
-        if not tables <= set(listed):
-            raise ValueError("archive holds a table that DatasetMABI does not list")
-        missing_tables = len(set(listed) - tables)
+        tables = convert.table_index(bundle, listed)
+        missing_tables = len(listed) - len(tables)
         no_third_round = sum(not row["Round3_Annotator"].strip() for row in listed.values())
 
         zip_sites = Counter()
@@ -136,11 +130,7 @@ def count_all(archive, listed, species):
         non_bcch_background_mentions_bcch = 0
         kept_non_bird_boxes = 0
 
-        for name, match in zip(names, matches):
-            stem, item, site, day = match.groups()
-            row_meta = listed[stem + ".txt"]
-            if (row_meta["ItemID"], row_meta["SiteID"], row_meta["Date"]) != (item, site, day):
-                raise ValueError("file name and recording metadata disagree")
+        for name, (stem, site, _) in tables.items():
             zip_sites[site] += 1
 
             text = bundle.read(name).decode("utf-8-sig")
@@ -278,7 +268,7 @@ def count_all(archive, listed, species):
         "sites": {
             "recording_metadata_rows": len(listed),
             "recording_metadata_sites": len(rec_sites),
-            "annotation_tables": len(names),
+            "annotation_tables": len(tables),
             "annotation_table_sites": len(zip_sites),
             "site_counts_match": zip_sites == rec_sites,
             "site_ids": sorted(rec_sites),

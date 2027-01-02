@@ -94,27 +94,39 @@ def parse(text, stem):
     return (ordered if usable else None), counts, labels
 
 
+def table_index(bundle, listed):
+    """Check all MABI table names and recording identities before reading any content."""
+    tables = {}
+    for name in sorted(i.filename for i in bundle.infolist() if not i.is_dir()):
+        match = MEMBER.fullmatch(name)
+        if not match:
+            raise ValueError("archive holds a member that is not a DatasetMABI table")
+        if name in tables:
+            raise ValueError("duplicate annotation table in DatasetMABI archive")
+        stem, item, site, day = match.groups()
+        row = listed.get(stem + ".txt")
+        if row is None:
+            raise ValueError("archive holds a table that DatasetMABI does not list")
+        if (row["ItemID"], row["SiteID"], row["Date"], row["Recording_FileName"]) != (
+                item, site, day, stem + ".flac"):
+            raise ValueError("file name and recording metadata disagree")
+        tables[name] = stem, site, day
+    if not tables:
+        raise ValueError("archive holds no DatasetMABI tables")
+    return tables
+
+
 def load(archive, listed):
     """Read every MABI selection table. `listed` comes from read_recordings."""
     with zipfile.ZipFile(archive) as bundle:
-        names = sorted(i.filename for i in bundle.infolist() if not i.is_dir())
-        matches = [MEMBER.fullmatch(name) for name in names]
-        # Check every name before any content is read.
-        if not names or None in matches:
-            raise ValueError("archive holds a member that is not a DatasetMABI table")
-        tables = {name.split("/")[1] for name in names}
-        if not tables <= set(listed):
-            raise ValueError("archive holds a table that DatasetMABI does not list")
+        tables = table_index(bundle, listed)
         files, labels = {}, Counter()
-        attrition = Counter(listed=len(listed), tables=len(names),
-                            missing_tables=len(set(listed) - tables), no_third_round=0,
+        attrition = Counter(listed=len(listed), tables=len(tables),
+                            missing_tables=len(listed) - len(tables), no_third_round=0,
                             malformed_recordings=0, rows_in_malformed_recordings=0,
                             empty_recordings=0)
-        for name, match in zip(names, matches):
-            stem, item, site, day = match.groups()
+        for name, (stem, site, day) in tables.items():
             row = listed[stem + ".txt"]
-            if (row["ItemID"], row["SiteID"], row["Date"]) != (item, site, day):
-                raise ValueError("file name and recording metadata disagree")
             boxes, counts, found = parse(bundle.read(name).decode("utf-8-sig"), stem)
             attrition.update(counts)
             labels.update(found)
