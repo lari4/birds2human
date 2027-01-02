@@ -159,6 +159,8 @@ A second search, for H05 only, is written up in [docs/SOURCE_SEARCH_2027-01.md](
 
 2027-01-02 · A10 used S02 (same work and version) to list the member names of `wav_files_playback.tar`, 21,430,784 bytes, from Zenodo record 4952970. Read: tar headers of the archive and of its six nested tars, and the text of `help.txt`. Not read: any audio. The name code and the per-male means stored by B05 gave an exploratory table of one female's calls across her listeners. Result: frozen verdict not recovered; post hoc the names identify the source females, and one order of the six recordings, fitted on the first trial, picks the fastest female in the second as often as the mate rule does (4 of 6). See [the report](experiments/h01_stimulus_names/README.md).
 
+2027-01-02 · A02 software check on the [three pinned S08 files](#s08-files-for-a02) (Panwar et al., Zenodo 20038954, v2, CC BY 4.0). Both readers checked the DatasetMABI table names against the recording listing and reproduced the saved counts. Same 24 development sites and metadata filters as A02. No new units, audio, coordinates or response scores.
+
 Add date, study IDs, versions, original researchers and exact use here with each new analysis. List the units each run read in the [recording register](tools/recording-register.md).
 
 ## Project lineage

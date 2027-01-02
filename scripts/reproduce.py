@@ -59,7 +59,7 @@ def main():
     parser.add_argument("--download", action="store_true",
                         help="Fetch missing inputs into --data-dir or ignored data/")
     parser.add_argument("--s08-dir", type=Path,
-                        help="Also recount H05 coverage from local S08 MABI files. Never downloads")
+                        help="Also check H05 coverage and label counts from local S08 MABI files. Never downloads")
     parser.add_argument("--s15-dir", type=Path,
                         help="Also recount H05 coverage from local S15 Western Ghats files. Never downloads")
     parser.add_argument("--s06-dir", type=Path,
@@ -87,6 +87,8 @@ def main():
         if args.s08_dir:
             # Isolated mode keeps Python from importing anything beside the data.
             verify("h05_mabi_coverage", "coverage.py", [args.s08_dir], flags=["-I"])
+            verify("h05_mabi_coverage", "label_counts.py", [args.s08_dir], flags=["-I"],
+                   reference="label_counts.json")
         else:
             print("Optional H05 MABI coverage requires --s08-dir PATH. See SOURCES.md.")
         if args.s15_dir:
