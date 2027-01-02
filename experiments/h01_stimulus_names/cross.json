@@ -1,0 +1,492 @@
+{
+  "audio_members": {
+    "parsed": 576,
+    "unparsed": 22,
+    "unparsed_folders": [
+      "female1"
+    ],
+    "unparsed_in_male_folders": 0,
+    "unparsed_named_for_stack_calls": 3
+  },
+  "conditions_post_hoc": {
+    "2_for_male_listener_folders": "pass",
+    "2_one_rule_parses_every_audio_member": "fail",
+    "3_for_male_listener_folders": "pass",
+    "3_source_for_every_stack_file": "fail",
+    "4_three_sources_for_each_male": "pass",
+    "5_constant_files_per_source_and_call": "pass"
+  },
+  "help_text": {
+    "wav_files_playback/help.txt": "file name code:\r\n\r\n\"f_male5_stack_2.wav\"  =  familiarity of the call  _  bird that emmits the call  _  calltype _ idnumber of the call   .wav"
+  },
+  "male_listeners": [
+    "male1",
+    "male2",
+    "male5",
+    "male8",
+    "male9",
+    "male11"
+  ],
+  "name_code": "<familiarity>_<bird that emits the call>_<call type>_<id>.wav",
+  "post_hoc": "name code applied to the nested listing; exploratory table from B05 means",
+  "recording_order": {
+    "chance_reference": {
+      "null": "each male's three females in random order, independently in each trial",
+      "seed": 20270102,
+      "share_with_fit_at_least_as_good": {
+        "fit_trial1_read_trial2": 0.0665,
+        "fit_trial2_read_trial1": 0.476
+      },
+      "simulations": 2000
+    },
+    "females": [
+      "female1",
+      "female2",
+      "female5",
+      "female8",
+      "female9",
+      "female11"
+    ],
+    "fits": {
+      "fit_trial1_read_trial2": {
+        "fastest_female_predicted_in_other_trial": {
+          "males": 6,
+          "max": 4,
+          "min": 4
+        },
+        "males_where_order_and_mate_rule_name_the_same_fastest": {
+          "max": 3,
+          "min": 3
+        },
+        "mate_pairs_reproduced_in_other_trial": {
+          "max": 8,
+          "min": 8,
+          "pairs": 12
+        },
+        "of_those_mate_faster_in_other_trial": {
+          "max": 3,
+          "min": 3
+        },
+        "one_such_order": [
+          "female11",
+          "female2",
+          "female9",
+          "female8",
+          "female1",
+          "female5"
+        ],
+        "orders_with_that_score": 1,
+        "pairs_reproduced_in_other_trial": {
+          "max": 13,
+          "min": 13
+        },
+        "pairs_reproduced_where_fitted": 17,
+        "pairs_where_order_puts_another_female_before_the_mate": {
+          "max": 4,
+          "min": 4
+        }
+      },
+      "fit_trial2_read_trial1": {
+        "fastest_female_predicted_in_other_trial": {
+          "males": 6,
+          "max": 5,
+          "min": 4
+        },
+        "males_where_order_and_mate_rule_name_the_same_fastest": {
+          "max": 3,
+          "min": 3
+        },
+        "mate_pairs_reproduced_in_other_trial": {
+          "max": 9,
+          "min": 7,
+          "pairs": 12
+        },
+        "of_those_mate_faster_in_other_trial": {
+          "max": 3,
+          "min": 2
+        },
+        "one_such_order": [
+          "female2",
+          "female9",
+          "female8",
+          "female5",
+          "female1",
+          "female11"
+        ],
+        "orders_with_that_score": 3,
+        "pairs_reproduced_in_other_trial": {
+          "max": 15,
+          "min": 11
+        },
+        "pairs_reproduced_where_fitted": 15,
+        "pairs_where_order_puts_another_female_before_the_mate": {
+          "max": 5,
+          "min": 4
+        }
+      }
+    },
+    "mate_rule_on_mate_pairs": {
+      "trial1": {
+        "mate_faster": 9,
+        "pairs": 12
+      },
+      "trial2": {
+        "mate_faster": 10,
+        "pairs": 12
+      }
+    },
+    "pairs_per_trial": {
+      "trial1": 18,
+      "trial2": 18
+    }
+  },
+  "run": "A10",
+  "sources_that_differ_for_other_call_types": {
+    "male1": {
+      "unfamiliar": {
+        "hat": "female9",
+        "kackle": "female9"
+      }
+    }
+  },
+  "stack_exemplars": {
+    "female1": {
+      "ids": [
+        "10",
+        "2",
+        "3"
+      ],
+      "listeners": 3,
+      "same_ids_and_sizes_for_all": true
+    },
+    "female11": {
+      "ids": [
+        "1",
+        "10",
+        "3"
+      ],
+      "listeners": 3,
+      "same_ids_and_sizes_for_all": true
+    },
+    "female2": {
+      "ids": [
+        "13",
+        "6",
+        "8"
+      ],
+      "listeners": 2,
+      "same_ids_and_sizes_for_all": true
+    },
+    "female5": {
+      "ids": [
+        "C",
+        "F",
+        "G"
+      ],
+      "listeners": 4,
+      "same_ids_and_sizes_for_all": true
+    },
+    "female8": {
+      "ids": [
+        "1122",
+        "1321",
+        "670"
+      ],
+      "listeners": 4,
+      "same_ids_and_sizes_for_all": true
+    },
+    "female9": {
+      "ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "listeners": 2,
+      "same_ids_and_sizes_for_all": true
+    }
+  },
+  "stack_sources": {
+    "male1": {
+      "familiar": "female5",
+      "mate": "female1",
+      "unfamiliar": "female11"
+    },
+    "male11": {
+      "familiar": "female8",
+      "mate": "female11",
+      "unfamiliar": "female2"
+    },
+    "male2": {
+      "familiar": "female5",
+      "mate": "female2",
+      "unfamiliar": "female9"
+    },
+    "male5": {
+      "familiar": "female1",
+      "mate": "female5",
+      "unfamiliar": "female8"
+    },
+    "male8": {
+      "familiar": "female11",
+      "mate": "female8",
+      "unfamiliar": "female1"
+    },
+    "male9": {
+      "familiar": "female8",
+      "mate": "female9",
+      "unfamiliar": "female5"
+    }
+  },
+  "summary": {
+    "trial1": {
+      "fastest_for_all_her_listeners": 0,
+      "fastest_for_mate_only": 2,
+      "fastest_for_none": 2,
+      "females_with_two_or_more_listeners": 6,
+      "mate_fastest": 4,
+      "mate_pairs": 6,
+      "other_fastest": 2,
+      "other_pairs": 12
+    },
+    "trial2": {
+      "fastest_for_all_her_listeners": 0,
+      "fastest_for_mate_only": 3,
+      "fastest_for_none": 1,
+      "females_with_two_or_more_listeners": 6,
+      "mate_fastest": 4,
+      "mate_pairs": 6,
+      "other_fastest": 2,
+      "other_pairs": 12
+    }
+  },
+  "table": {
+    "female1": [
+      {
+        "listener": "male1",
+        "role": "mate",
+        "trial1": {
+          "fastest": false,
+          "rank": 2
+        },
+        "trial2": {
+          "fastest": false,
+          "rank": 2
+        }
+      },
+      {
+        "listener": "male5",
+        "role": "familiar",
+        "trial1": {
+          "fastest": false,
+          "rank": 2
+        },
+        "trial2": {
+          "fastest": false,
+          "rank": 3
+        }
+      },
+      {
+        "listener": "male8",
+        "role": "unfamiliar",
+        "trial1": {
+          "fastest": false,
+          "rank": 3
+        },
+        "trial2": {
+          "fastest": false,
+          "rank": 3
+        }
+      }
+    ],
+    "female11": [
+      {
+        "listener": "male11",
+        "role": "mate",
+        "trial1": {
+          "fastest": true,
+          "rank": 1
+        },
+        "trial2": {
+          "fastest": true,
+          "rank": 1
+        }
+      },
+      {
+        "listener": "male8",
+        "role": "familiar",
+        "trial1": {
+          "fastest": false,
+          "rank": 2
+        },
+        "trial2": {
+          "fastest": false,
+          "rank": 2
+        }
+      },
+      {
+        "listener": "male1",
+        "role": "unfamiliar",
+        "trial1": {
+          "fastest": true,
+          "rank": 1
+        },
+        "trial2": {
+          "fastest": false,
+          "rank": 3
+        }
+      }
+    ],
+    "female2": [
+      {
+        "listener": "male2",
+        "role": "mate",
+        "trial1": {
+          "fastest": true,
+          "rank": 1
+        },
+        "trial2": {
+          "fastest": true,
+          "rank": 1
+        }
+      },
+      {
+        "listener": "male11",
+        "role": "unfamiliar",
+        "trial1": {
+          "fastest": false,
+          "rank": 2
+        },
+        "trial2": {
+          "fastest": false,
+          "rank": 2
+        }
+      }
+    ],
+    "female5": [
+      {
+        "listener": "male5",
+        "role": "mate",
+        "trial1": {
+          "fastest": false,
+          "rank": 3
+        },
+        "trial2": {
+          "fastest": false,
+          "rank": 2
+        }
+      },
+      {
+        "listener": "male1",
+        "role": "familiar",
+        "trial1": {
+          "fastest": false,
+          "rank": 3
+        },
+        "trial2": {
+          "fastest": true,
+          "rank": 1
+        }
+      },
+      {
+        "listener": "male2",
+        "role": "familiar",
+        "trial1": {
+          "fastest": false,
+          "rank": 3
+        },
+        "trial2": {
+          "fastest": false,
+          "rank": 3
+        }
+      },
+      {
+        "listener": "male9",
+        "role": "unfamiliar",
+        "trial1": {
+          "fastest": false,
+          "rank": 3
+        },
+        "trial2": {
+          "fastest": false,
+          "rank": 3
+        }
+      }
+    ],
+    "female8": [
+      {
+        "listener": "male8",
+        "role": "mate",
+        "trial1": {
+          "fastest": true,
+          "rank": 1
+        },
+        "trial2": {
+          "fastest": true,
+          "rank": 1
+        }
+      },
+      {
+        "listener": "male9",
+        "role": "familiar",
+        "trial1": {
+          "fastest": false,
+          "rank": 2
+        },
+        "trial2": {
+          "fastest": false,
+          "rank": 2
+        }
+      },
+      {
+        "listener": "male11",
+        "role": "familiar",
+        "trial1": {
+          "fastest": false,
+          "rank": 3
+        },
+        "trial2": {
+          "fastest": false,
+          "rank": 3
+        }
+      },
+      {
+        "listener": "male5",
+        "role": "unfamiliar",
+        "trial1": {
+          "fastest": true,
+          "rank": 1
+        },
+        "trial2": {
+          "fastest": true,
+          "rank": 1
+        }
+      }
+    ],
+    "female9": [
+      {
+        "listener": "male9",
+        "role": "mate",
+        "trial1": {
+          "fastest": true,
+          "rank": 1
+        },
+        "trial2": {
+          "fastest": true,
+          "rank": 1
+        }
+      },
+      {
+        "listener": "male2",
+        "role": "unfamiliar",
+        "trial1": {
+          "fastest": false,
+          "rank": 2
+        },
+        "trial2": {
+          "fastest": false,
+          "rank": 2
+        }
+      }
+    ]
+  }
+}

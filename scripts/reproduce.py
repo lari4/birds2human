@@ -1,4 +1,4 @@
-"""Verify the bundled studies offline. Downloads and local S06, S08, S09, S10, S15 and S17 files are opt-in."""
+"""Verify the bundled studies offline. Downloads and local S02, S06, S08, S09, S10, S15 and S17 files are opt-in."""
 
 import argparse
 import hashlib
@@ -44,13 +44,13 @@ def inputs(folder, download):
     return paths
 
 
-def verify(name, script="run.py", args=(), flags=()):
+def verify(name, script="run.py", args=(), flags=(), reference="reference.json"):
     folder = ROOT / "experiments" / name
     actual = json.loads(subprocess.check_output([sys.executable, *flags, folder / script, *args]))
-    expected = json.loads((folder / "reference.json").read_text(encoding="utf-8"))
+    expected = json.loads((folder / reference).read_text(encoding="utf-8"))
     if actual != expected:
-        raise ValueError(f"{name} differs from reference.json. Inspect the direct run.")
-    print(f"PASS  {name} matches reference.json")
+        raise ValueError(f"{name} differs from {reference}. Inspect the direct run.")
+    print(f"PASS  {name} matches {reference}")
 
 
 def main():
@@ -70,6 +70,13 @@ def main():
     parser.add_argument("--s17-file", type=Path,
                         help="Also rerun the A08 S17 unit-key audit on a local workbook. "
                              "Keep its original file name, which the report records. Never downloads")
+    parser.add_argument("--s02-wav-dir", type=Path,
+                        help="Also relist the A10 member names from a local copy of the S02 playback "
+                             "archive. Reads tar headers, including those of the nested tars, "
+                             "and the text of help.txt. Decodes no audio. Never downloads")
+    parser.add_argument("--s02-dir", type=Path,
+                        help="Also rerun the A09 table audit and the B05 test on a folder with the four "
+                             "S02 table archives. Never downloads")
     parser.add_argument("--s10-extract", type=Path,
                         help="Also rerun the H07 audit on a folder written by "
                              "experiments/h07_sync/extract.py. Never downloads")
@@ -78,6 +85,8 @@ def main():
         verify("h03_alarm")
         sample = ROOT / "experiments/h05_chorus/example.csv"
         verify("h05_chorus", "audit.py", [sample, "--a", "A", "--b", "B", "--band", "2000", "3000"])
+        # A10's cross-listener table needs no archive: it is rebuilt from two committed files.
+        verify("h01_stimulus_names", "cross.py", flags=["-I"], reference="cross.json")
         if args.s08_dir:
             # Isolated mode keeps Python from importing anything beside the data.
             verify("h05_mabi_coverage", "coverage.py", [args.s08_dir], flags=["-I"])
@@ -106,6 +115,31 @@ def main():
         else:
             print("Optional H04 S17 unit-key audit requires --s17-file PATH. "
                   "See experiments/h04_duet_key/README.md.")
+        if args.s02_dir:
+            verify(
+                "h01_mate_audit",
+                "inventory.py",
+                ["audit", args.s02_dir, "--columns", ROOT / "experiments/h01_mate_audit/columns.json"],
+                flags=["-I"],
+            )
+            verify(
+                "h01_mate_audit",
+                "post_hoc.py",
+                [args.s02_dir, "--columns", ROOT / "experiments/h01_mate_audit/columns.json"],
+                flags=["-I"],
+                reference="post_hoc.json",
+            )
+            verify("h01_mate_audit", "silence.py", [args.s02_dir], flags=["-I"], reference="silence.json")
+            verify("h01_mate_test", args=[args.s02_dir], flags=["-I"])
+        else:
+            print("Optional H01 S02 table audit and test require --s02-dir PATH. "
+                  "See experiments/h01_mate_audit/README.md.")
+        if args.s02_wav_dir:
+            verify("h01_stimulus_names", "names.py", [args.s02_wav_dir], flags=["-I"])
+            verify("h01_stimulus_names", "nested.py", [args.s02_wav_dir], flags=["-I"], reference="nested.json")
+        else:
+            print("Optional H01 S02 playback name listing requires --s02-wav-dir PATH. "
+                  "See experiments/h01_stimulus_names/README.md.")
         if args.s10_extract:
             verify("h07_sync", "audit.py", [args.s10_extract], flags=["-I"])
         else:

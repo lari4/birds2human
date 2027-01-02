@@ -1,0 +1,1587 @@
+{
+  "command": "inventory",
+  "files": {
+    "m_f_latencies_data.tar": {
+      "bytes": 1838080,
+      "md5": "1c21e46f28cfe70bc71069c7b37eac6c",
+      "sha256": "2a6f2d0e0266b7fec796c4af9e40625fd71da0fec0c3b24422e6234b6fb728a9"
+    },
+    "m_f_n_calls_data.tar": {
+      "bytes": 104448,
+      "md5": "edee32c524c7347a12d390316cf160d6",
+      "sha256": "862aef0f2511b707faecbe64cf6625c1a38dba4422c27ebb106a372d18693ff5"
+    },
+    "stack_stack_baseline_data.tar": {
+      "bytes": 2560,
+      "md5": "23aee3b834dbb1a0c9fde3d71651119e",
+      "sha256": "b434876b2041d98f357aa5802da7bd36953f9399e6473194f162c2e423a90ee2"
+    },
+    "types_of_answers_proportion_m_f.tar": {
+      "bytes": 40960,
+      "md5": "5586a6e56cd3e4ffd8674ea900cfcb29",
+      "sha256": "7ffa3450c240323f012024b55054396eeee161b8ecb70e217e460e38046450c3"
+    }
+  },
+  "members": [
+    {
+      "bytes": 154149,
+      "columns": [
+        {
+          "missing": 0,
+          "name": "id",
+          "numeric": 0,
+          "text": 1707
+        },
+        {
+          "missing": 0,
+          "name": "trial",
+          "numeric": 0,
+          "text": 1707
+        },
+        {
+          "missing": 0,
+          "name": "pb_type",
+          "numeric": 0,
+          "text": 1707
+        },
+        {
+          "missing": 0,
+          "name": "familiarity",
+          "numeric": 0,
+          "text": 1707
+        },
+        {
+          "missing": 0,
+          "name": "couple",
+          "numeric": 0,
+          "text": 1707
+        },
+        {
+          "missing": 0,
+          "name": "sex",
+          "numeric": 0,
+          "text": 1707
+        },
+        {
+          "missing": 0,
+          "name": "pb_cluster",
+          "numeric": 1707,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "timestamp_pb_s",
+          "numeric": 1707,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "latency",
+          "numeric": 1707,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "answer_cluster",
+          "numeric": 1707,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "answer_calltype",
+          "numeric": 0,
+          "text": 1707
+        },
+        {
+          "missing": 0,
+          "name": "answer_0.5s",
+          "numeric": 0,
+          "text": 1707
+        },
+        {
+          "missing": 0,
+          "name": "answer_1.5s",
+          "numeric": 0,
+          "text": 1707
+        },
+        {
+          "missing": 0,
+          "name": "pb_order",
+          "numeric": 1707,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "familiarity_order",
+          "numeric": 1707,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "audience",
+          "numeric": 1265,
+          "text": 442
+        },
+        {
+          "missing": 0,
+          "name": "timestamp_answer_s",
+          "numeric": 1707,
+          "text": 0
+        }
+      ],
+      "data_rows": 1707,
+      "delimiter": "comma",
+      "flags": [],
+      "kind": "table",
+      "sha256": "1d3047443810fe84bd29c5e5bef64cb3568e60c5f9ed7da8c87db75226fee97c",
+      "table": "m_f_latencies_data.tar::f_answers_last30.csv"
+    },
+    {
+      "bytes": 94247,
+      "columns": [
+        {
+          "missing": 0,
+          "name": "id",
+          "numeric": 0,
+          "text": 1598
+        },
+        {
+          "missing": 0,
+          "name": "trial",
+          "numeric": 0,
+          "text": 1598
+        },
+        {
+          "missing": 0,
+          "name": "pb_type",
+          "numeric": 0,
+          "text": 1598
+        },
+        {
+          "missing": 0,
+          "name": "familiarity",
+          "numeric": 0,
+          "text": 1598
+        },
+        {
+          "missing": 0,
+          "name": "pb_order",
+          "numeric": 1598,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "familiarity_order",
+          "numeric": 1598,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "ex_unit",
+          "numeric": 0,
+          "text": 1598
+        },
+        {
+          "missing": 0,
+          "name": "pb_cluster",
+          "numeric": 1598,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "latency",
+          "numeric": 1598,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "answer_cluster",
+          "numeric": 1598,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "answer_calltype",
+          "numeric": 0,
+          "text": 1598
+        },
+        {
+          "missing": 0,
+          "name": "audience",
+          "numeric": 1166,
+          "text": 432
+        }
+      ],
+      "data_rows": 1598,
+      "delimiter": "comma",
+      "flags": [],
+      "kind": "table",
+      "sha256": "ffb1c9cd30af76a1336cf2910a4174b2c776bfdc0e883462555419cf156fe02b",
+      "table": "m_f_latencies_data.tar::latency_females_first30calls.csv"
+    },
+    {
+      "bytes": 764067,
+      "columns": [
+        {
+          "missing": 0,
+          "name": "id",
+          "numeric": 0,
+          "text": 14547
+        },
+        {
+          "missing": 0,
+          "name": "trial",
+          "numeric": 0,
+          "text": 14547
+        },
+        {
+          "missing": 0,
+          "name": "pb_type",
+          "numeric": 0,
+          "text": 14547
+        },
+        {
+          "missing": 0,
+          "name": "familiarity",
+          "numeric": 0,
+          "text": 14547
+        },
+        {
+          "missing": 0,
+          "name": "pb_order",
+          "numeric": 14547,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "familiarity_order",
+          "numeric": 14547,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "audience",
+          "numeric": 10567,
+          "text": 3980
+        },
+        {
+          "missing": 0,
+          "name": "couple",
+          "numeric": 0,
+          "text": 14547
+        },
+        {
+          "missing": 0,
+          "name": "pb_cluster",
+          "numeric": 14547,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "answer_cluster",
+          "numeric": 14547,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "latency",
+          "numeric": 14547,
+          "text": 0
+        }
+      ],
+      "data_rows": 14547,
+      "delimiter": "comma",
+      "flags": [],
+      "kind": "table",
+      "sha256": "ebe27404f938449621cfc8fc4ed545e161df3da76ce3876e4adec136fde79695",
+      "table": "m_f_latencies_data.tar::latency_females_tot.csv"
+    },
+    {
+      "bytes": 69596,
+      "columns": [
+        {
+          "missing": 0,
+          "name": "id",
+          "numeric": 0,
+          "text": 1217
+        },
+        {
+          "missing": 0,
+          "name": "trial",
+          "numeric": 0,
+          "text": 1217
+        },
+        {
+          "missing": 0,
+          "name": "pb_type",
+          "numeric": 0,
+          "text": 1217
+        },
+        {
+          "missing": 0,
+          "name": "familiarity",
+          "numeric": 0,
+          "text": 1217
+        },
+        {
+          "missing": 0,
+          "name": "pb_order",
+          "numeric": 1217,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "familiarity_order",
+          "numeric": 1217,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "ex_unit",
+          "numeric": 0,
+          "text": 1217
+        },
+        {
+          "missing": 0,
+          "name": "pb_cluster",
+          "numeric": 1217,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "latency",
+          "numeric": 1217,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "answer_cluster",
+          "numeric": 1217,
+          "text": 0
+        },
+        {
+          "missing": 3,
+          "name": "answer_calltype",
+          "numeric": 0,
+          "text": 1214
+        },
+        {
+          "missing": 0,
+          "name": "audience",
+          "numeric": 790,
+          "text": 427
+        }
+      ],
+      "data_rows": 1217,
+      "delimiter": "comma",
+      "flags": [],
+      "kind": "table",
+      "sha256": "9ba7e6f1f94c4253da088e5a29f0b30c66944c562c115bb9a5cf225b9dccea92",
+      "table": "m_f_latencies_data.tar::latency_males_first30calls.csv"
+    },
+    {
+      "bytes": 643047,
+      "columns": [
+        {
+          "missing": 0,
+          "name": "id",
+          "numeric": 0,
+          "text": 11659
+        },
+        {
+          "missing": 0,
+          "name": "trial",
+          "numeric": 0,
+          "text": 11659
+        },
+        {
+          "missing": 0,
+          "name": "pb_type",
+          "numeric": 0,
+          "text": 11659
+        },
+        {
+          "missing": 0,
+          "name": "familiarity",
+          "numeric": 0,
+          "text": 11659
+        },
+        {
+          "missing": 0,
+          "name": "pb_order",
+          "numeric": 11659,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "familiarity_order",
+          "numeric": 11659,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "couple",
+          "numeric": 0,
+          "text": 11659
+        },
+        {
+          "missing": 0,
+          "name": "pb_cluster",
+          "numeric": 11659,
+          "text": 0
+        },
+        {
+          "missing": 54,
+          "name": "answer_calltype",
+          "numeric": 0,
+          "text": 11605
+        },
+        {
+          "missing": 0,
+          "name": "latency",
+          "numeric": 11659,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "audience",
+          "numeric": 7477,
+          "text": 4182
+        }
+      ],
+      "data_rows": 11659,
+      "delimiter": "comma",
+      "flags": [],
+      "kind": "table",
+      "sha256": "aabac5d18007fc2574b8d384e0927cee85e6722a2f22f94d7e7f1632de81a506",
+      "table": "m_f_latencies_data.tar::latency_males_tot.csv"
+    },
+    {
+      "bytes": 107203,
+      "columns": [
+        {
+          "missing": 0,
+          "name": "id",
+          "numeric": 0,
+          "text": 1219
+        },
+        {
+          "missing": 0,
+          "name": "trial",
+          "numeric": 0,
+          "text": 1219
+        },
+        {
+          "missing": 0,
+          "name": "pb_type",
+          "numeric": 0,
+          "text": 1219
+        },
+        {
+          "missing": 0,
+          "name": "familiarity",
+          "numeric": 0,
+          "text": 1219
+        },
+        {
+          "missing": 0,
+          "name": "couple",
+          "numeric": 0,
+          "text": 1219
+        },
+        {
+          "missing": 0,
+          "name": "sex",
+          "numeric": 0,
+          "text": 1219
+        },
+        {
+          "missing": 0,
+          "name": "pb_cluster",
+          "numeric": 1219,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "timestamp_pb_s",
+          "numeric": 1219,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "latency",
+          "numeric": 1219,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "answer_cluster",
+          "numeric": 1219,
+          "text": 0
+        },
+        {
+          "missing": 11,
+          "name": "answer_calltype",
+          "numeric": 0,
+          "text": 1208
+        },
+        {
+          "missing": 0,
+          "name": "timestamp_answer",
+          "numeric": 1219,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "answer_0.5s",
+          "numeric": 0,
+          "text": 1219
+        },
+        {
+          "missing": 0,
+          "name": "answer_1.5s",
+          "numeric": 0,
+          "text": 1219
+        },
+        {
+          "missing": 0,
+          "name": "pb_order",
+          "numeric": 1219,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "familiarity_order",
+          "numeric": 1219,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "audience",
+          "numeric": 720,
+          "text": 499
+        }
+      ],
+      "data_rows": 1219,
+      "delimiter": "comma",
+      "flags": [],
+      "kind": "table",
+      "sha256": "5b3d3ec4a7403ba9d22c44011a1cfea90b32c372720e668e933718a503fac02d",
+      "table": "m_f_latencies_data.tar::m_answers_last30.csv"
+    },
+    {
+      "bytes": 13527,
+      "columns": [
+        {
+          "missing": 0,
+          "name": "couple",
+          "numeric": 0,
+          "text": 216
+        },
+        {
+          "missing": 0,
+          "name": "id",
+          "numeric": 0,
+          "text": 216
+        },
+        {
+          "missing": 0,
+          "name": "sex",
+          "numeric": 0,
+          "text": 216
+        },
+        {
+          "missing": 0,
+          "name": "trial",
+          "numeric": 0,
+          "text": 216
+        },
+        {
+          "missing": 0,
+          "name": "familiarity",
+          "numeric": 0,
+          "text": 216
+        },
+        {
+          "missing": 9,
+          "name": "pb_order",
+          "numeric": 207,
+          "text": 0
+        },
+        {
+          "missing": 9,
+          "name": "familiarity_order",
+          "numeric": 207,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "audience",
+          "numeric": 144,
+          "text": 72
+        },
+        {
+          "missing": 0,
+          "name": "pb_cluster",
+          "numeric": 216,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "pb_type",
+          "numeric": 0,
+          "text": 216
+        },
+        {
+          "missing": 9,
+          "name": "total",
+          "numeric": 207,
+          "text": 0
+        },
+        {
+          "missing": 9,
+          "name": "tet",
+          "numeric": 207,
+          "text": 0
+        },
+        {
+          "missing": 9,
+          "name": "stack",
+          "numeric": 207,
+          "text": 0
+        },
+        {
+          "missing": 9,
+          "name": "distance",
+          "numeric": 207,
+          "text": 0
+        },
+        {
+          "missing": 9,
+          "name": "kackle",
+          "numeric": 207,
+          "text": 0
+        },
+        {
+          "missing": 9,
+          "name": "whine",
+          "numeric": 207,
+          "text": 0
+        },
+        {
+          "missing": 9,
+          "name": "hat",
+          "numeric": 207,
+          "text": 0
+        },
+        {
+          "missing": 9,
+          "name": "undefined",
+          "numeric": 207,
+          "text": 0
+        }
+      ],
+      "data_rows": 216,
+      "delimiter": "comma",
+      "flags": [],
+      "kind": "table",
+      "sha256": "221aa42a1fe4356c5d4a720538d2a47d5e4758b0923fddd19f2a6682534f6a90",
+      "table": "m_f_n_calls_data.tar::ncalls_female_first30.csv"
+    },
+    {
+      "bytes": 12896,
+      "columns": [
+        {
+          "missing": 0,
+          "name": "couple",
+          "numeric": 0,
+          "text": 207
+        },
+        {
+          "missing": 0,
+          "name": "id",
+          "numeric": 0,
+          "text": 207
+        },
+        {
+          "missing": 0,
+          "name": "sex",
+          "numeric": 0,
+          "text": 207
+        },
+        {
+          "missing": 0,
+          "name": "trial",
+          "numeric": 0,
+          "text": 207
+        },
+        {
+          "missing": 0,
+          "name": "familiarity",
+          "numeric": 0,
+          "text": 207
+        },
+        {
+          "missing": 0,
+          "name": "pb_order",
+          "numeric": 207,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "familiarity_order",
+          "numeric": 207,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "audience",
+          "numeric": 138,
+          "text": 69
+        },
+        {
+          "missing": 0,
+          "name": "pb_cluster",
+          "numeric": 207,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "pb_type",
+          "numeric": 0,
+          "text": 207
+        },
+        {
+          "missing": 0,
+          "name": "total",
+          "numeric": 207,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "tet",
+          "numeric": 207,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "stack",
+          "numeric": 207,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "distance",
+          "numeric": 207,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "kackle",
+          "numeric": 207,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "whine",
+          "numeric": 207,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "hat",
+          "numeric": 207,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "undefined",
+          "numeric": 207,
+          "text": 0
+        }
+      ],
+      "data_rows": 207,
+      "delimiter": "comma",
+      "flags": [],
+      "kind": "table",
+      "sha256": "fd2e26e66e4c782963b6ff314fd8011fa9b43b41055ff7d39425e6b8238f432f",
+      "table": "m_f_n_calls_data.tar::ncalls_female_last30.csv"
+    },
+    {
+      "bytes": 49582,
+      "columns": [
+        {
+          "missing": 0,
+          "name": "couple",
+          "numeric": 396,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "id",
+          "numeric": 0,
+          "text": 396
+        },
+        {
+          "missing": 0,
+          "name": "sex",
+          "numeric": 0,
+          "text": 396
+        },
+        {
+          "missing": 0,
+          "name": "trial",
+          "numeric": 396,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "familiarity",
+          "numeric": 0,
+          "text": 396
+        },
+        {
+          "missing": 13,
+          "name": "pb_order",
+          "numeric": 383,
+          "text": 0
+        },
+        {
+          "missing": 13,
+          "name": "familiarity_order",
+          "numeric": 383,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "audience",
+          "numeric": 264,
+          "text": 132
+        },
+        {
+          "missing": 0,
+          "name": "pb_cluster",
+          "numeric": 396,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "pb_type",
+          "numeric": 0,
+          "text": 396
+        },
+        {
+          "missing": 13,
+          "name": "total",
+          "numeric": 383,
+          "text": 0
+        },
+        {
+          "missing": 13,
+          "name": "tet",
+          "numeric": 383,
+          "text": 0
+        },
+        {
+          "missing": 13,
+          "name": "stack",
+          "numeric": 383,
+          "text": 0
+        },
+        {
+          "missing": 13,
+          "name": "distance",
+          "numeric": 383,
+          "text": 0
+        },
+        {
+          "missing": 220,
+          "name": "intr",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 220,
+          "name": "song",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 220,
+          "name": "song_corr",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 13,
+          "name": "kackle",
+          "numeric": 383,
+          "text": 0
+        },
+        {
+          "missing": 13,
+          "name": "whine",
+          "numeric": 383,
+          "text": 0
+        },
+        {
+          "missing": 13,
+          "name": "hat",
+          "numeric": 383,
+          "text": 0
+        },
+        {
+          "missing": 13,
+          "name": "undefined",
+          "numeric": 383,
+          "text": 0
+        },
+        {
+          "missing": 13,
+          "name": "pct_tet",
+          "numeric": 383,
+          "text": 0
+        },
+        {
+          "missing": 13,
+          "name": "pct_stack",
+          "numeric": 383,
+          "text": 0
+        },
+        {
+          "missing": 13,
+          "name": "pct_distance",
+          "numeric": 383,
+          "text": 0
+        },
+        {
+          "missing": 220,
+          "name": "pct_intr",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 220,
+          "name": "pct_song_corr",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 13,
+          "name": "pct_kackle",
+          "numeric": 383,
+          "text": 0
+        },
+        {
+          "missing": 13,
+          "name": "pct_whine",
+          "numeric": 383,
+          "text": 0
+        },
+        {
+          "missing": 13,
+          "name": "pct_hat",
+          "numeric": 383,
+          "text": 0
+        },
+        {
+          "missing": 13,
+          "name": "pct_undefined",
+          "numeric": 383,
+          "text": 0
+        },
+        {
+          "missing": 13,
+          "name": "max",
+          "numeric": 0,
+          "text": 383
+        },
+        {
+          "missing": 13,
+          "name": "max_50",
+          "numeric": 0,
+          "text": 383
+        }
+      ],
+      "data_rows": 396,
+      "delimiter": "comma",
+      "flags": [],
+      "kind": "table",
+      "sha256": "0f407acbe5e75eb0f356791974b0f762681b4a1db457272235f2833d3dbeefb7",
+      "table": "m_f_n_calls_data.tar::ncalls_male_female.csv"
+    },
+    {
+      "bytes": 12090,
+      "columns": [
+        {
+          "missing": 0,
+          "name": "couple",
+          "numeric": 0,
+          "text": 180
+        },
+        {
+          "missing": 0,
+          "name": "id",
+          "numeric": 0,
+          "text": 180
+        },
+        {
+          "missing": 0,
+          "name": "sex",
+          "numeric": 0,
+          "text": 180
+        },
+        {
+          "missing": 0,
+          "name": "trial",
+          "numeric": 0,
+          "text": 180
+        },
+        {
+          "missing": 0,
+          "name": "familiarity",
+          "numeric": 0,
+          "text": 180
+        },
+        {
+          "missing": 4,
+          "name": "pb_order",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 4,
+          "name": "familiarity_order",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "audience",
+          "numeric": 120,
+          "text": 60
+        },
+        {
+          "missing": 0,
+          "name": "pb_cluster",
+          "numeric": 180,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "pb_type",
+          "numeric": 0,
+          "text": 180
+        },
+        {
+          "missing": 4,
+          "name": "total",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 4,
+          "name": "tet",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 4,
+          "name": "stack",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 4,
+          "name": "distance",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 4,
+          "name": "intr",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 4,
+          "name": "song",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 4,
+          "name": "song_corr",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 4,
+          "name": "kackle",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 4,
+          "name": "whine",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 4,
+          "name": "hat",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 4,
+          "name": "undefined",
+          "numeric": 176,
+          "text": 0
+        }
+      ],
+      "data_rows": 180,
+      "delimiter": "comma",
+      "flags": [],
+      "kind": "table",
+      "sha256": "bb78bab6ae92a39ed56e4b5e08e61782b8ad89ea4b57712b4bc95f8fe8d826fb",
+      "table": "m_f_n_calls_data.tar::ncalls_male_first30.csv"
+    },
+    {
+      "bytes": 11285,
+      "columns": [
+        {
+          "missing": 0,
+          "name": "couple",
+          "numeric": 0,
+          "text": 176
+        },
+        {
+          "missing": 0,
+          "name": "id",
+          "numeric": 0,
+          "text": 176
+        },
+        {
+          "missing": 0,
+          "name": "sex",
+          "numeric": 0,
+          "text": 176
+        },
+        {
+          "missing": 0,
+          "name": "trial",
+          "numeric": 0,
+          "text": 176
+        },
+        {
+          "missing": 0,
+          "name": "familiarity",
+          "numeric": 0,
+          "text": 176
+        },
+        {
+          "missing": 0,
+          "name": "pb_order",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "familiarity_order",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "audience",
+          "numeric": 119,
+          "text": 57
+        },
+        {
+          "missing": 0,
+          "name": "pb_cluster",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "pb_type",
+          "numeric": 0,
+          "text": 176
+        },
+        {
+          "missing": 0,
+          "name": "total",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "tet",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "stack",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "distance",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "intr",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "song_corr",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "kackle",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "whine",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "hat",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "undefined",
+          "numeric": 176,
+          "text": 0
+        }
+      ],
+      "data_rows": 176,
+      "delimiter": "comma",
+      "flags": [],
+      "kind": "table",
+      "sha256": "d07bf97c4e3f1d414acdb461d446da8579143f187149ac6755a31dc08a02cd0e",
+      "table": "m_f_n_calls_data.tar::ncalls_male_last30.csv"
+    },
+    {
+      "bytes": 490,
+      "columns": [
+        {
+          "missing": 0,
+          "name": "id",
+          "numeric": 0,
+          "text": 12
+        },
+        {
+          "missing": 0,
+          "name": "sex",
+          "numeric": 0,
+          "text": 12
+        },
+        {
+          "missing": 0,
+          "name": "prop_ans_bas",
+          "numeric": 12,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "prop_ans_pb1",
+          "numeric": 12,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "prop_ans_pb2",
+          "numeric": 12,
+          "text": 0
+        }
+      ],
+      "data_rows": 12,
+      "delimiter": "comma",
+      "flags": [],
+      "kind": "table",
+      "sha256": "b0ca12b21f071a8144a28f90945ece4931624a833462729154f57aaf23da33f9",
+      "table": "stack_stack_baseline_data.tar::stack_stack baseline/mate_stacks_baseline_pb1.csv"
+    },
+    {
+      "bytes": 19423,
+      "columns": [
+        {
+          "missing": 0,
+          "name": "indiv",
+          "numeric": 0,
+          "text": 207
+        },
+        {
+          "missing": 0,
+          "name": "trial",
+          "numeric": 0,
+          "text": 207
+        },
+        {
+          "missing": 0,
+          "name": "pb_cluster",
+          "numeric": 207,
+          "text": 0
+        },
+        {
+          "missing": 57,
+          "name": "tet_0.5s",
+          "numeric": 150,
+          "text": 0
+        },
+        {
+          "missing": 57,
+          "name": "stack_0.5s",
+          "numeric": 150,
+          "text": 0
+        },
+        {
+          "missing": 57,
+          "name": "distance_0.5s",
+          "numeric": 150,
+          "text": 0
+        },
+        {
+          "missing": 57,
+          "name": "undefined_0.5s",
+          "numeric": 150,
+          "text": 0
+        },
+        {
+          "missing": 57,
+          "name": "kackle_0.5s",
+          "numeric": 150,
+          "text": 0
+        },
+        {
+          "missing": 57,
+          "name": "whine_0.5s",
+          "numeric": 150,
+          "text": 0
+        },
+        {
+          "missing": 57,
+          "name": "hat_0.5s",
+          "numeric": 150,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "pb_calltype",
+          "numeric": 0,
+          "text": 207
+        },
+        {
+          "missing": 0,
+          "name": "familiarity",
+          "numeric": 0,
+          "text": 207
+        },
+        {
+          "missing": 57,
+          "name": "tet_0.5s_p",
+          "numeric": 150,
+          "text": 0
+        },
+        {
+          "missing": 57,
+          "name": "stack_0.5s_p",
+          "numeric": 150,
+          "text": 0
+        },
+        {
+          "missing": 57,
+          "name": "distance_0.5s_p",
+          "numeric": 150,
+          "text": 0
+        },
+        {
+          "missing": 57,
+          "name": "kackle_0.5s_p",
+          "numeric": 150,
+          "text": 0
+        },
+        {
+          "missing": 57,
+          "name": "whine_0.5s_p",
+          "numeric": 150,
+          "text": 0
+        },
+        {
+          "missing": 57,
+          "name": "hat_0.5s_p",
+          "numeric": 150,
+          "text": 0
+        }
+      ],
+      "data_rows": 207,
+      "delimiter": "comma",
+      "flags": [],
+      "kind": "table",
+      "sha256": "70aa4b272d97795517393fd98b2b5c108397526156265e555e2f2a2bcccaf784",
+      "table": "types_of_answers_proportion_m_f.tar::females_prop_ans_type.csv"
+    },
+    {
+      "bytes": 19189,
+      "columns": [
+        {
+          "missing": 0,
+          "name": "indiv",
+          "numeric": 0,
+          "text": 176
+        },
+        {
+          "missing": 0,
+          "name": "trial",
+          "numeric": 0,
+          "text": 176
+        },
+        {
+          "missing": 0,
+          "name": "pb_cluster",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 51,
+          "name": "tet_0.5s",
+          "numeric": 125,
+          "text": 0
+        },
+        {
+          "missing": 51,
+          "name": "stack_0.5s",
+          "numeric": 125,
+          "text": 0
+        },
+        {
+          "missing": 51,
+          "name": "distance_0.5s",
+          "numeric": 125,
+          "text": 0
+        },
+        {
+          "missing": 51,
+          "name": "undefined_0.5s",
+          "numeric": 125,
+          "text": 0
+        },
+        {
+          "missing": 51,
+          "name": "kackle_0.5s",
+          "numeric": 125,
+          "text": 0
+        },
+        {
+          "missing": 51,
+          "name": "whine_0.5s",
+          "numeric": 125,
+          "text": 0
+        },
+        {
+          "missing": 51,
+          "name": "hat_0.5s",
+          "numeric": 125,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "intro_0.5s",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "song_0.5s",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 0,
+          "name": "pb_calltype",
+          "numeric": 0,
+          "text": 176
+        },
+        {
+          "missing": 0,
+          "name": "familiarity",
+          "numeric": 0,
+          "text": 176
+        },
+        {
+          "missing": 0,
+          "name": "sum_sg_cond",
+          "numeric": 176,
+          "text": 0
+        },
+        {
+          "missing": 51,
+          "name": "tet_0.5s_p",
+          "numeric": 125,
+          "text": 0
+        },
+        {
+          "missing": 51,
+          "name": "stack_0.5s_p",
+          "numeric": 125,
+          "text": 0
+        },
+        {
+          "missing": 51,
+          "name": "distance_0.5s_p",
+          "numeric": 125,
+          "text": 0
+        },
+        {
+          "missing": 51,
+          "name": "kackle_0.5s_p",
+          "numeric": 125,
+          "text": 0
+        },
+        {
+          "missing": 51,
+          "name": "whine_0.5s_p",
+          "numeric": 125,
+          "text": 0
+        },
+        {
+          "missing": 51,
+          "name": "hat_0.5s_p",
+          "numeric": 125,
+          "text": 0
+        },
+        {
+          "missing": 39,
+          "name": "song_0.5s_p",
+          "numeric": 137,
+          "text": 0
+        }
+      ],
+      "data_rows": 176,
+      "delimiter": "comma",
+      "flags": [],
+      "kind": "table",
+      "sha256": "0b0fd5299efa6cd8da0333a08ed66717ff9533525dc6472bc5f031629de72683",
+      "table": "types_of_answers_proportion_m_f.tar::males_prop_ans_type.csv"
+    }
+  ],
+  "run": "A09",
+  "source": "S02, doi:10.5061/dryad.4g8b7, version 1"
+}

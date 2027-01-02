@@ -155,6 +155,17 @@ Assessed from what the repository records (`SOURCES.md`, `LOG.md`, `docs/ROADMAP
 
 **What this adds up to.** No candidate has eight sites by its own description: S12 has four, S13 and S16 seven, and S07 does not say. Under the A02 rule S12, S13 and S16 cannot reach eight supporting sites alone, so a coverage count on any of the three would return thin before a row is read. S07 is not ruled out on sites: an unstated count is not a count below eight. Establish it first from the record's README or the paper's supplement, and give no verdict on S07 until then. Pooling sources is not a way round this: they are different bird communities with different annotation rules.
 
+**Update, 2027-01-02.** The S07 count is now established from the record's `README.txt`: "Four continuous recordings were selected and split into five-minute segments". Four recordings mean four recorder positions at most, so requirement 1 is **not met** for S07 and no listed candidate can reach eight supporting sites. The same README changes other S07 cells; the table above is left as written on 2026-12-30.
+
+- Requirement 2: **not met**, on the same ground as S12. "All vocalizations that were not short "chips" and could be identified were annotated", so chips and unidentified sounds are left out. How overlaps were handled is not stated.
+- Requirement 4: still **not established**. The frequency columns are "the highest frequency of a sound" and "the lowest frequency of a sound" in Hz, and the audio is "sampled at 32kHz". Padding is not mentioned.
+- Requirement 5: **met by description**. "Audio recordings are all five minutes in length".
+- Requirement 6: **met by description**, except the merge and overlap rules. The README names three annotators working in sequence, the chip rule and the naming convention `Recording_N_Segment_##`.
+- Requirement 7: **met by description** through the open CC0 copy on Zenodo (record 4656848), where `annotation_Files.zip` is a separate file. Whether that copy matches the current Dryad version is not checked.
+- Requirement 8: still **not established**.
+
+A [second search](SOURCE_SEARCH_2027-01.md) found no published source that passes the requirements by description; its three leads are S19–S21.
+
 **Box padding (issue #19).** None of the four descriptions says whether boxes are padded. Option B is independent of it only when the C and A bands also come from the reference or from verified edges. Options A and C need frequency columns that are call edges or energy percentiles, which only S16 hints at. S13's five-second merge rules out sub-second timing under any band definition.
 
 ## 6. What this note does not do
@@ -165,4 +176,4 @@ Assessed from what the repository records (`SOURCES.md`, `LOG.md`, `docs/ROADMAP
 - It proposes no field playback, animal handling or new recording.
 - No annotation table or audio was opened, and no definition was tuned on inspected MABI or S15 rows. Any new out-of-band definition needs its own frozen, reviewed plan on a source whose rows have not been inspected.
 
-[H05 card](../theories/current/h05.md) · [Methodology](METHODOLOGY.md) · [Field research](FIELD_RESEARCH.md) · [Source search](SOURCE_SEARCH_2026-12.md) · [Sources](../SOURCES.md) · [Experiment log](../LOG.md)
+[H05 card](../theories/current/h05.md) · [Methodology](METHODOLOGY.md) · [Field research](FIELD_RESEARCH.md) · [Source search](SOURCE_SEARCH_2026-12.md) · [Second search](SOURCE_SEARCH_2027-01.md) · [Sources](../SOURCES.md) · [Experiment log](../LOG.md)

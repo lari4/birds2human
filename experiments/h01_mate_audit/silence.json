@@ -1,0 +1,50 @@
+{
+  "audience": {
+    "values_per_male": [
+      2
+    ],
+    "values_per_male_and_trial": [
+      1
+    ]
+  },
+  "male_series_in_count_table": 180,
+  "male_series_per_listener_and_trial": [
+    15
+  ],
+  "pb_cluster": {
+    "distinct_for_males": 15,
+    "each_is_one_call_type_and_familiarity": true
+  },
+  "post_hoc": "silence coding and design checks; series counts only",
+  "run": "A09",
+  "with_latency_rows": {
+    "count_state": {
+      "count_positive": 168
+    },
+    "series": 168
+  },
+  "without_latency_rows": {
+    "by_call_type": {
+      "hat": 5,
+      "kackle": 5,
+      "tet": 2
+    },
+    "by_familiarity": {
+      "familiar": 6,
+      "mate": 4,
+      "unfamiliar": 2
+    },
+    "by_trial": {
+      "1": 6,
+      "2": 6
+    },
+    "count_missing_and_order_missing": 4,
+    "count_state": {
+      "count_missing": 4,
+      "count_positive": 1,
+      "count_zero": 7
+    },
+    "males_affected": 5,
+    "series": 12
+  }
+}
